@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en" class="light scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M1: Prompting with Generative AI | Go Beyond with AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        dark: '#0f172a',
+                        highlight: '#FACC15',
+                        accent: '#0D9488',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8FAFC;
+            background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            color: #0f172a;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        html.dark body {
+            background-color: #0f172a;
+            background-image: radial-gradient(#334155 1.5px, transparent 1.5px);
+            color: #f8fafc;
+        }
+        .neo-card {
+            border: 3px solid #0f172a;
+            box-shadow: 5px 5px 0px 0px #0f172a;
+        }
+        html.dark .neo-card {
+            border-color: #e2e8f0;
+            box-shadow: 5px 5px 0px 0px #FACC15;
+        }
+        .neo-btn {
+            border: 3px solid #0f172a;
+            box-shadow: 4px 4px 0px 0px #0f172a;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+        }
+        html.dark .neo-btn {
+            border-color: #e2e8f0;
+            box-shadow: 4px 4px 0px 0px #0D9488;
+        }
+        .neo-btn:hover:not(:disabled) {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px #0f172a;
+        }
+        html.dark .neo-btn:hover:not(:disabled) {
+            box-shadow: 6px 6px 0px 0px #FACC15;
+        }
+        .neo-btn:active:not(:disabled) {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px #0f172a;
+        }
+        .neo-input {
+            border: 2px solid #0f172a;
+            transition: box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+        html.dark .neo-input {
+            border-color: #94a3b8;
+        }
+        .neo-input:focus {
+            outline: none;
+            box-shadow: 3px 3px 0px 0px #0D9488;
+        }
+        .font-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 84px;
+            height: 6px;
+            background: #e2e8f0;
+            border: 2px solid #0f172a;
+            border-radius: 999px;
+            outline: none;
+        }
+        .font-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #FACC15;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 2px solid #0f172a;
+        }
+        .font-slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: #FACC15;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 2px solid #0f172a;
+        }
+        .certificate-bg {
+            background-image: radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+            background-size: 18px 18px;
+        }
+        @media print {
+            .print-hidden { display: none !important; }
+            body { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #fff !important; }
+        }
+    </style>
+</head>
+<body class="text-base min-h-screen flex flex-col">
+
+    <!-- Main App View -->
+    <div id="app-view" class="flex-grow flex flex-col">
+        <!-- Header -->
+        <header class="bg-white dark:bg-slate-900 border-b-4 border-dark dark:border-slate-200 sticky top-0 z-40 print-hidden">
+            <div class="max-w-5xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-highlight border-2 border-dark flex items-center justify-center font-black text-dark flex-shrink-0 shadow-[2px_2px_0px_0px_#0f172a]">
+                        M1
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-[11px] font-black uppercase tracking-wider text-accent">Go Beyond with AI</p>
+                        <h1 class="text-lg sm:text-xl font-black uppercase tracking-tight text-dark dark:text-white truncate">Prompting with Generative AI</h1>
+                    </div>
+                </div>
+
+                <!-- Accessibility Controls -->
+                <div class="flex items-center gap-3 flex-shrink-0">
+                    <div class="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 border-2 border-dark dark:border-slate-300 px-3 py-1.5 rounded-xl">
+                        <span class="text-xs font-black text-dark dark:text-white">A</span>
+                        <input type="range" min="0" max="2" value="1" id="font-size-slider" class="font-slider" aria-label="Adjust font size">
+                        <span class="text-base font-black text-dark dark:text-white">A</span>
+                    </div>
+                    <button id="theme-toggle-btn" type="button" class="neo-btn bg-white dark:bg-slate-800 text-dark dark:text-white px-3 py-2 rounded-xl text-xs font-black uppercase inline-flex items-center gap-1.5 cursor-pointer" aria-label="Toggle theme">
+                        <i id="theme-moon" class="fa-solid fa-moon"></i>
+                        <i id="theme-sun" class="fa-solid fa-sun hidden text-highlight"></i>
+                        <span id="theme-label" class="hidden sm:inline">Dark</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main id="main-content" class="w-full max-w-5xl mx-auto px-4 sm:px-6 py-10 flex-grow space-y-8">
+            <!-- Sections dynamically inserted -->
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-dark text-white border-t-4 border-dark py-8 text-center mt-8 print-hidden">
+            <p class="text-sm sm:text-base font-black uppercase tracking-wider flex flex-wrap items-center justify-center gap-2">
+                <span>Designed by</span>
+                <a href="https://linkedin.com/in/fajarudinakbar" target="_blank" rel="noopener noreferrer" class="bg-highlight text-dark px-3 py-1 border-2 border-dark rounded-lg hover:bg-white transition-colors">
+                    Fajarudin Akbar
+                </a>
+            </p>
+        </footer>
+    </div>
+
+    <!-- Certificate View -->
+    <div id="certificate-view" class="hidden min-h-screen"></div>
+
+    <!-- Checklist Modal -->
+    <div id="checklist-modal" class="fixed inset-0 bg-slate-900/75 z-50 flex items-center justify-center p-4 hidden print-hidden">
+        <div class="neo-card bg-white dark:bg-slate-800 rounded-2xl p-6 w-full max-w-md">
+            <div class="flex justify-between items-center mb-4 pb-3 border-b-2 border-dark dark:border-slate-600">
+                <h3 class="text-xl font-black uppercase text-dark dark:text-white">Completion Status</h3>
+                <button id="close-checklist-btn" type="button" class="neo-btn bg-slate-100 dark:bg-slate-700 text-dark dark:text-white w-9 h-9 rounded-lg flex items-center justify-center cursor-pointer" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <ul id="checklist-items" class="space-y-2.5 max-h-[65vh] overflow-y-auto pr-1"></ul>
+        </div>
+    </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const APP_DATA = {
+        aiSites: [
+            { name: 'ChatGPT', url: 'https://chatgpt.com' },
+            { name: 'Gemini', url: 'https://gemini.google.com' },
+            { name: 'Copilot', url: 'https://copilot.microsoft.com' },
+            { name: 'Claude', url: 'https://claude.ai' },
+        ],
+        reviewFeatures: [
+            { feature: 'Clear Instruction', description: 'Start with a strong action verb. Be direct about the task. Example: "Create a three-column table comparing..."' },
+            { feature: 'Specific Context', description: 'Provide necessary background information. Who is the audience? What is the purpose? Example: "...for a presentation to senior marketing executives."' },
+            { feature: 'Output Format', description: 'Define the structure of the desired output. Examples: "in a JSON array", "as a bulleted list", "in a professional email format".' },
+            { feature: 'Tone or Style', description: 'Specify the desired voice or persona. Examples: "Write in a friendly and encouraging tone", "Adopt the persona of a skeptical scientist".' },
+        ],
+        matchingGame: {
+            examples: [
+                { id: 'ex1', text: '"You are a career coach. Write a CV summary for a mid-level project manager."', matches: 'role' },
+                { id: 'ex2', text: '"List 5 key takeaways in bullet points from this article."', matches: 'format' },
+                { id: 'ex3', text: '"Rewrite this paragraph in a persuasive tone for a marketing email."', matches: 'style' },
+                { id: 'ex4', text: '"Improve this prompt: \'Explain AI\' → \'Explain AI to a 10-year-old with an example.\'"', matches: 'iterative' },
+            ],
+            patterns: [
+                { id: 'role', type: 'Role-based Prompting' },
+                { id: 'format', type: 'Format-specific Prompting' },
+                { id: 'style', type: 'Style/Persona Prompting' },
+                { id: 'iterative', type: 'Iterative Prompting' },
+            ],
+        },
+        refinementPrompts: [
+            { id: 'biz', original: "Give me ideas for a business." },
+            { id: 'email', original: "Write an email." },
+            { id: 'genai', original: "Explain generative AI." },
+        ],
+        challenges: [
+            { id: 'social', title: 'Formal to Social Media', placeholder: 'Paste a formal summary here, then write a prompt to convert it for LinkedIn.' },
+            { id: 'brief', title: 'Tasks to Project Brief', placeholder: 'List your tasks here, then write a prompt to structure them into a brief.' },
+            { id: 'analogy', title: 'Concept via Analogy', placeholder: 'Enter a complex concept (e.g., "blockchain"), then prompt the AI to explain it with an analogy for a specific audience.' },
+        ],
+        fontSizes: ['text-sm', 'text-base', 'text-lg'],
+    };
+
+    const SECTION_ICONS = {
+        "Start Here": "fa-solid fa-user-pen",
+        "Quick Review: What Makes a Good Prompt?": "fa-solid fa-list-check",
+        "Prompt Types & Patterns": "fa-solid fa-puzzle-piece",
+        "Refinement Task: Make It Better": "fa-solid fa-wand-magic-sparkles",
+        "Use Case Practice: Personal or Professional Need": "fa-solid fa-bullseye",
+        "Optional Prompt Challenge": "fa-solid fa-bolt",
+        "Reflect: What Worked Well?": "fa-solid fa-comment-dots",
+        "Complete Your Session": "fa-solid fa-award",
+    };
+
+    const state = {
+        theme: 'light',
+        fontSize: 'text-base',
+        showCertificate: false,
+        userName: '',
+        matchingGameSelections: {},
+        refinementTasks: { biz: '', email: '', genai: '' },
+        useCaseData: { goal: '', draft: '', output: '', revised: '' },
+        challengeData: { inputText: '', promptText: '', output: '' },
+        reflectionData: { difference: '', apply: '' },
+        completion: 0,
+        checklist: [],
+    };
+
+    const DOM = {
+        body: document.body,
+        mainContent: document.getElementById('main-content'),
+        appView: document.getElementById('app-view'),
+        certificateView: document.getElementById('certificate-view'),
+        checklistModal: document.getElementById('checklist-modal'),
+        checklistItems: document.getElementById('checklist-items'),
+        themeMoon: document.getElementById('theme-moon'),
+        themeSun: document.getElementById('theme-sun'),
+        themeLabel: document.getElementById('theme-label'),
+        fontSizeSlider: document.getElementById('font-size-slider'),
+    };
+
+    const createAILinksHTML = () => `
+        <div class="mt-4 pt-4 border-t-2 border-slate-200 dark:border-slate-700">
+            <p class="text-xs font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-3">Test your prompt on a Generative AI platform:</p>
+            <div class="flex flex-wrap gap-2.5">
+                ${APP_DATA.aiSites.map(site => `
+                    <a href="${site.url}" target="_blank" rel="noopener noreferrer" class="neo-btn inline-flex items-center gap-2 px-3.5 py-2 bg-white dark:bg-slate-800 hover:bg-highlight dark:hover:bg-highlight text-dark dark:text-white dark:hover:text-dark font-black text-xs uppercase rounded-xl whitespace-nowrap">
+                        <span>${site.name}</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                    </a>
+                `).join('')}
+            </div>
+        </div>`;
+
+    const createSection = (title, content, badgeColor = 'bg-highlight') => {
+        const sectionEl = document.createElement('section');
+        sectionEl.className = 'neo-card bg-white dark:bg-slate-800 p-6 sm:p-8 rounded-2xl print-hidden';
+        sectionEl.innerHTML = `
+            <div class="flex items-center gap-4 mb-6 pb-4 border-b-2 border-slate-200 dark:border-slate-700">
+                <div class="${badgeColor} text-dark border-2 border-dark rounded-xl w-12 h-12 flex items-center justify-center text-lg flex-shrink-0 shadow-[2px_2px_0px_0px_#0f172a]">
+                    <i class="${SECTION_ICONS[title]}"></i>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-dark dark:text-white">${title}</h2>
+            </div>
+            <div>${content}</div>`;
+        return sectionEl;
+    };
+
+    const renderStartHereSection = () => createSection('Start Here', `
+        <p class="text-slate-600 dark:text-slate-300 font-medium mb-4">Welcome! Enter your name below to personalize your prompt engineering portfolio and completion certificate.</p>
+        <input type="text" id="user-name-input" value="${state.userName}" placeholder="e.g., Alex Doe" class="neo-input w-full md:w-1/2 p-3.5 bg-slate-50 dark:bg-slate-900 text-dark dark:text-white font-bold rounded-xl">
+    `, 'bg-highlight');
+
+    const renderReviewSection = () => createSection('Quick Review: What Makes a Good Prompt?', `
+        <p class="text-slate-600 dark:text-slate-300 font-medium mb-6">A well-crafted prompt is the key to unlocking an AI's potential. Select each card below to inspect its description.</p>
+        <div id="review-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${APP_DATA.reviewFeatures.map((item, index) => `
+                <button type="button" data-index="${index}" class="review-item neo-btn text-left p-5 rounded-xl bg-slate-50 dark:bg-slate-900 hover:bg-yellow-50 dark:hover:bg-slate-700 cursor-pointer">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-black text-base uppercase text-dark dark:text-white">${item.feature}</h3>
+                        <i class="fa-solid fa-chevron-down text-xs text-slate-500 transition-transform"></i>
+                    </div>
+                    <p class="mt-3 text-sm font-medium text-slate-700 dark:text-slate-300 hidden leading-relaxed">${item.description}</p>
+                </button>
+            `).join('')}
+        </div>
+    `, 'bg-emerald-300');
+
+    const renderMatchingGameSection = () => {
+        const { examples, patterns } = APP_DATA.matchingGame;
+        return createSection('Prompt Types & Patterns', `
+            <p class="text-slate-600 dark:text-slate-300 font-medium mb-6">For each prompt example, choose the matching pattern type from the dropdown menu.</p>
+            <div class="space-y-4">
+                ${examples.map(example => `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center p-4 bg-slate-50 dark:bg-slate-900 rounded-xl border-2 border-dark dark:border-slate-600">
+                        <p class="md:col-span-2 text-sm sm:text-base font-semibold text-dark dark:text-slate-100">${example.text}</p>
+                        <div class="flex items-center gap-2.5">
+                            <div class="relative w-full">
+                                <select data-example-id="${example.id}" class="matching-select neo-input w-full p-2.5 pr-8 bg-white dark:bg-slate-800 text-dark dark:text-white font-bold text-sm rounded-xl appearance-none cursor-pointer">
+                                    <option value="" disabled ${!state.matchingGameSelections[example.id] ? 'selected' : ''}>Select a pattern...</option>
+                                    ${patterns.map(pattern => `<option value="${pattern.id}" ${state.matchingGameSelections[example.id] === pattern.id ? 'selected' : ''}>${pattern.type}</option>`).join('')}
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-dark dark:text-slate-300">
+                                    <i class="fa-solid fa-caret-down text-xs"></i>
+                                </div>
+                            </div>
+                            <div class="w-7 h-7 flex-shrink-0 flex items-center justify-center feedback-icon" data-feedback-id="${example.id}"></div>
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+            <div class="mt-6">
+                <button id="check-answers-btn" type="button" class="neo-btn px-6 py-3 bg-accent text-white font-black text-sm uppercase rounded-xl cursor-pointer inline-flex items-center gap-2">
+                    <i class="fa-solid fa-check-double"></i>
+                    <span>Check Answers</span>
+                </button>
+            </div>
+        `, 'bg-sky-300');
+    };
+
+    const renderRefinementSection = () => createSection('Refinement Task: Make It Better', `
+        <p class="text-slate-600 dark:text-slate-300 font-medium mb-6">Improve the following vague prompts. Add details for clarity, tone, and output format, then test your prompt externally.</p>
+        <div class="space-y-6">
+            ${APP_DATA.refinementPrompts.map(p => `
+                <div class="p-5 sm:p-6 bg-slate-50 dark:bg-slate-900 rounded-xl border-2 border-dark dark:border-slate-600">
+                    <p class="text-xs font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Original Prompt</p>
+                    <p class="mb-4 p-3 bg-yellow-100 dark:bg-slate-800 border-2 border-dark dark:border-slate-600 text-dark dark:text-highlight rounded-xl font-bold italic">“${p.original}”</p>
+                    <label for="improved-${p.id}" class="block text-xs font-black uppercase tracking-wider text-dark dark:text-slate-200 mb-2">Your Improved Prompt</label>
+                    <textarea id="improved-${p.id}" data-task-id="${p.id}" class="refinement-task neo-input w-full p-3.5 bg-white dark:bg-slate-800 text-dark dark:text-white font-medium rounded-xl" placeholder="Add context, clarity, and output format..." rows="3">${state.refinementTasks[p.id]}</textarea>
+                    ${createAILinksHTML()}
+                </div>
+            `).join('')}
+        </div>
+    `, 'bg-indigo-300');
+
+    const renderUseCaseSection = () => createSection('Use Case Practice: Personal or Professional Need', `
+        <p class="text-slate-600 dark:text-slate-300 font-medium mb-6">Create and test a prompt tailored to your own work or interests. Draft, test, capture the output, and refine it.</p>
+        <div class="space-y-6">
+            <div>
+                <label for="prompt-goal" class="block text-sm font-black uppercase text-dark dark:text-white mb-1">1. Prompt Goal</label>
+                <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-2">What is the primary objective of your prompt?</p>
+                <input id="prompt-goal" type="text" value="${state.useCaseData.goal}" class="use-case-input neo-input w-full p-3.5 bg-slate-50 dark:bg-slate-900 text-dark dark:text-white font-medium rounded-xl" placeholder="e.g., Draft a weekly project update summary" data-field="goal">
+            </div>
+            <div>
+                <label for="prompt-draft" class="block text-sm font-black uppercase text-dark dark:text-white mb-1">2. Prompt Draft</label>
+                <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-2">Write your initial prompt and test it on an AI platform.</p>
+                <textarea id="prompt-draft" class="use-case-input neo-input w-full p-3.5 bg-slate-50 dark:bg-slate-900 text-dark dark:text-white font-medium rounded-xl" rows="4" placeholder="Write your draft prompt here..." data-field="draft">${state.useCaseData.draft}</textarea>
+                ${createAILinksHTML()}
+            </div>
+            <div>
+                <label for="use-case-output" class="block text-sm font-black uppercase text-dark dark:text-white mb-1">3. Paste Your Output</label>
+                <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-2">Paste the AI's response here to save it in your portfolio.</p>
+                <textarea id="use-case-output" class="use-case-input neo-input w-full p-3.5 min-h-[140px] bg-slate-50 dark:bg-slate-900 font-mono text-sm text-dark dark:text-slate-200 rounded-xl" data-field="output" placeholder="Paste the AI output here...">${state.useCaseData.output}</textarea>
+            </div>
+            <div>
+                <label for="prompt-revised" class="block text-sm font-black uppercase text-dark dark:text-white mb-1">4. Revised Prompt</label>
+                <p class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-2">Refine your prompt based on the initial output.</p>
+                <textarea id="prompt-revised" class="use-case-input neo-input w-full p-3.5 bg-slate-50 dark:bg-slate-900 text-dark dark:text-white font-medium rounded-xl" rows="4" placeholder="Write your refined prompt here..." data-field="revised">${state.useCaseData.revised}</textarea>
+            </div>
+        </div>
+    `, 'bg-pink-300');
+
+    const renderChallengeSection = () => createSection('Optional Prompt Challenge', `
+        <p class="text-slate-600 dark:text-slate-300 font-medium mb-4">Choose one challenge below to stretch your prompt versatility.</p>
+        <div id="challenge-buttons" class="flex flex-wrap gap-2.5 mb-6">
+            ${APP_DATA.challenges.map((c, index) => `
+                <button type="button" data-challenge-id="${c.id}" class="challenge-btn neo-btn px-4 py-2 text-xs font-black uppercase rounded-xl cursor-pointer whitespace-nowrap ${index === 0 ? 'bg-highlight text-dark' : 'bg-white dark:bg-slate-900 text-dark dark:text-white'}">
+                    ${c.title}
+                </button>
+            `).join('')}
+        </div>
+        <div class="p-5 sm:p-6 bg-slate-50 dark:bg-slate-900 rounded-xl border-2 border-dark dark:border-slate-600 space-y-4">
+            <h3 id="challenge-title" class="text-lg font-black uppercase text-dark dark:text-white">${APP_DATA.challenges[0].title}</h3>
+            <div>
+                <label class="block text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">Input Text</label>
+                <textarea id="challenge-input" class="challenge-input neo-input w-full p-3 bg-white dark:bg-slate-800 text-dark dark:text-white font-medium rounded-xl" rows="4" placeholder="${APP_DATA.challenges[0].placeholder}" data-field="inputText">${state.challengeData.inputText}</textarea>
+            </div>
+            <div>
+                <label class="block text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">Your Prompt</label>
+                <textarea id="challenge-prompt" class="challenge-input neo-input w-full p-3 bg-white dark:bg-slate-800 text-dark dark:text-white font-medium rounded-xl" rows="3" placeholder="e.g., Rewrite the text above as a concise 3-part LinkedIn post." data-field="promptText">${state.challengeData.promptText}</textarea>
+            </div>
+            <div class="p-4 bg-white dark:bg-slate-800 border-2 border-dark dark:border-slate-600 rounded-xl">
+                <p class="text-xs font-black uppercase text-dark dark:text-white mb-2">How to test this challenge:</p>
+                <ol class="list-decimal list-inside text-sm font-medium text-slate-600 dark:text-slate-300 space-y-1">
+                    <li>Combine the "Input Text" and "Your Prompt" into a single prompt.</li>
+                    <li>Paste the combined prompt into one of the AI platforms below.</li>
+                </ol>
+                ${createAILinksHTML()}
+            </div>
+            <div>
+                <label for="challenge-output" class="block text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">Challenge Output</label>
+                <textarea id="challenge-output" class="challenge-input neo-input w-full p-3 bg-white dark:bg-slate-800 text-dark dark:text-white font-mono text-sm rounded-xl" rows="4" placeholder="Paste the AI output here..." data-field="output">${state.challengeData.output}</textarea>
+            </div>
+        </div>
+    `, 'bg-highlight');
+
+    const renderReflectionSection = () => createSection('Reflect: What Worked Well?', `
+        <p class="text-slate-600 dark:text-slate-300 font-medium mb-6">Reflect on what made the biggest difference in your prompting experiments.</p>
+        <div class="space-y-6">
+            <div>
+                <label for="reflection-1" class="block text-sm font-black uppercase text-dark dark:text-white mb-2">What part of the prompt made the biggest difference?</label>
+                <textarea id="reflection-1" data-field="difference" class="reflection-input neo-input w-full p-3.5 bg-slate-50 dark:bg-slate-900 text-dark dark:text-white font-medium rounded-xl" rows="3" placeholder="e.g., Adding a clear target audience completely improved the tone and structure.">${state.reflectionData.difference}</textarea>
+            </div>
+            <div>
+                <label for="reflection-2" class="block text-sm font-black uppercase text-dark dark:text-white mb-2">How will you apply this in your day-to-day work?</label>
+                <textarea id="reflection-2" data-field="apply" class="reflection-input neo-input w-full p-3.5 bg-slate-50 dark:bg-slate-900 text-dark dark:text-white font-medium rounded-xl" rows="3" placeholder="e.g., I will use role-based and format-specific prompts for daily reports.">${state.reflectionData.apply}</textarea>
+            </div>
+        </div>
+    `, 'bg-emerald-300');
+
+    const renderCompletionSection = () => createSection('Complete Your Session', `
+        <div class="w-full max-w-lg mx-auto mb-8">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-xs font-black uppercase tracking-wider text-slate-600 dark:text-slate-300">Module Completion</span>
+                <span id="completion-percent" class="text-sm font-black tabular-nums text-dark dark:text-highlight">${Math.round(state.completion)}%</span>
+            </div>
+            <div class="w-full bg-slate-100 dark:bg-slate-900 border-2 border-dark dark:border-slate-500 rounded-full h-4 overflow-hidden">
+                <div id="progress-bar" class="bg-accent h-full transition-all duration-300" style="width: ${state.completion}%"></div>
+            </div>
+        </div>
+        <p id="completion-message" class="text-dark dark:text-emerald-300 font-bold mb-6 text-center ${state.completion < 100 ? 'hidden' : ''}">
+            Module complete! You can now print your portfolio or claim your certificate.
+        </p>
+        <div class="flex flex-wrap gap-4 justify-center items-center">
+            <button id="print-portfolio-btn" type="button" class="neo-btn px-6 py-3 bg-emerald-300 text-dark font-black text-sm uppercase rounded-xl cursor-pointer inline-flex items-center gap-2">
+                <i class="fa-solid fa-print"></i>
+                <span>Print Portfolio</span>
+            </button>
+            <button id="view-progress-btn" type="button" class="neo-btn px-6 py-3 bg-white dark:bg-slate-900 text-dark dark:text-white font-black text-sm uppercase rounded-xl cursor-pointer inline-flex items-center gap-2">
+                <i class="fa-solid fa-list-check"></i>
+                <span>View Progress</span>
+            </button>
+            <div class="relative">
+                <button id="get-certificate-btn" type="button" class="neo-btn px-6 py-3 bg-highlight text-dark font-black text-sm uppercase rounded-xl inline-flex items-center gap-2 ${state.completion < 100 ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}" ${state.completion < 100 ? 'disabled' : ''}>
+                    <i class="fa-solid fa-award"></i>
+                    <span>Get Certificate</span>
+                </button>
+            </div>
+        </div>
+    `, 'bg-sky-300');
+
+    const renderApp = () => {
+        DOM.mainContent.innerHTML = '';
+        DOM.mainContent.append(
+            renderStartHereSection(),
+            renderReviewSection(),
+            renderMatchingGameSection(),
+            renderRefinementSection(),
+            renderUseCaseSection(),
+            renderChallengeSection(),
+            renderReflectionSection(),
+            renderCompletionSection()
+        );
+        updateCompletionUI();
+    };
+
+    const renderCertificate = () => {
+        const formattedDate = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        const skillsSummary = "This certifies that the recipient has demonstrated the ability to identify the features of an effective prompt (clarity, context, format, and style); differentiate between prompt patterns, including role-based and iterative prompting; refine and improve prompts for greater clarity, specificity, and completeness; and apply prompt engineering techniques to generate desired outputs for specific use cases.";
+
+        DOM.certificateView.innerHTML = `
+            <div class="min-h-screen p-4 sm:p-8 flex flex-col items-center justify-center">
+                <div id="certificate-content" class="w-full max-w-4xl bg-white neo-card rounded-2xl p-8 md:p-12 text-center certificate-bg relative">
+                    <span class="inline-block bg-highlight border-2 border-dark px-4 py-1 text-xs font-black uppercase tracking-wider mb-6">Go Beyond with AI</span>
+                    <h1 class="text-3xl md:text-5xl font-black uppercase text-dark tracking-tight mb-4">Certificate of Completion</h1>
+                    <p class="text-base font-bold text-slate-600 mb-6">This certificate is proudly presented to</p>
+                    <h2 class="text-4xl md:text-5xl font-black text-accent mb-6">${state.userName || 'Dedicated Learner'}</h2>
+                    <p class="text-base font-semibold text-slate-600">for the successful completion of Module 1</p>
+                    <p class="text-2xl font-black uppercase text-dark mt-1 mb-2">"Prompting with Generative AI"</p>
+                    <p class="text-sm font-bold text-slate-500 mb-8">Completed on ${formattedDate}</p>
+                    <div class="bg-slate-50 p-6 rounded-xl border-2 border-dark text-center mb-10">
+                        <h3 class="text-sm font-black uppercase tracking-wider text-dark mb-2">Summary of Skills Demonstrated</h3>
+                        <p class="text-sm font-medium text-slate-700 leading-relaxed">${skillsSummary}</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl text-dark mb-1" style="font-family: 'Dancing Script', cursive">Fajarudin Akbar</p>
+                        <p class="text-xs font-black uppercase tracking-wider text-slate-500">Instructor</p>
+                    </div>
+                </div>
+                <div class="mt-8 flex flex-wrap gap-4 justify-center print-hidden">
+                    <button id="back-to-app-btn" type="button" class="neo-btn px-6 py-3 bg-white text-dark font-black text-sm uppercase rounded-xl cursor-pointer">Back to Module</button>
+                    <button id="print-certificate-btn" type="button" class="neo-btn px-6 py-3 bg-highlight text-dark font-black text-sm uppercase rounded-xl cursor-pointer">Print Certificate</button>
+                </div>
+            </div>`;
+    };
+
+    const renderChecklist = () => {
+        DOM.checklistItems.innerHTML = state.checklist.map(item => `
+            <li class="flex items-center p-3 bg-slate-50 dark:bg-slate-900 border-2 border-dark dark:border-slate-600 rounded-xl gap-3">
+                <span class="w-6 h-6 rounded-md border-2 border-dark flex items-center justify-center flex-shrink-0 ${item.completed ? 'bg-emerald-300 text-dark' : 'bg-white text-slate-400'}">
+                    <i class="${item.completed ? 'fa-solid fa-check text-xs' : 'fa-solid fa-xmark text-xs'}"></i>
+                </span>
+                <span class="text-sm font-bold ${item.completed ? 'text-dark dark:text-white' : 'text-slate-500 dark:text-slate-400'}">${item.label}</span>
+            </li>`).join('');
+    };
+
+    const updateView = () => {
+        if (state.showCertificate) {
+            DOM.appView.classList.add('hidden');
+            DOM.certificateView.classList.remove('hidden');
+            renderCertificate();
+        } else {
+            DOM.appView.classList.remove('hidden');
+            DOM.certificateView.classList.add('hidden');
+        }
+    };
+
+    const calculateCompletion = () => {
+        const checklistItems = [
+            { label: 'Enter Your Name', completed: !!state.userName.trim() },
+            { label: 'Complete Matching Game', completed: Object.keys(state.matchingGameSelections).length === 4 && Object.values(state.matchingGameSelections).every(v => v) },
+            { label: 'Refine Business Prompt', completed: !!state.refinementTasks.biz.trim() },
+            { label: 'Refine Email Prompt', completed: !!state.refinementTasks.email.trim() },
+            { label: 'Refine AI Explanation Prompt', completed: !!state.refinementTasks.genai.trim() },
+            { label: 'Define Use Case Goal', completed: !!state.useCaseData.goal.trim() },
+            { label: 'Draft Use Case Prompt', completed: !!state.useCaseData.draft.trim() },
+            { label: 'Paste Use Case Output', completed: !!state.useCaseData.output.trim() },
+            { label: 'Revise Use Case Prompt', completed: !!state.useCaseData.revised.trim() },
+            { label: 'Reflect on Key Differences', completed: !!state.reflectionData.difference.trim() },
+            { label: 'Reflect on Application', completed: !!state.reflectionData.apply.trim() },
+        ];
+
+        const completedCount = checklistItems.filter(item => item.completed).length;
+        state.completion = (completedCount / checklistItems.length) * 100;
+        state.checklist = checklistItems;
+        updateCompletionUI();
+    };
+
+    const updateCompletionUI = () => {
+        const percentEl = document.getElementById('completion-percent');
+        const progressEl = document.getElementById('progress-bar');
+        const certBtn = document.getElementById('get-certificate-btn');
+        const completionMsg = document.getElementById('completion-message');
+        if (!percentEl || !progressEl || !certBtn || !completionMsg) return;
+
+        percentEl.textContent = `${Math.round(state.completion)}%`;
+        progressEl.style.width = `${state.completion}%`;
+
+        const isComplete = state.completion >= 100;
+        certBtn.disabled = !isComplete;
+        certBtn.classList.toggle('opacity-50', !isComplete);
+        certBtn.classList.toggle('cursor-not-allowed', !isComplete);
+        certBtn.classList.toggle('cursor-pointer', isComplete);
+        completionMsg.classList.toggle('hidden', !isComplete);
+    };
+
+    const applyTheme = () => {
+        if (state.theme === 'dark') {
+            document.documentElement.classList.add('dark');
+            DOM.themeMoon.classList.add('hidden');
+            DOM.themeSun.classList.remove('hidden');
+            DOM.themeLabel.textContent = 'Light';
+        } else {
+            document.documentElement.classList.remove('dark');
+            DOM.themeMoon.classList.remove('hidden');
+            DOM.themeSun.classList.add('hidden');
+            DOM.themeLabel.textContent = 'Dark';
+        }
+    };
+
+    const applyFontSize = () => {
+        DOM.body.classList.remove(...APP_DATA.fontSizes);
+        DOM.body.classList.add(state.fontSize);
+        DOM.fontSizeSlider.value = APP_DATA.fontSizes.indexOf(state.fontSize);
+    };
+
+    const handleThemeToggle = () => {
+        state.theme = state.theme === 'light' ? 'dark' : 'light';
+        localStorage.setItem('gbai_m1_theme', state.theme);
+        applyTheme();
+    };
+
+    const handleFontSizeChange = (e) => {
+        const newSize = APP_DATA.fontSizes[parseInt(e.target.value, 10)];
+        state.fontSize = newSize;
+        localStorage.setItem('gbai_m1_fontSize', newSize);
+        applyFontSize();
+    };
+
+    const handleCheckMatchingAnswers = () => {
+        APP_DATA.matchingGame.examples.forEach(example => {
+            const isCorrect = state.matchingGameSelections[example.id] === example.matches;
+            const iconContainer = document.querySelector(`[data-feedback-id="${example.id}"]`);
+            if (iconContainer) {
+                iconContainer.innerHTML = isCorrect
+                    ? '<span class="w-7 h-7 rounded-lg bg-emerald-300 border-2 border-dark flex items-center justify-center text-dark" title="Correct"><i class="fa-solid fa-check text-xs"></i></span>'
+                    : '<span class="w-7 h-7 rounded-lg bg-red-300 border-2 border-dark flex items-center justify-center text-dark" title="Try again"><i class="fa-solid fa-xmark text-xs"></i></span>';
+            }
+        });
+    };
+
+    const handleMainContentInput = (e) => {
+        const { target } = e;
+        if (target.id === 'user-name-input') {
+            state.userName = target.value;
+        } else if (target.matches('.matching-select')) {
+            state.matchingGameSelections[target.dataset.exampleId] = target.value;
+            document.querySelectorAll('.feedback-icon').forEach(icon => icon.innerHTML = '');
+        } else if (target.matches('.refinement-task')) {
+            state.refinementTasks[target.dataset.taskId] = target.value;
+        } else if (target.matches('.use-case-input')) {
+            state.useCaseData[target.dataset.field] = target.value;
+        } else if (target.matches('.challenge-input')) {
+            state.challengeData[target.dataset.field] = target.value;
+        } else if (target.matches('.reflection-input')) {
+            state.reflectionData[target.dataset.field] = target.value;
+        } else {
+            return;
+        }
+        calculateCompletion();
+    };
+
+    let activeReviewItem = null;
+    const handleReviewItemClick = (item) => {
+        const desc = item.querySelector('p');
+        const chevron = item.querySelector('.fa-chevron-down');
+        if (activeReviewItem === item) {
+            item.classList.remove('bg-yellow-100', 'dark:bg-slate-700');
+            item.classList.add('bg-slate-50', 'dark:bg-slate-900');
+            desc.classList.add('hidden');
+            chevron.classList.remove('rotate-180');
+            activeReviewItem = null;
+        } else {
+            if (activeReviewItem) {
+                activeReviewItem.classList.remove('bg-yellow-100', 'dark:bg-slate-700');
+                activeReviewItem.classList.add('bg-slate-50', 'dark:bg-slate-900');
+                activeReviewItem.querySelector('p').classList.add('hidden');
+                activeReviewItem.querySelector('.fa-chevron-down').classList.remove('rotate-180');
+            }
+            item.classList.add('bg-yellow-100', 'dark:bg-slate-700');
+            item.classList.remove('bg-slate-50', 'dark:bg-slate-900');
+            desc.classList.remove('hidden');
+            chevron.classList.add('rotate-180');
+            activeReviewItem = item;
+        }
+    };
+
+    const handleChallengeBtnClick = (btn) => {
+        document.querySelectorAll('.challenge-btn').forEach(b => {
+            b.classList.remove('bg-highlight', 'text-dark');
+            b.classList.add('bg-white', 'dark:bg-slate-900', 'text-dark', 'dark:text-white');
+        });
+        btn.classList.add('bg-highlight', 'text-dark');
+        btn.classList.remove('bg-white', 'dark:bg-slate-900', 'dark:text-white');
+
+        const challenge = APP_DATA.challenges.find(c => c.id === btn.dataset.challengeId);
+        document.getElementById('challenge-title').textContent = challenge.title;
+        document.getElementById('challenge-input').placeholder = challenge.placeholder;
+    };
+
+    const handlePrint = (elementId, title) => {
+        const printElement = document.getElementById(elementId);
+        if (!printElement) return;
+        const printWindow = window.open('', '', 'height=800,width=1000');
+        if (!printWindow) {
+            window.print();
+            return;
+        }
+        printWindow.document.write(`
+            <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+            <title>${title}</title>
+            <script src="https://cdn.tailwindcss.com"><\/script>
+            <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+            <style>
+                body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-family: 'Plus Jakarta Sans', sans-serif; }
+                .neo-card { border: 3px solid #0f172a; box-shadow: 5px 5px 0px 0px #0f172a; }
+                .section { border: 2px solid #0f172a; border-radius: 1rem; padding: 1.5rem; margin-bottom: 1.5rem; page-break-inside: avoid; }
+                .prompt { background-color: #fef9c3; border: 2px solid #0f172a; padding: 1rem; margin: 0.75rem 0; border-radius: 0.75rem; }
+                .response { background-color: #f8fafc; border: 2px solid #0f172a; padding: 1rem; margin-top: 0.75rem; border-radius: 0.75rem; white-space: pre-wrap; word-break: break-word; }
+            </style></head><body class="p-8 bg-white">${printElement.outerHTML}</body></html>`);
+        printWindow.document.close();
+        setTimeout(() => { printWindow.print(); printWindow.close(); }, 500);
+    };
+
+    const handlePrintPortfolio = () => {
+        const { userName, refinementTasks, useCaseData, challengeData, reflectionData } = state;
+        const formatText = (text) => text ? text.replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br>') : '<em>Not provided</em>';
+        const portfolioContent = `
+            <div id="portfolio-content" class="p-8 bg-white">
+                <h1 class="text-3xl font-black uppercase text-center mb-1 text-slate-900">Prompt Engineering Portfolio</h1>
+                <h2 class="text-lg font-bold text-center mb-8 text-slate-600">Portfolio for: ${formatText(userName || 'Learner')}</h2>
+                <div class="section"><h3 class="text-xl font-black uppercase text-slate-900 mb-4">Refinement Task</h3><div class="prompt"><strong>Original:</strong> "Give me ideas for a business."</div><div class="response"><strong>Your Improved Prompt:</strong><br>${formatText(refinementTasks.biz)}</div><hr class="my-4"><div class="prompt"><strong>Original:</strong> "Write an email."</div><div class="response"><strong>Your Improved Prompt:</strong><br>${formatText(refinementTasks.email)}</div><hr class="my-4"><div class="prompt"><strong>Original:</strong> "Explain generative AI."</div><div class="response"><strong>Your Improved Prompt:</strong><br>${formatText(refinementTasks.genai)}</div></div>
+                <div class="section"><h3 class="text-xl font-black uppercase text-slate-900 mb-4">Use Case Practice</h3><p><strong>Your Goal:</strong> ${formatText(useCaseData.goal)}</p><div class="prompt"><strong>Your Draft Prompt:</strong><br>${formatText(useCaseData.draft)}</div><div class="response"><strong>AI Output:</strong><br>${formatText(useCaseData.output)}</div><div class="prompt"><strong>Your Revised Prompt:</strong><br>${formatText(useCaseData.revised)}</div></div>
+                <div class="section"><h3 class="text-xl font-black uppercase text-slate-900 mb-4">Optional Prompt Challenge</h3><p><strong>Input Text:</strong> ${formatText(challengeData.inputText)}</p><div class="prompt"><strong>Your Prompt:</strong><br>${formatText(challengeData.promptText)}</div><div class="response"><strong>AI Output:</strong><br>${formatText(challengeData.output)}</div></div>
+                <div class="section"><h3 class="text-xl font-black uppercase text-slate-900 mb-4">Reflection</h3><p><strong>What part of the prompt made the biggest difference?</strong></p><div class="response">${formatText(reflectionData.difference)}</div><p class="mt-4"><strong>How will you apply this in your day-to-day work?</strong></p><div class="response">${formatText(reflectionData.apply)}</div></div>
+            </div>`;
+        const tempDiv = document.createElement('div');
+        tempDiv.innerHTML = portfolioContent;
+        tempDiv.style.display = 'none';
+        document.body.appendChild(tempDiv);
+        handlePrint('portfolio-content', `Portfolio for ${userName || 'Learner'}`);
+        document.body.removeChild(tempDiv);
+    };
+
+    const handleMainContentClick = (e) => {
+        const { target } = e;
+        const reviewItem = target.closest('.review-item');
+        const challengeBtn = target.closest('.challenge-btn');
+        const btn = target.closest('button');
+
+        if (reviewItem) {
+            handleReviewItemClick(reviewItem);
+        } else if (challengeBtn) {
+            handleChallengeBtnClick(challengeBtn);
+        } else if (btn?.id === 'check-answers-btn') {
+            handleCheckMatchingAnswers();
+        } else if (btn?.id === 'print-portfolio-btn') {
+            handlePrintPortfolio();
+        } else if (btn?.id === 'view-progress-btn') {
+            renderChecklist();
+            DOM.checklistModal.classList.remove('hidden');
+        } else if (btn?.id === 'get-certificate-btn' && state.completion >= 100) {
+            state.showCertificate = true;
+            updateView();
+        }
+    };
+
+    const handleCertificateViewClick = (e) => {
+        const btn = e.target.closest('button');
+        if (btn?.id === 'back-to-app-btn') {
+            state.showCertificate = false;
+            updateView();
+        } else if (btn?.id === 'print-certificate-btn') {
+            handlePrint('certificate-content', 'Certificate of Completion');
+        }
+    };
+
+    state.theme = localStorage.getItem('gbai_m1_theme') || 'light';
+    state.fontSize = localStorage.getItem('gbai_m1_fontSize') || 'text-base';
+    applyTheme();
+    applyFontSize();
+    renderApp();
+    calculateCompletion();
+
+    DOM.mainContent.addEventListener('input', handleMainContentInput);
+    DOM.mainContent.addEventListener('click', handleMainContentClick);
+    DOM.certificateView.addEventListener('click', handleCertificateViewClick);
+    document.getElementById('theme-toggle-btn').addEventListener('click', handleThemeToggle);
+    DOM.fontSizeSlider.addEventListener('input', handleFontSizeChange);
+    document.getElementById('close-checklist-btn').addEventListener('click', () => DOM.checklistModal.classList.add('hidden'));
+});
+</script>
+</body>
+</html>

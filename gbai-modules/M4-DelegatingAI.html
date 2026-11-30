@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M4: Delegating with Generative AI | Go Beyond with AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#0f172a',
+                        highlight: '#FACC15',
+                        accent: '#0D9488',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8FAFC;
+            background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            color: #0f172a;
+        }
+        .neo-card {
+            border: 3px solid #0f172a;
+            box-shadow: 5px 5px 0px 0px #0f172a;
+        }
+        .neo-btn {
+            border: 3px solid #0f172a;
+            box-shadow: 4px 4px 0px 0px #0f172a;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+        }
+        .neo-btn:hover:not(:disabled) {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px #0f172a;
+        }
+        .neo-btn:active:not(:disabled) {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px #0f172a;
+        }
+        .neo-input {
+            border: 2px solid #0f172a;
+            transition: box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+        .neo-input:focus {
+            outline: none;
+            box-shadow: 3px 3px 0px 0px #0D9488;
+        }
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+        .custom-checkbox {
+            appearance: none;
+            background-color: #fff;
+            border: 2px solid #0f172a;
+            border-radius: 0.375rem;
+            width: 1.25rem;
+            height: 1.25rem;
+            display: inline-block;
+            position: relative;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .custom-checkbox:checked {
+            background-color: #0D9488;
+            border-color: #0f172a;
+        }
+        .custom-checkbox:checked::after {
+            content: '';
+            position: absolute;
+            left: 0.35rem;
+            top: 0.12rem;
+            width: 0.35rem;
+            height: 0.7rem;
+            border: solid white;
+            border-width: 0 3px 3px 0;
+            transform: rotate(45deg);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white border-b-4 border-dark sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-indigo-300 border-2 border-dark flex items-center justify-center font-black text-dark flex-shrink-0 shadow-[2px_2px_0px_0px_#0f172a]">
+                    M4
+                </div>
+                <div class="min-w-0">
+                    <p class="text-[11px] font-black uppercase tracking-wider text-accent">Go Beyond with AI</p>
+                    <h1 class="text-base sm:text-xl font-black uppercase tracking-tight text-dark truncate">Delegating with Generative AI</h1>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 bg-slate-100 border-2 border-dark px-2.5 py-1 rounded-xl">
+                <button id="decrease-font" type="button" class="px-1.5 py-0.5 font-black text-dark cursor-pointer" aria-label="Decrease font size">−</button>
+                <span id="font-size-display" class="text-xs font-black tabular-nums w-10 text-center">16px</span>
+                <button id="increase-font" type="button" class="px-1.5 py-0.5 font-black text-dark cursor-pointer" aria-label="Increase font size">+</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-10 flex-grow">
+        <!-- Intro Card -->
+        <section class="neo-card bg-white rounded-2xl p-6 sm:p-8 mb-8">
+            <p class="text-base sm:text-lg font-medium text-slate-700 mb-5">
+                Learn how to build and deploy specialized AI assistants and workflow chatbots directly inside modern AI platforms.
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5">
+                <span class="text-xs font-black uppercase tracking-wider text-slate-600 mr-1">Tools Covered:</span>
+                <a href="https://poe.com" target="_blank" rel="noopener noreferrer" class="neo-btn px-3.5 py-1.5 bg-white hover:bg-highlight text-dark text-xs font-black uppercase rounded-xl inline-flex items-center gap-1.5">
+                    <span>Poe</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+                <a href="https://ai.meta.com" target="_blank" rel="noopener noreferrer" class="neo-btn px-3.5 py-1.5 bg-white hover:bg-highlight text-dark text-xs font-black uppercase rounded-xl inline-flex items-center gap-1.5">
+                    <span>Meta AI Studio</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+            </div>
+        </section>
+
+        <main class="space-y-6">
+            <!-- Section 1 -->
+            <details class="neo-card bg-white rounded-2xl group overflow-hidden" open>
+                <summary class="flex justify-between items-center cursor-pointer p-5 sm:p-6 hover:bg-slate-50 transition-colors">
+                    <span class="flex items-center gap-4">
+                        <span class="w-11 h-11 rounded-xl bg-indigo-300 border-2 border-dark flex items-center justify-center text-dark flex-shrink-0 shadow-[2px_2px_0px_0px_#0f172a]">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </span>
+                        <span class="text-lg sm:text-xl font-black uppercase tracking-tight text-dark">1. Why Delegate to Chatbots?</span>
+                    </span>
+                    <i class="fa-solid fa-chevron-down text-dark transition-transform duration-200 group-open:rotate-180"></i>
+                </summary>
+                <div class="px-5 sm:px-6 pb-6 pt-4 border-t-2 border-slate-200 space-y-4">
+                    <p class="font-medium text-slate-700">Teams handle recurring inquiries, intake questions, and repetitive preparation tasks every day. Custom AI assistants can:</p>
+                    <ul class="list-disc list-inside space-y-1.5 font-medium text-slate-700">
+                        <li>Save time by automating common FAQs</li>
+                        <li>Improve response speed and consistency</li>
+                        <li>Handle multiple conversations simultaneously</li>
+                        <li>Provide 24/7 availability</li>
+                    </ul>
+                    <h3 class="font-black text-sm uppercase tracking-wider text-dark pt-2">Example Workflows</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-3.5 bg-slate-50 border-2 border-dark rounded-xl text-sm font-medium"><strong>Consulting Firm:</strong> Automate initial client intake questions</div>
+                        <div class="p-3.5 bg-slate-50 border-2 border-dark rounded-xl text-sm font-medium"><strong>E-commerce Store:</strong> Provide instant product information</div>
+                        <div class="p-3.5 bg-slate-50 border-2 border-dark rounded-xl text-sm font-medium"><strong>Operations &amp; HR:</strong> Answer internal policy queries</div>
+                        <div class="p-3.5 bg-slate-50 border-2 border-dark rounded-xl text-sm font-medium"><strong>Marketing Agency:</strong> Qualify leads before discovery calls</div>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Section 2 -->
+            <details class="neo-card bg-white rounded-2xl group overflow-hidden">
+                <summary class="flex justify-between items-center cursor-pointer p-5 sm:p-6 hover:bg-slate-50 transition-colors">
+                    <span class="flex items-center gap-4">
+                        <span class="w-11 h-11 rounded-xl bg-emerald-300 border-2 border-dark flex items-center justify-center text-dark flex-shrink-0 shadow-[2px_2px_0px_0px_#0f172a]">
+                            <i class="fa-solid fa-comments"></i>
+                        </span>
+                        <span class="text-lg sm:text-xl font-black uppercase tracking-tight text-dark">2. Poe Chatbot for Text Tasks</span>
+                    </span>
+                    <i class="fa-solid fa-chevron-down text-dark transition-transform duration-200 group-open:rotate-180"></i>
+                </summary>
+                <div class="px-5 sm:px-6 pb-6 pt-4 border-t-2 border-slate-200 space-y-6">
+                    <div>
+                        <h3 class="font-black text-sm uppercase tracking-wider text-dark mb-2">2.1 What is Poe?</h3>
+                        <p class="font-medium text-slate-700">Poe (<a href="https://poe.com" target="_blank" rel="noopener noreferrer" class="text-accent font-bold hover:underline">poe.com</a>) lets you configure a custom AI assistant with system instructions, personality, and starter prompts.</p>
+                        <p class="mt-2 text-sm font-bold text-dark">Best for: Client Q&amp;A, structured summaries, and internal knowledge bases.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-black text-sm uppercase tracking-wider text-dark mb-2">2.2 Step-by-Step Guide</h3>
+                        <ol class="list-decimal list-inside space-y-2 text-sm sm:text-base font-medium text-slate-700">
+                            <li><strong>Open Bot Builder:</strong> Go to poe.com and click "Create a bot."</li>
+                            <li><strong>Choose a Base Model:</strong> Pick the model best suited to detailed writing or fast Q&amp;A.</li>
+                            <li><strong>Write Bot Instructions:</strong> Define role, audience, tone, and escalation boundaries.</li>
+                            <li><strong>Add a Welcome Message:</strong> Set a clear opening message for visitors.</li>
+                            <li><strong>Add Suggested Prompts:</strong> Provide clickable starting questions.</li>
+                            <li><strong>Save &amp; Test:</strong> Verify accuracy, tone, and formatting across edge cases.</li>
+                        </ol>
+                    </div>
+                    <div class="bg-emerald-50 p-5 rounded-xl border-2 border-dark space-y-4">
+                        <h3 class="font-black text-base uppercase text-dark">Poe Self-Guided Practice</h3>
+                        <div class="space-y-2.5 text-sm font-semibold">
+                            <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="custom-checkbox progress-checkbox">Write bot instructions (150–200 words).</label>
+                            <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="custom-checkbox progress-checkbox">Add welcome message (1–2 sentences).</label>
+                            <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="custom-checkbox progress-checkbox">Add 3 suggested prompts.</label>
+                            <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="custom-checkbox progress-checkbox">Test and refine based on responses.</label>
+                            <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="custom-checkbox progress-checkbox">Verify brand tone, escalation rules, and consistency.</label>
+                        </div>
+                        <div class="pt-3 border-t-2 border-dark">
+                            <label class="flex items-center font-black text-sm uppercase text-dark gap-3 cursor-pointer"><input type="checkbox" class="custom-checkbox progress-checkbox">Mark Poe Activity as Completed</label>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Section 3 -->
+            <details class="neo-card bg-white rounded-2xl group overflow-hidden">
+                <summary class="flex justify-between items-center cursor-pointer p-5 sm:p-6 hover:bg-slate-50 transition-colors">
+                    <span class="flex items-center gap-4">
+                        <span class="w-11 h-11 rounded-xl bg-sky-300 border-2 border-dark flex items-center justify-center text-dark flex-shrink-0 shadow-[2px_2px_0px_0px_#0f172a]">
+                            <i class="fa-solid fa-bolt"></i>
+                        </span>
+                        <span class="text-lg sm:text-xl font-black uppercase tracking-tight text-dark">3. Meta AI Studio for Social Engagement</span>
+                    </span>
+                    <i class="fa-solid fa-chevron-down text-dark transition-transform duration-200 group-open:rotate-180"></i>
+                </summary>
+                <div class="px-5 sm:px-6 pb-6 pt-4 border-t-2 border-slate-200 space-y-6">
+                    <div>
+                        <h3 class="font-black text-sm uppercase tracking-wider text-dark mb-2">3.1 What is Meta AI Studio?</h3>
+                        <p class="font-medium text-slate-700">Meta AI Studio lets you build AI assistants tailored for Messenger, Instagram, and WhatsApp channels.</p>
+                        <p class="mt-2 text-sm font-bold text-dark">Best for: Marketing engagement, social support, and lead qualification.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-black text-sm uppercase tracking-wider text-dark mb-2">3.2 Step-by-Step Guide</h3>
+                        <ol class="list-decimal list-inside space-y-2 text-sm sm:text-base font-medium text-slate-700">
+                            <li><strong>Access AI Studio:</strong> Visit <a href="https://ai.meta.com" target="_blank" rel="noopener noreferrer" class="text-accent font-bold hover:underline">ai.meta.com</a> and select "Create AI."</li>
+                            <li><strong>Name &amp; Describe:</strong> Set a clear name and purpose.</li>
+                            <li><strong>Set Behavior Guardrails:</strong> Define style, do's, and don'ts.</li>
+                            <li><strong>Add Greeting &amp; Starters:</strong> Provide helpful conversation starters.</li>
+                            <li><strong>Publish &amp; Test:</strong> Check clear queries, vague requests, and off-topic handling.</li>
+                        </ol>
+                    </div>
+                    <div class="bg-sky-50 p-5 rounded-xl border-2 border-dark space-y-4">
+                        <h3 class="font-black text-base uppercase text-dark">Meta AI Studio Self-Guided Practice</h3>
+                        <div class="space-y-2.5 text-sm font-semibold">
+                            <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="custom-checkbox progress-checkbox">Define name, description, and personality.</label>
+                            <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="custom-checkbox progress-checkbox">Add welcome message and 3 starter prompts.</label>
+                            <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="custom-checkbox progress-checkbox">Test clear, vague, and off-topic queries.</label>
+                            <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="custom-checkbox progress-checkbox">Confirm natural, brand-safe responses.</label>
+                        </div>
+                        <div class="pt-3 border-t-2 border-dark">
+                            <label class="flex items-center font-black text-sm uppercase text-dark gap-3 cursor-pointer"><input type="checkbox" class="custom-checkbox progress-checkbox">Mark Meta AI Studio Activity as Completed</label>
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Section 4 -->
+            <details class="neo-card bg-white rounded-2xl group overflow-hidden">
+                <summary class="flex justify-between items-center cursor-pointer p-5 sm:p-6 hover:bg-slate-50 transition-colors">
+                    <span class="flex items-center gap-4">
+                        <span class="w-11 h-11 rounded-xl bg-highlight border-2 border-dark flex items-center justify-center text-dark flex-shrink-0 shadow-[2px_2px_0px_0px_#0f172a]">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </span>
+                        <span class="text-lg sm:text-xl font-black uppercase tracking-tight text-dark">4. Comparative Reflection</span>
+                    </span>
+                    <i class="fa-solid fa-chevron-down text-dark transition-transform duration-200 group-open:rotate-180"></i>
+                </summary>
+                <div class="px-5 sm:px-6 pb-6 pt-4 border-t-2 border-slate-200 space-y-4">
+                    <ol class="list-decimal list-inside space-y-2 font-medium text-slate-700">
+                        <li>Pick one workflow role (e.g., Support Agent, Onboarding Assistant).</li>
+                        <li>Build the same assistant in both Poe and Meta AI Studio.</li>
+                        <li>Test both with an FAQ, a complex request, and an off-topic question.</li>
+                    </ol>
+                    <div class="space-y-2.5 text-sm font-semibold pt-2">
+                        <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="custom-checkbox progress-checkbox">Compared answer quality across both platforms</label>
+                        <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="custom-checkbox progress-checkbox">Evaluated ease of tuning and prompt updates</label>
+                        <label class="flex items-center gap-3 cursor-pointer"><input type="checkbox" class="custom-checkbox progress-checkbox">Identified best fit for your audience</label>
+                    </div>
+                    <div class="pt-3 border-t-2 border-slate-200">
+                        <label class="flex items-center font-black text-sm uppercase text-dark gap-3 cursor-pointer"><input type="checkbox" class="custom-checkbox progress-checkbox">Mark Comparative Reflection as Completed</label>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Section 5 -->
+            <details class="neo-card bg-white rounded-2xl group overflow-hidden">
+                <summary class="flex justify-between items-center cursor-pointer p-5 sm:p-6 hover:bg-slate-50 transition-colors">
+                    <span class="flex items-center gap-4">
+                        <span class="w-11 h-11 rounded-xl bg-pink-300 border-2 border-dark flex items-center justify-center text-dark flex-shrink-0 shadow-[2px_2px_0px_0px_#0f172a]">
+                            <i class="fa-solid fa-upload"></i>
+                        </span>
+                        <span class="text-lg sm:text-xl font-black uppercase tracking-tight text-dark">5. Final Project Submission</span>
+                    </span>
+                    <i class="fa-solid fa-chevron-down text-dark transition-transform duration-200 group-open:rotate-180"></i>
+                </summary>
+                <div class="px-5 sm:px-6 pb-6 pt-4 border-t-2 border-slate-200 space-y-4">
+                    <div class="space-y-4">
+                        <div>
+                            <label for="reflection" class="block text-xs font-black uppercase tracking-wider text-dark mb-1.5">Written Reflection (200–300 words)</label>
+                            <textarea id="reflection" rows="5" class="neo-input w-full p-3.5 bg-slate-50 rounded-xl font-medium" placeholder="Reflect on the process, comparing both platforms..."></textarea>
+                        </div>
+                        <div>
+                            <label for="chatbot-links" class="block text-xs font-black uppercase tracking-wider text-dark mb-1.5">Links to Your Published Chatbots</label>
+                            <textarea id="chatbot-links" rows="3" class="neo-input w-full p-3.5 bg-slate-50 rounded-xl font-medium" placeholder="Paste the links to your Poe and Meta AI chatbots here..."></textarea>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t-2 border-slate-200">
+                        <label class="flex items-center font-black text-sm uppercase text-dark gap-3 cursor-pointer"><input type="checkbox" class="custom-checkbox progress-checkbox">Mark Final Project as Completed</label>
+                    </div>
+                </div>
+            </details>
+        </main>
+
+        <!-- Progress & Completion -->
+        <section class="neo-card bg-white rounded-2xl p-6 sm:p-8 mt-10">
+            <h2 class="text-xl font-black uppercase text-dark mb-4">Module Progress &amp; Completion</h2>
+            <div class="flex items-center gap-3 mb-6">
+                <div class="flex-1 bg-slate-100 border-2 border-dark rounded-full h-4 overflow-hidden">
+                    <div id="progressBar" class="bg-accent h-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <span id="progressPercent" class="text-sm font-black tabular-nums text-dark">0%</span>
+            </div>
+            <div class="flex flex-wrap gap-3 mb-6">
+                <button id="completeButton" type="button" class="neo-btn bg-emerald-300 text-dark font-black text-xs uppercase py-3 px-5 rounded-xl cursor-pointer inline-flex items-center gap-2">
+                    <i class="fa-solid fa-check-double"></i>
+                    <span>Mark Module as Complete</span>
+                </button>
+                <button id="downloadPortfolioButton" type="button" class="neo-btn bg-white hover:bg-highlight text-dark font-black text-xs uppercase py-3 px-5 rounded-xl cursor-pointer inline-flex items-center gap-2">
+                    <i class="fa-solid fa-file-arrow-down"></i>
+                    <span>Download Portfolio</span>
+                </button>
+            </div>
+            <div class="pt-6 border-t-2 border-slate-200">
+                <label for="certificateName" class="block text-xs font-black uppercase tracking-wider text-dark mb-2">Your Name for Certificate</label>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <input type="text" id="certificateName" class="neo-input flex-grow px-4 py-3 bg-slate-50 rounded-xl font-bold text-dark" placeholder="Enter your full name">
+                    <button id="certificateButton" type="button" class="neo-btn bg-highlight text-dark font-black text-xs uppercase py-3 px-6 rounded-xl opacity-50 cursor-not-allowed whitespace-nowrap" disabled>
+                        Generate Certificate
+                    </button>
+                </div>
+            </div>
+            <p id="completionMessage" class="text-accent font-bold text-sm mt-4 hidden">Module completed! Enter your name and generate your certificate.</p>
+        </section>
+    </div>
+
+    <footer class="bg-dark text-white border-t-4 border-dark py-8 text-center mt-8">
+        <p class="text-sm sm:text-base font-black uppercase tracking-wider flex flex-wrap items-center justify-center gap-2">
+            <span>Designed by</span>
+            <a href="https://linkedin.com/in/fajarudinakbar" target="_blank" rel="noopener noreferrer" class="bg-highlight text-dark px-3 py-1 border-2 border-dark rounded-lg hover:bg-white transition-colors">
+                Fajarudin Akbar
+            </a>
+        </p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkboxes = document.querySelectorAll('.progress-checkbox');
+            const progressBar = document.getElementById('progressBar');
+            const progressPercent = document.getElementById('progressPercent');
+            const completeButton = document.getElementById('completeButton');
+            const certificateButton = document.getElementById('certificateButton');
+            const downloadPortfolioButton = document.getElementById('downloadPortfolioButton');
+            const completionMessage = document.getElementById('completionMessage');
+            const certificateNameInput = document.getElementById('certificateName');
+            const totalCheckboxes = checkboxes.length;
+
+            const increaseFontBtn = document.getElementById('increase-font');
+            const decreaseFontBtn = document.getElementById('decrease-font');
+            const fontSizeDisplay = document.getElementById('font-size-display');
+            const htmlElement = document.documentElement;
+            let currentFontSize = 16;
+
+            const updateFontSize = (size) => {
+                currentFontSize = Math.max(12, Math.min(22, size));
+                htmlElement.style.fontSize = `${currentFontSize}px`;
+                fontSizeDisplay.textContent = `${currentFontSize}px`;
+            };
+
+            increaseFontBtn.addEventListener('click', () => updateFontSize(currentFontSize + 1));
+            decreaseFontBtn.addEventListener('click', () => updateFontSize(currentFontSize - 1));
+
+            const updateProgress = () => {
+                const checkedCount = document.querySelectorAll('.progress-checkbox:checked').length;
+                const pct = totalCheckboxes > 0 ? Math.round((checkedCount / totalCheckboxes) * 100) : 0;
+                progressBar.style.width = `${pct}%`;
+                progressPercent.textContent = `${pct}%`;
+            };
+
+            const enableCertificateGeneration = () => {
+                completionMessage.classList.remove('hidden');
+                certificateButton.disabled = false;
+                certificateButton.classList.remove('opacity-50', 'cursor-not-allowed');
+                certificateButton.classList.add('cursor-pointer');
+            };
+
+            const downloadPortfolio = () => {
+                const reflection = document.getElementById('reflection').value;
+                const chatbotLinks = document.getElementById('chatbot-links').value;
+                const content = `My Portfolio - Module 4: Delegating with Generative AI\n=====================================================\n\nWritten Reflection:\n-------------------\n${reflection || 'No reflection provided.'}\n\nChatbot Links:\n--------------\n${chatbotLinks || 'No links provided.'}`;
+                const blob = new Blob([content], { type: 'text/plain' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = 'AI_Workflow_Chatbot_Portfolio.txt';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(link.href);
+            };
+
+            const generateCertificate = () => {
+                if (!window.jspdf) return;
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({ orientation: 'landscape' });
+                const userName = certificateNameInput.value.trim() || 'Participant';
+                const date = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+                doc.setFillColor(248, 250, 252);
+                doc.rect(0, 0, 297, 210, 'F');
+                doc.setLineWidth(2);
+                doc.setDrawColor(15, 23, 42);
+                doc.rect(12, 12, 273, 186);
+
+                doc.setFillColor(250, 204, 21);
+                doc.rect(106.5, 24, 84, 10, 'FD');
+                doc.setFontSize(9);
+                doc.setFont('helvetica', 'bold');
+                doc.setTextColor(15, 23, 42);
+                doc.text("GO BEYOND WITH AI", 148.5, 30.5, { align: "center" });
+
+                doc.setFontSize(30);
+                doc.text("CERTIFICATE OF COMPLETION", 148.5, 52, { align: "center" });
+
+                doc.setFontSize(13);
+                doc.setFont('helvetica', 'normal');
+                doc.text("This certificate is proudly presented to", 148.5, 68, { align: "center" });
+
+                doc.setFontSize(32);
+                doc.setFont('helvetica', 'bold');
+                doc.setTextColor(13, 148, 136);
+                doc.text(userName, 148.5, 90, { align: "center" });
+
+                doc.setFontSize(13);
+                doc.setFont('helvetica', 'normal');
+                doc.setTextColor(15, 23, 42);
+                doc.text("for successfully completing Module 4:", 148.5, 106, { align: "center" });
+
+                doc.setFontSize(20);
+                doc.setFont('helvetica', 'bold');
+                doc.text("Delegating with Generative AI", 148.5, 118, { align: "center" });
+
+                doc.setLineWidth(0.5);
+                doc.line(50, 158, 120, 158);
+                doc.line(175, 158, 245, 158);
+
+                doc.setFontSize(12);
+                doc.setFont('helvetica', 'bold');
+                doc.text("Fajarudin Akbar", 85, 166, { align: "center" });
+                doc.setFontSize(9);
+                doc.setTextColor(71, 85, 105);
+                doc.text("INSTRUCTOR", 85, 172, { align: "center" });
+
+                doc.setFontSize(12);
+                doc.setTextColor(15, 23, 42);
+                doc.text(date, 210, 166, { align: "center" });
+                doc.setFontSize(9);
+                doc.setTextColor(71, 85, 105);
+                doc.text("DATE OF COMPLETION", 210, 172, { align: "center" });
+
+                doc.save(`Certificate_${userName.replace(/ /g, '_')}.pdf`);
+            };
+
+            checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
+            completeButton.addEventListener('click', enableCertificateGeneration);
+            downloadPortfolioButton.addEventListener('click', downloadPortfolio);
+            certificateButton.addEventListener('click', generateCertificate);
+
+            updateProgress();
+            updateFontSize(16);
+        });
+    </script>
+</body>
+</html>

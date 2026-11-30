@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M3: Coding with Generative AI | Go Beyond with AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        dark: '#0f172a',
+                        highlight: '#FACC15',
+                        accent: '#0D9488',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8FAFC;
+            background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            color: #0f172a;
+        }
+        .neo-card {
+            border: 3px solid #0f172a;
+            box-shadow: 5px 5px 0px 0px #0f172a;
+        }
+        .neo-btn {
+            border: 3px solid #0f172a;
+            box-shadow: 4px 4px 0px 0px #0f172a;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+        }
+        .neo-btn:hover:not(:disabled) {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px #0f172a;
+        }
+        .neo-btn:active:not(:disabled) {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px #0f172a;
+        }
+        .neo-input {
+            border: 2px solid #0f172a;
+            transition: box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+        .neo-input:focus {
+            outline: none;
+            box-shadow: 3px 3px 0px 0px #0D9488;
+        }
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease-out;
+        }
+        .collapsible-content.open {
+            max-height: 2400px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <div id="app-container" class="flex-grow flex flex-col"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+
+    <script>
+        const moduleData = {
+            title: "Coding with Generative AI",
+            tools: [
+                { name: "ChatGPT Canvas", url: "https://chat.openai.com/" },
+                { name: "Gemini Canvas", url: "https://gemini.google.com/" },
+                { name: "Claude Artifact", url: "https://claude.ai/" }
+            ],
+            goal: "Learn how to create and run websites, web apps, and multimedia pages directly in AI tools — no external setup required.",
+            sections: [
+                {
+                    id: 1,
+                    title: "How Coding with AI Works",
+                    icon: "fa-solid fa-wand-magic-sparkles",
+                    badgeColor: "bg-sky-300",
+                    content: [
+                        "Choose what you want to build — a simple website, an interactive web app, or a page with multimedia (images, audio, video).",
+                        "Write a clear prompt — describe what you want, including layout, colors, and interactive features.",
+                        "Paste your prompt into an AI workspace like ChatGPT Canvas, Gemini Canvas, or Claude Artifact.",
+                        "Open Preview — the tool generates the code and renders your project live.",
+                        "Iterate and refine — add features or adjust the design through follow-up prompts."
+                    ]
+                },
+                {
+                    id: 2,
+                    title: "Understanding the Building Blocks",
+                    icon: "fa-solid fa-cubes",
+                    badgeColor: "bg-highlight",
+                    content: [
+                        { term: "HTML (Structure)", definition: "The skeleton of your page. It defines what appears on the page: headings, paragraphs, images, buttons, and links." },
+                        { term: "CSS (Style)", definition: "The visual appearance. It controls colors, fonts, spacing, borders, shadows, and responsive layout." },
+                        { term: "JavaScript (Interaction)", definition: "The logic and behavior. It makes buttons respond, updates state, animates elements, and processes user input." },
+                    ],
+                    note: "You do not need to memorize syntax to start building. The AI writes the code when you specify the structure, look, and behavior clearly."
+                },
+                {
+                    id: 3,
+                    title: "Prompt Templates & Keywords",
+                    icon: "fa-solid fa-code",
+                    badgeColor: "bg-emerald-300",
+                    content: [
+                        {
+                            type: "A. Static Website (Simple Pages)",
+                            use: "Portfolios, company landing pages, product showcases.",
+                            keywords: ["responsive design", "single-page", "header", "navigation", "footer", "hero section", "color scheme", "Google Fonts", "mobile-friendly"],
+                            template: 'Create a single-page responsive website with a hero section, about section, services section, and contact form. Use a [color scheme] and [font].'
+                        },
+                        {
+                            type: "B. Web App (Interactive Tools)",
+                            use: "Calculators, planners, trackers, interactive checklists.",
+                            keywords: ["interactive", "dynamic", "JavaScript functionality", "user input", "form validation", "real-time updates", "clean layout"],
+                            template: 'Build a responsive [type of app] with an input field, action buttons, and clear visual feedback. Use a bold, structured layout.'
+                        },
+                        {
+                            type: "C. Multimodal Page (Text + Media)",
+                            use: "Interactive guides, digital courses, product walkthroughs.",
+                            keywords: ["embed images", "audio", "video", "captions", "interactive gallery", "slideshow", "multilingual support"],
+                            template: 'Create an interactive page combining [media types], clear captions, and a responsive layout.'
+                        }
+                    ]
+                },
+                {
+                    id: 4,
+                    title: "Practice Tasks",
+                    icon: "fa-solid fa-laptop-code",
+                    badgeColor: "bg-indigo-300",
+                    content: [
+                        "Use the Static Website template to generate a clean personal or project showcase.",
+                        "Use the Web App template to build a practical tool (such as a habit tracker or budget calculator).",
+                        "Use the Multimodal template to design a visual guide with structured sections and media slots.",
+                        "Test your project in Preview mode and refine it with two follow-up prompts."
+                    ]
+                },
+                {
+                    id: 5,
+                    title: "Self-Check Before Moving On",
+                    icon: "fa-solid fa-circle-question",
+                    badgeColor: "bg-pink-300",
+                    isQuiz: true,
+                    content: [
+                        { question: "Can you explain what HTML, CSS, and JavaScript each handle in your own words?", id: "q1" },
+                        { question: "Can you name three useful keywords for each project type (Static, Web App, Multimodal)?", id: "q2" },
+                        { question: "Have you built and tested at least one working project in Preview mode?", id: "q3" }
+                    ],
+                    conclusion: "If you answered yes to all three, you are ready to build your final project!"
+                },
+                {
+                    id: 6,
+                    title: "Final Project",
+                    icon: "fa-solid fa-trophy",
+                    badgeColor: "bg-highlight",
+                    content: [
+                        "Choose one project category: Static Website, Interactive Web App, or Multimodal Page.",
+                        "Write your own prompt incorporating at least 5 keywords from the templates above.",
+                        "Generate your project in an AI Canvas or Artifact workspace.",
+                        "Test every button, form, and mobile breakpoint in Preview mode and refine until complete."
+                    ]
+                }
+            ]
+        };
+
+        const state = {
+            completedSections: {},
+            quizAnswers: {},
+            openSections: { 1: true },
+            userName: '',
+            baseFontSize: 16,
+            statusMessage: '',
+        };
+
+        function renderSectionContent(section) {
+            if (section.isQuiz) {
+                return `
+                    <div class="space-y-4">
+                        ${section.content.map(q => {
+                            const currentVal = state.quizAnswers[q.id];
+                            return `
+                            <div data-quiz-question="${q.id}" class="p-4 bg-slate-50 border-2 border-dark rounded-xl">
+                                <p class="font-bold text-dark">${q.question}</p>
+                                <div class="flex gap-3 mt-3">
+                                    <button type="button" data-action="answer-quiz" data-qid="${q.id}" data-value="true" class="neo-btn px-4 py-1.5 rounded-lg text-xs font-black uppercase cursor-pointer ${currentVal === true ? 'bg-emerald-300 text-dark' : 'bg-white text-dark'}">Yes</button>
+                                    <button type="button" data-action="answer-quiz" data-qid="${q.id}" data-value="false" class="neo-btn px-4 py-1.5 rounded-lg text-xs font-black uppercase cursor-pointer ${currentVal === false ? 'bg-red-300 text-dark' : 'bg-white text-dark'}">No</button>
+                                </div>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                    <p class="mt-5 p-4 bg-yellow-100 border-2 border-dark rounded-xl text-dark font-bold text-sm">${section.conclusion}</p>
+                `;
+            }
+
+            if (section.title === "Understanding the Building Blocks") {
+                return `
+                    <div class="space-y-3">
+                        ${section.content.map(item => `
+                            <div class="p-4 bg-slate-50 border-2 border-dark rounded-xl">
+                                <p class="font-black text-dark uppercase text-sm mb-1">${item.term}</p>
+                                <p class="text-slate-700 font-medium text-sm sm:text-base">${item.definition}</p>
+                            </div>
+                        `).join('')}
+                        ${section.note ? `<p class="mt-4 p-4 bg-sky-100 border-2 border-dark rounded-xl text-dark font-bold text-sm">${section.note}</p>` : ''}
+                    </div>`;
+            }
+
+            if (section.title === "Prompt Templates & Keywords") {
+                return `
+                    <div class="space-y-5">
+                        ${section.content.map(template => `
+                            <div class="p-5 border-2 border-dark rounded-xl bg-slate-50 space-y-3">
+                                <h4 class="font-black text-base uppercase text-dark">${template.type}</h4>
+                                <p class="text-sm font-medium text-slate-700"><strong>Best for:</strong> ${template.use}</p>
+                                <div>
+                                    <p class="text-xs font-black uppercase tracking-wider text-slate-600 mb-1.5">Keywords</p>
+                                    <p class="text-xs font-mono text-slate-700 bg-white border-2 border-dark rounded-lg p-2.5">${template.keywords.join(' · ')}</p>
+                                </div>
+                                <div>
+                                    <p class="text-xs font-black uppercase tracking-wider text-slate-600 mb-1.5">Template</p>
+                                    <p class="p-3 bg-yellow-100 border-2 border-dark rounded-lg font-mono text-xs sm:text-sm text-dark">"${template.template}"</p>
+                                </div>
+                            </div>`).join('')}
+                    </div>`;
+            }
+
+            return `<ul class="list-disc list-inside space-y-2.5 font-medium text-slate-700">${section.content.map(item => `<li>${item}</li>`).join('')}</ul>`;
+        }
+
+        function renderCertificate() {
+            const currentDate = new Date().toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
+            const esc = (s) => String(s || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            return `
+                <div id="certificate-modal" class="fixed inset-0 bg-slate-900/80 flex flex-col items-center justify-center p-4 z-50">
+                    <div class="flex flex-wrap gap-3 mb-4">
+                        <button type="button" data-action="download-pdf" class="neo-btn px-5 py-2.5 bg-highlight text-dark font-black text-xs uppercase rounded-xl inline-flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Download PDF</span>
+                        </button>
+                        <button type="button" data-action="close-certificate" class="neo-btn px-5 py-2.5 bg-white text-dark font-black text-xs uppercase rounded-xl inline-flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-xmark"></i>
+                            <span>Close</span>
+                        </button>
+                    </div>
+                    <p id="pdf-status" class="text-xs font-bold text-white mb-2"></p>
+                    <div id="certificate-content" class="bg-white neo-card rounded-2xl w-full max-w-3xl p-8 sm:p-12 text-center">
+                        <span class="inline-block bg-sky-300 border-2 border-dark px-4 py-1 text-xs font-black uppercase mb-5">Go Beyond with AI</span>
+                        <h1 class="text-3xl sm:text-4xl font-black uppercase text-dark tracking-tight mb-4">Certificate of Completion</h1>
+                        <p class="text-sm sm:text-base font-bold text-slate-600 mb-4">This certificate is proudly presented to</p>
+                        <h2 class="text-3xl sm:text-5xl font-black text-accent mb-4">${esc(state.userName) || 'Learner'}</h2>
+                        <p class="text-sm sm:text-base font-semibold text-slate-600">for successfully completing Module 3:</p>
+                        <p class="text-xl sm:text-2xl font-black uppercase text-dark mt-1 mb-8">Coding with Generative AI</p>
+                        <div class="flex flex-col sm:flex-row justify-between items-center pt-6 border-t-2 border-dark gap-6">
+                            <div class="text-center">
+                                <p class="text-lg font-black text-dark">Fajarudin Akbar</p>
+                                <p class="text-xs font-black uppercase tracking-wider text-slate-500">Instructor</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-base font-black text-dark">${currentDate}</p>
+                                <p class="text-xs font-black uppercase tracking-wider text-slate-500">Date</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        function renderApp() {
+            const completedCount = Object.values(state.completedSections).filter(Boolean).length;
+            const progress = Math.round((completedCount / moduleData.sections.length) * 100);
+
+            document.getElementById('app-container').innerHTML = `
+                <header class="bg-white border-b-4 border-dark sticky top-0 z-40">
+                    <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-sky-300 border-2 border-dark flex items-center justify-center font-black text-dark flex-shrink-0 shadow-[2px_2px_0px_0px_#0f172a]">
+                                M3
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-[11px] font-black uppercase tracking-wider text-accent">Go Beyond with AI</p>
+                                <h1 class="text-base sm:text-xl font-black uppercase tracking-tight text-dark truncate">${moduleData.title}</h1>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 bg-slate-100 border-2 border-dark px-2.5 py-1 rounded-xl">
+                            <button type="button" data-action="decrease-font" ${state.baseFontSize <= 12 ? 'disabled' : ''} class="px-1.5 py-0.5 font-black text-dark disabled:opacity-40 cursor-pointer" aria-label="Decrease font size">−</button>
+                            <span id="font-size-display" class="text-xs font-black tabular-nums w-10 text-center">${state.baseFontSize}px</span>
+                            <button type="button" data-action="increase-font" ${state.baseFontSize >= 22 ? 'disabled' : ''} class="px-1.5 py-0.5 font-black text-dark disabled:opacity-40 cursor-pointer" aria-label="Increase font size">+</button>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-10 flex-grow">
+                    <!-- Overview Card -->
+                    <div class="neo-card bg-white rounded-2xl p-6 sm:p-8 mb-8">
+                        <p class="text-base sm:text-lg font-medium text-slate-700 mb-5">${moduleData.goal}</p>
+                        <div class="flex flex-wrap items-center gap-2.5 mb-6">
+                            <span class="text-xs font-black uppercase tracking-wider text-slate-600 mr-1">Tools Covered:</span>
+                            ${moduleData.tools.map(tool => `
+                                <a href="${tool.url}" target="_blank" rel="noopener noreferrer" class="neo-btn px-3.5 py-1.5 bg-white hover:bg-highlight text-dark text-xs font-black uppercase rounded-xl inline-flex items-center gap-1.5">
+                                    <span>${tool.name}</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                            `).join('')}
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <span class="text-xs font-black uppercase tracking-wider text-slate-600">Module Progress</span>
+                                <span id="progress-text" class="text-sm font-black tabular-nums text-dark">${progress}%</span>
+                            </div>
+                            <div class="w-full bg-slate-100 border-2 border-dark rounded-full h-4 overflow-hidden">
+                                <div id="progress-bar" class="bg-accent h-full transition-all duration-300" style="width: ${progress}%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sections -->
+                    <main class="space-y-6">
+                        ${moduleData.sections.map(section => {
+                            const isOpen = Boolean(state.openSections[section.id]);
+                            const isDone = Boolean(state.completedSections[section.id]);
+                            return `
+                            <div class="section-card neo-card bg-white rounded-2xl overflow-hidden" data-section-id="${section.id}">
+                                <button type="button" class="w-full p-5 sm:p-6 text-left flex justify-between items-center gap-4 hover:bg-slate-50 transition-colors cursor-pointer" data-action="toggle-section">
+                                    <div class="flex items-center gap-4 min-w-0">
+                                        <div class="w-11 h-11 ${section.badgeColor} border-2 border-dark rounded-xl flex items-center justify-center text-dark flex-shrink-0 shadow-[2px_2px_0px_0px_#0f172a]">
+                                            <i class="${section.icon}"></i>
+                                        </div>
+                                        <h2 class="text-lg sm:text-xl font-black uppercase tracking-tight text-dark">${section.title}</h2>
+                                    </div>
+                                    <div class="flex items-center gap-3 flex-shrink-0">
+                                        ${isDone ? '<span class="bg-emerald-300 border-2 border-dark px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase">Done</span>' : ''}
+                                        <i class="fa-solid fa-chevron-down text-dark transition-transform ${isOpen ? 'rotate-180' : ''}"></i>
+                                    </div>
+                                </button>
+                                <div class="collapsible-content ${isOpen ? 'open' : ''}">
+                                    <div class="px-5 sm:px-6 pb-6 pt-4 border-t-2 border-slate-200">
+                                        ${renderSectionContent(section)}
+                                        <div class="mt-6 flex justify-end">
+                                            <button type="button" data-action="toggle-complete" class="neo-btn px-5 py-2.5 text-xs font-black uppercase rounded-xl cursor-pointer inline-flex items-center gap-2 ${isDone ? 'bg-emerald-300 text-dark' : 'bg-white hover:bg-highlight text-dark'}">
+                                                <i class="${isDone ? 'fa-solid fa-check' : 'fa-regular fa-square'}"></i>
+                                                <span>${isDone ? 'Completed' : 'Mark as Complete'}</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>`;
+                        }).join('')}
+                    </main>
+
+                    <!-- Completion Block -->
+                    <div id="completion-block" class="mt-10 neo-card bg-highlight rounded-2xl p-6 sm:p-8 text-center ${progress === 100 ? '' : 'hidden'}">
+                        <h3 class="text-2xl sm:text-3xl font-black uppercase text-dark mb-2">Module Complete!</h3>
+                        <p class="font-bold text-slate-800 mb-6">Enter your name below to generate your certificate.</p>
+                        <div class="flex flex-col sm:flex-row justify-center items-center gap-3 max-w-lg mx-auto">
+                            <input id="name-input" type="text" placeholder="Enter your full name" class="neo-input px-4 py-3 rounded-xl w-full bg-white font-bold text-dark" value="${state.userName}">
+                            <button id="generate-cert-btn" type="button" class="neo-btn w-full sm:w-auto px-6 py-3 bg-dark text-white font-black text-xs uppercase rounded-xl whitespace-nowrap disabled:opacity-40 cursor-pointer" ${!state.userName.trim() ? 'disabled' : ''}>
+                                Generate Certificate
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="bg-dark text-white border-t-4 border-dark py-8 text-center mt-8">
+                    <p class="text-sm sm:text-base font-black uppercase tracking-wider flex flex-wrap items-center justify-center gap-2">
+                        <span>Designed by</span>
+                        <a href="https://linkedin.com/in/fajarudinakbar" target="_blank" rel="noopener noreferrer" class="bg-highlight text-dark px-3 py-1 border-2 border-dark rounded-lg hover:bg-white transition-colors">
+                            Fajarudin Akbar
+                        </a>
+                    </p>
+                </footer>
+                <div id="certificate-container"></div>
+            `;
+
+            attachEventListeners();
+            document.documentElement.style.fontSize = `${state.baseFontSize}px`;
+        }
+
+        function handleAction(e) {
+            const actionEl = e.target.closest('[data-action]');
+            const action = actionEl?.dataset.action;
+            if (!action) return;
+
+            const sectionCard = e.target.closest('.section-card');
+            const sectionId = sectionCard ? Number(sectionCard.dataset.sectionId) : null;
+
+            switch (action) {
+                case 'toggle-section':
+                    state.openSections[sectionId] = !state.openSections[sectionId];
+                    renderApp();
+                    break;
+                case 'toggle-complete':
+                    state.completedSections[sectionId] = !state.completedSections[sectionId];
+                    renderApp();
+                    break;
+                case 'decrease-font':
+                    state.baseFontSize = Math.max(state.baseFontSize - 1, 12);
+                    renderApp();
+                    break;
+                case 'increase-font':
+                    state.baseFontSize = Math.min(state.baseFontSize + 1, 22);
+                    renderApp();
+                    break;
+                case 'answer-quiz':
+                    state.quizAnswers[actionEl.dataset.qid] = actionEl.dataset.value === 'true';
+                    renderApp();
+                    break;
+                case 'close-certificate':
+                    document.getElementById('certificate-container').innerHTML = '';
+                    break;
+                case 'download-pdf':
+                    handleDownloadPdf();
+                    break;
+            }
+        }
+
+        function handleInput(e) {
+            if (e.target.id === 'name-input') {
+                state.userName = e.target.value;
+                const btn = document.getElementById('generate-cert-btn');
+                if (btn) btn.disabled = !state.userName.trim();
+            }
+        }
+
+        function handleClick(e) {
+            if (e.target.id === 'generate-cert-btn' && state.userName.trim()) {
+                document.getElementById('certificate-container').innerHTML = renderCertificate();
+            }
+        }
+
+        function handleDownloadPdf() {
+            const statusEl = document.getElementById('pdf-status');
+            if (window.jspdf && window.html2canvas) {
+                const { jsPDF } = window.jspdf;
+                const input = document.getElementById('certificate-content');
+                if (input) {
+                    if (statusEl) statusEl.textContent = 'Generating PDF...';
+                    window.html2canvas(input, { scale: 2, useCORS: true, backgroundColor: '#ffffff' })
+                        .then((canvas) => {
+                            const imgData = canvas.toDataURL('image/png');
+                            const pdf = new jsPDF({ orientation: 'landscape', unit: 'px', format: [canvas.width, canvas.height] });
+                            pdf.addImage(imgData, 'PNG', 0, 0, canvas.width, canvas.height);
+                            pdf.save(`Certificate-${state.userName.trim().replace(/\s+/g, '-')}.pdf`);
+                            if (statusEl) statusEl.textContent = '';
+                        });
+                }
+            } else if (statusEl) {
+                statusEl.textContent = 'PDF library is still loading. Please try again in a moment.';
+            }
+        }
+
+        function attachEventListeners() {
+            const container = document.getElementById('app-container');
+            container.removeEventListener('click', handleAction);
+            container.removeEventListener('input', handleInput);
+            container.removeEventListener('click', handleClick);
+            container.addEventListener('click', handleAction);
+            container.addEventListener('input', handleInput);
+            container.addEventListener('click', handleClick);
+        }
+
+        document.addEventListener('DOMContentLoaded', renderApp);
+    </script>
+</body>
+</html>

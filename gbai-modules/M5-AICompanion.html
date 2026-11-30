@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M5: AI as Companion | Go Beyond with AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#0f172a',
+                        highlight: '#FACC15',
+                        accent: '#0D9488',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { font-size: 16px; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8FAFC;
+            background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            color: #0f172a;
+        }
+        .neo-card {
+            border: 3px solid #0f172a;
+            box-shadow: 5px 5px 0px 0px #0f172a;
+        }
+        .neo-btn {
+            border: 3px solid #0f172a;
+            box-shadow: 4px 4px 0px 0px #0f172a;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+        }
+        .neo-btn:hover:not(:disabled) {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px #0f172a;
+        }
+        .neo-btn:active:not(:disabled) {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px #0f172a;
+        }
+        .neo-input {
+            border: 2px solid #0f172a;
+            transition: box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+        .neo-input:focus {
+            outline: none;
+            box-shadow: 3px 3px 0px 0px #0D9488;
+        }
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+        .custom-checkbox {
+            appearance: none;
+            background-color: #fff;
+            border: 2px solid #0f172a;
+            border-radius: 0.375rem;
+            width: 1.25rem;
+            height: 1.25rem;
+            display: inline-block;
+            position: relative;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .custom-checkbox:checked {
+            background-color: #0D9488;
+            border-color: #0f172a;
+        }
+        .custom-checkbox:checked::after {
+            content: '';
+            position: absolute;
+            left: 0.35rem;
+            top: 0.12rem;
+            width: 0.35rem;
+            height: 0.7rem;
+            border: solid white;
+            border-width: 0 3px 3px 0;
+            transform: rotate(45deg);
+        }
+        .task-item input:checked + span {
+            text-decoration: line-through;
+            color: #64748b;
+        }
+        #toast {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: bottom 0.35s ease;
+            z-index: 1000;
+        }
+        #toast.show { bottom: 24px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white border-b-4 border-dark sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-pink-300 border-2 border-dark flex items-center justify-center font-black text-dark flex-shrink-0 shadow-[2px_2px_0px_0px_#0f172a]">
+                    M5
+                </div>
+                <div class="min-w-0">
+                    <p class="text-[11px] font-black uppercase tracking-wider text-accent">Go Beyond with AI</p>
+                    <h1 class="text-base sm:text-xl font-black uppercase tracking-tight text-dark truncate">AI as Companion</h1>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 bg-slate-100 border-2 border-dark px-2.5 py-1 rounded-xl">
+                <button id="decreaseFontBtn" type="button" class="px-1.5 py-0.5 font-black text-dark cursor-pointer" aria-label="Decrease font size">−</button>
+                <button id="resetFontBtn" type="button" class="px-1.5 py-0.5 text-xs font-black text-dark cursor-pointer" aria-label="Reset font size">A</button>
+                <button id="increaseFontBtn" type="button" class="px-1.5 py-0.5 font-black text-dark cursor-pointer" aria-label="Increase font size">+</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 flex-grow">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Sidebar Navigation & Progress -->
+            <aside class="lg:col-span-4 neo-card bg-white rounded-2xl p-5 lg:sticky lg:top-24">
+                <p class="text-xs font-black uppercase tracking-wider text-slate-500 mb-3">Module Sections</p>
+                <nav id="navigation" class="space-y-2">
+                    <a href="#introduction" class="nav-link block px-4 py-2.5 rounded-xl border-2 border-dark text-sm font-black uppercase transition-colors">1. Introduction</a>
+                    <a href="#part1" class="nav-link block px-4 py-2.5 rounded-xl border-2 border-dark text-sm font-black uppercase transition-colors">2. ChatGPT Voice</a>
+                    <a href="#part2" class="nav-link block px-4 py-2.5 rounded-xl border-2 border-dark text-sm font-black uppercase transition-colors">3. Google AI Studio</a>
+                    <a href="#part3" class="nav-link block px-4 py-2.5 rounded-xl border-2 border-dark text-sm font-black uppercase transition-colors">4. Copilot Vision</a>
+                    <a href="#final-project" class="nav-link block px-4 py-2.5 rounded-xl border-2 border-dark text-sm font-black uppercase transition-colors">5. Project &amp; Reflection</a>
+                </nav>
+                <div class="mt-6 pt-5 border-t-2 border-slate-200">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-xs font-black uppercase tracking-wider text-slate-600">Module Progress</span>
+                        <span id="progress-percent" class="text-sm font-black tabular-nums text-dark">0%</span>
+                    </div>
+                    <div id="progress-bar-container" class="w-full bg-slate-100 border-2 border-dark rounded-full h-3.5 overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+                        <div id="progress-bar-fill" class="bg-accent h-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main id="main-content" class="lg:col-span-8 space-y-6">
+                <!-- Section: Introduction -->
+                <section id="introduction" class="content-section neo-card bg-white rounded-2xl p-6 sm:p-8">
+                    <div class="flex items-center gap-4 pb-4 mb-6 border-b-2 border-slate-200">
+                        <div class="w-12 h-12 bg-pink-300 border-2 border-dark rounded-xl flex items-center justify-center text-dark shadow-[2px_2px_0px_0px_#0f172a]">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-dark">AI as Companion</h2>
+                    </div>
+                    <p class="font-medium text-slate-700 mb-6">AI has evolved beyond text boxes into real-time companions that listen, stream, and see context alongside you. In this module, explore three leading companions for daily work and learning:</p>
+                    <div class="space-y-3 mb-6">
+                        <div class="p-4 bg-slate-50 border-2 border-dark rounded-xl"><strong class="text-dark">ChatGPT Voice</strong> — conversational, hands-free voice assistance.</div>
+                        <div class="p-4 bg-slate-50 border-2 border-dark rounded-xl"><strong class="text-dark">Google AI Studio Stream</strong> — live multimodal streaming across voice, video, and screen.</div>
+                        <div class="p-4 bg-slate-50 border-2 border-dark rounded-xl"><strong class="text-dark">Copilot Vision</strong> — visual + voice guidance directly inside browser and desktop workflows.</div>
+                    </div>
+                    <p class="text-xs font-black uppercase tracking-wider text-dark mb-3">Learning Outcomes</p>
+                    <ul class="space-y-2 font-medium text-slate-700 list-disc list-inside">
+                        <li>Understand the core strengths of voice, live-stream, and vision companions.</li>
+                        <li>Practice each companion with guided, real-world scenarios.</li>
+                        <li>Reflect on privacy, ethics, and daily workflow integration.</li>
+                    </ul>
+                </section>
+
+                <!-- Section: Part 1 -->
+                <section id="part1" class="content-section neo-card bg-white rounded-2xl p-6 sm:p-8 space-y-6">
+                    <div class="flex items-center gap-4 pb-4 border-b-2 border-slate-200">
+                        <div class="w-12 h-12 bg-highlight border-2 border-dark rounded-xl flex items-center justify-center text-dark shadow-[2px_2px_0px_0px_#0f172a]">
+                            <i class="fa-solid fa-microphone"></i>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-dark">Part 1: ChatGPT Voice</h2>
+                    </div>
+                    <div class="p-4 bg-slate-50 border-2 border-dark rounded-xl">
+                        <h3 class="text-xs font-black uppercase tracking-wider text-dark mb-1">What It Is</h3>
+                        <p class="font-medium text-slate-700">ChatGPT Voice turns ChatGPT into a real-time conversational partner on mobile and desktop apps.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-black uppercase tracking-wider text-dark mb-2">Key Features &amp; Setup</h3>
+                        <ul class="list-disc list-inside space-y-1.5 text-sm sm:text-base font-medium text-slate-700">
+                            <li>Natural multi-turn spoken dialogue with near real-time responses.</li>
+                            <li>Hands-free brainstorming, rehearsal, and Q&amp;A across devices.</li>
+                            <li>Tap the voice icon in the app, choose a voice, and speak naturally.</li>
+                        </ul>
+                    </div>
+                    <div class="p-5 bg-yellow-50 border-2 border-dark rounded-xl space-y-3">
+                        <h3 class="text-sm font-black uppercase text-dark">Practice Activities</h3>
+                        <label class="task-item flex items-start gap-3 cursor-pointer text-sm font-semibold"><input type="checkbox" class="custom-checkbox mt-0.5"><span><strong>Client Meeting Prep:</strong> Ask ChatGPT Voice to roleplay a stakeholder and rehearse your pitch.</span></label>
+                        <label class="task-item flex items-start gap-3 cursor-pointer text-sm font-semibold"><input type="checkbox" class="custom-checkbox mt-0.5"><span><strong>Decision Making:</strong> Talk through the pros and cons of an upcoming project decision.</span></label>
+                        <label class="task-item flex items-start gap-3 cursor-pointer text-sm font-semibold"><input type="checkbox" class="custom-checkbox mt-0.5"><span><strong>Daily Companion:</strong> Summarize key ideas or outline your priorities hands-free.</span></label>
+                        <textarea class="neo-input w-full mt-2 p-3 rounded-xl bg-white text-sm font-medium" rows="3" placeholder="Add your reflection notes here..."></textarea>
+                    </div>
+                </section>
+
+                <!-- Section: Part 2 -->
+                <section id="part2" class="content-section neo-card bg-white rounded-2xl p-6 sm:p-8 space-y-6">
+                    <div class="flex items-center gap-4 pb-4 border-b-2 border-slate-200">
+                        <div class="w-12 h-12 bg-emerald-300 border-2 border-dark rounded-xl flex items-center justify-center text-dark shadow-[2px_2px_0px_0px_#0f172a]">
+                            <i class="fa-solid fa-wave-square"></i>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-dark">Part 2: Google AI Studio Stream</h2>
+                    </div>
+                    <div class="p-4 bg-slate-50 border-2 border-dark rounded-xl">
+                        <h3 class="text-xs font-black uppercase tracking-wider text-dark mb-1">What It Is</h3>
+                        <p class="font-medium text-slate-700">Google AI Studio Stream supports real-time multimodal interaction with text, audio, camera, and screen sharing.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-black uppercase tracking-wider text-dark mb-2">Key Features &amp; Setup</h3>
+                        <ul class="list-disc list-inside space-y-1.5 text-sm sm:text-base font-medium text-slate-700">
+                            <li>Real-time streaming responses across voice, screen, and visual inputs.</li>
+                            <li>Ideal for live coaching, troubleshooting, and rapid prototyping.</li>
+                            <li>Open Google AI Studio, launch Stream Realtime, and start speaking or sharing.</li>
+                        </ul>
+                    </div>
+                    <div class="p-5 bg-emerald-50 border-2 border-dark rounded-xl space-y-3">
+                        <h3 class="text-sm font-black uppercase text-dark">Practice Activities</h3>
+                        <label class="task-item flex items-start gap-3 cursor-pointer text-sm font-semibold"><input type="checkbox" class="custom-checkbox mt-0.5"><span><strong>Customer Support Simulation:</strong> Stream live troubleshooting responses for a product question.</span></label>
+                        <label class="task-item flex items-start gap-3 cursor-pointer text-sm font-semibold"><input type="checkbox" class="custom-checkbox mt-0.5"><span><strong>Live Brainstorm:</strong> Generate 10 concept names and refine them verbally in real time.</span></label>
+                        <label class="task-item flex items-start gap-3 cursor-pointer text-sm font-semibold"><input type="checkbox" class="custom-checkbox mt-0.5"><span><strong>Meeting Companion:</strong> Share a structured agenda and capture action items live.</span></label>
+                        <textarea class="neo-input w-full mt-2 p-3 rounded-xl bg-white text-sm font-medium" rows="3" placeholder="Add your reflection notes here..."></textarea>
+                    </div>
+                </section>
+
+                <!-- Section: Part 3 -->
+                <section id="part3" class="content-section neo-card bg-white rounded-2xl p-6 sm:p-8 space-y-6">
+                    <div class="flex items-center gap-4 pb-4 border-b-2 border-slate-200">
+                        <div class="w-12 h-12 bg-sky-300 border-2 border-dark rounded-xl flex items-center justify-center text-dark shadow-[2px_2px_0px_0px_#0f172a]">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-dark">Part 3: Copilot Vision</h2>
+                    </div>
+                    <div class="p-4 bg-slate-50 border-2 border-dark rounded-xl">
+                        <h3 class="text-xs font-black uppercase tracking-wider text-dark mb-1">What It Is</h3>
+                        <p class="font-medium text-slate-700">Copilot Vision sees your shared browser tab or desktop window, hears your questions, and guides you step by step.</p>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-black uppercase tracking-wider text-dark mb-2">Key Features &amp; Setup</h3>
+                        <ul class="list-disc list-inside space-y-1.5 text-sm sm:text-base font-medium text-slate-700">
+                            <li>Context-aware visual guidance across documents, slides, and web pages.</li>
+                            <li>Opt-in sharing controls so you choose exactly which window is visible.</li>
+                            <li>Enable Vision in Copilot, choose a window, and ask for live feedback.</li>
+                        </ul>
+                    </div>
+                    <div class="p-5 bg-sky-50 border-2 border-dark rounded-xl space-y-3">
+                        <h3 class="text-sm font-black uppercase text-dark">Practice Activities</h3>
+                        <label class="task-item flex items-start gap-3 cursor-pointer text-sm font-semibold"><input type="checkbox" class="custom-checkbox mt-0.5"><span><strong>Document Review:</strong> Ask for clarity improvements on a draft resume or proposal.</span></label>
+                        <label class="task-item flex items-start gap-3 cursor-pointer text-sm font-semibold"><input type="checkbox" class="custom-checkbox mt-0.5"><span><strong>Presentation Cleanup:</strong> Share a slide deck and identify slides that are overly dense.</span></label>
+                        <label class="task-item flex items-start gap-3 cursor-pointer text-sm font-semibold"><input type="checkbox" class="custom-checkbox mt-0.5"><span><strong>Browser Reading:</strong> Open a complex page and ask for the key takeaway.</span></label>
+                        <textarea class="neo-input w-full mt-2 p-3 rounded-xl bg-white text-sm font-medium" rows="3" placeholder="Add your reflection notes here..."></textarea>
+                    </div>
+                </section>
+
+                <!-- Section: Final Project -->
+                <section id="final-project" class="content-section neo-card bg-white rounded-2xl p-6 sm:p-8 space-y-6">
+                    <div class="flex items-center gap-4 pb-4 border-b-2 border-slate-200">
+                        <div class="w-12 h-12 bg-indigo-300 border-2 border-dark rounded-xl flex items-center justify-center text-dark shadow-[2px_2px_0px_0px_#0f172a]">
+                            <i class="fa-solid fa-flag-checkered"></i>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-dark">Final Project &amp; Reflection</h2>
+                    </div>
+
+                    <div class="bg-yellow-50 border-2 border-dark p-5 rounded-xl space-y-4">
+                        <h3 class="text-sm font-black uppercase text-dark">Reflection &amp; Integration</h3>
+                        <div>
+                            <p class="font-bold text-sm text-dark mb-1.5">Which AI companion felt most natural for your work style—voice, stream, or visual?</p>
+                            <textarea class="neo-input w-full p-3 rounded-xl bg-white text-sm font-medium" rows="2" placeholder="Your thoughts..."></textarea>
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm text-dark mb-1.5">How could you integrate these tools into daily workflows?</p>
+                            <textarea class="neo-input w-full p-3 rounded-xl bg-white text-sm font-medium" rows="2" placeholder="Your thoughts..."></textarea>
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm text-dark mb-1.5">What privacy or ethical considerations apply when AI listens, streams, or views your screen?</p>
+                            <textarea class="neo-input w-full p-3 rounded-xl bg-white text-sm font-medium" rows="2" placeholder="Your thoughts..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="p-5 bg-slate-50 border-2 border-dark rounded-xl space-y-3">
+                        <h3 class="text-sm font-black uppercase text-dark">Self-Guided Project</h3>
+                        <p class="text-sm font-bold text-slate-700">Choose one scenario and complete it using at least two AI companions:</p>
+                        <ul class="list-disc list-inside space-y-1.5 text-sm font-medium text-slate-700">
+                            <li><strong>Pitch Prep:</strong> Rehearse speaking with Voice, polish slides with Vision.</li>
+                            <li><strong>Support Simulation:</strong> Power live responses with Stream, navigate FAQs with Vision.</li>
+                            <li><strong>Daily Productivity:</strong> Plan tasks with Voice, review documents with Vision.</li>
+                        </ul>
+                        <div>
+                            <p class="font-bold text-sm text-dark mb-1.5 pt-2">Project Reflection: What did you learn, and how will you apply it tomorrow?</p>
+                            <textarea class="neo-input w-full p-3 rounded-xl bg-white text-sm font-medium" rows="3" placeholder="Your project reflection..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t-2 border-slate-200 space-y-4">
+                        <h3 class="text-lg font-black uppercase text-dark">Module Completion</h3>
+                        <div>
+                            <label for="userName" class="block text-xs font-black uppercase tracking-wider text-dark mb-1.5">Enter Your Full Name for the Certificate</label>
+                            <input type="text" id="userName" class="neo-input w-full p-3.5 rounded-xl bg-slate-50 font-bold text-dark" placeholder="e.g., Alex Doe">
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <button id="generateCertificateBtn" type="button" class="neo-btn flex-1 bg-highlight text-dark font-black text-xs uppercase py-3.5 px-5 rounded-xl cursor-pointer inline-flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-award"></i>
+                                <span>Generate Certificate</span>
+                            </button>
+                            <button id="generatePortfolioBtn" type="button" class="neo-btn flex-1 bg-emerald-300 text-dark font-black text-xs uppercase py-3.5 px-5 rounded-xl cursor-pointer inline-flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-file-arrow-down"></i>
+                                <span>Generate Portfolio</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white border-t-4 border-dark py-8 text-center mt-8">
+        <p class="text-sm sm:text-base font-black uppercase tracking-wider flex flex-wrap items-center justify-center gap-2">
+            <span>Designed by</span>
+            <a href="https://linkedin.com/in/fajarudinakbar" target="_blank" rel="noopener noreferrer" class="bg-highlight text-dark px-3 py-1 border-2 border-dark rounded-lg hover:bg-white transition-colors">
+                Fajarudin Akbar
+            </a>
+        </p>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="neo-card bg-highlight text-dark font-black text-xs uppercase py-2.5 px-5 rounded-xl">
+        <span id="toast-message"></span>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const contentSections = document.querySelectorAll('.content-section');
+            const navigation = document.getElementById('navigation');
+            const progressBarFill = document.getElementById('progress-bar-fill');
+            const progressPercent = document.getElementById('progress-percent');
+            const progressBarContainer = document.getElementById('progress-bar-container');
+            const taskCheckboxes = document.querySelectorAll('.task-item input[type="checkbox"]');
+            const userNameInput = document.getElementById('userName');
+            const generateCertificateBtn = document.getElementById('generateCertificateBtn');
+            const generatePortfolioBtn = document.getElementById('generatePortfolioBtn');
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+
+            function updateProgress() {
+                const completed = document.querySelectorAll('.task-item input[type="checkbox"]:checked').length;
+                const total = taskCheckboxes.length;
+                const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+                progressBarFill.style.width = `${pct}%`;
+                progressPercent.textContent = `${pct}%`;
+                progressBarContainer.setAttribute('aria-valuenow', pct);
+            }
+
+            function showSection(hash) {
+                const targetHash = (!hash || hash === '#') ? '#introduction' : hash;
+                contentSections.forEach(s => s.classList.toggle('active', `#${s.id}` === targetHash));
+                navLinks.forEach(link => {
+                    const isActive = link.getAttribute('href') === targetHash;
+                    link.classList.toggle('bg-highlight', isActive);
+                    link.classList.toggle('text-dark', isActive);
+                    link.classList.toggle('bg-slate-50', !isActive);
+                    link.classList.toggle('text-slate-700', !isActive);
+                });
+            }
+
+            navigation.addEventListener('click', (e) => {
+                const link = e.target.closest('a.nav-link');
+                if (!link) return;
+                e.preventDefault();
+                const hash = link.getAttribute('href');
+                try { history.pushState(null, null, hash); } catch {}
+                showSection(hash);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            window.addEventListener('popstate', () => showSection(window.location.hash));
+            showSection(window.location.hash || '#introduction');
+
+            let currentFontSize = 16;
+            const updateFont = () => { document.documentElement.style.fontSize = `${currentFontSize}px`; };
+            document.getElementById('increaseFontBtn').addEventListener('click', () => { if (currentFontSize < 19) { currentFontSize += 1; updateFont(); } });
+            document.getElementById('decreaseFontBtn').addEventListener('click', () => { if (currentFontSize > 13) { currentFontSize -= 1; updateFont(); } });
+            document.getElementById('resetFontBtn').addEventListener('click', () => { currentFontSize = 16; updateFont(); });
+
+            taskCheckboxes.forEach(cb => cb.addEventListener('change', updateProgress));
+
+            function showToast(msg) {
+                toastMessage.textContent = msg;
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2800);
+            }
+
+            generateCertificateBtn.addEventListener('click', () => {
+                const userName = userNameInput.value.trim();
+                if (!userName) {
+                    showToast('Please enter your name first');
+                    userNameInput.focus();
+                    return;
+                }
+                if (!window.jspdf) {
+                    showToast('PDF library still loading');
+                    return;
+                }
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+                const pageWidth = doc.internal.pageSize.getWidth();
+                const pageHeight = doc.internal.pageSize.getHeight();
+                const centerX = pageWidth / 2;
+
+                doc.setFillColor(248, 250, 252);
+                doc.rect(0, 0, pageWidth, pageHeight, 'F');
+                doc.setDrawColor(15, 23, 42);
+                doc.setLineWidth(2);
+                doc.rect(12, 12, pageWidth - 24, pageHeight - 24);
+
+                doc.setFillColor(250, 204, 21);
+                doc.rect(centerX - 42, 24, 84, 10, 'FD');
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(9);
+                doc.setTextColor(15, 23, 42);
+                doc.text('GO BEYOND WITH AI', centerX, 30.5, { align: 'center' });
+
+                doc.setFontSize(30);
+                doc.text('CERTIFICATE OF COMPLETION', centerX, 52, { align: 'center' });
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(13);
+                doc.text('This certificate is proudly presented to', centerX, 68, { align: 'center' });
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(32);
+                doc.setTextColor(13, 148, 136);
+                doc.text(userName, centerX, 90, { align: 'center' });
+                doc.setFont('helvetica', 'normal');
+                doc.setFontSize(13);
+                doc.setTextColor(15, 23, 42);
+                doc.text('for successfully completing Module 5:', centerX, 106, { align: 'center' });
+                doc.setFont('helvetica', 'bold');
+                doc.setFontSize(20);
+                doc.text('AI as Companion', centerX, 118, { align: 'center' });
+
+                const footerY = pageHeight - 48;
+                const completionDate = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+                doc.setLineWidth(0.5);
+                doc.line(50, footerY, 120, footerY);
+                doc.line(175, footerY, 245, footerY);
+                doc.setFontSize(12);
+                doc.text('Fajarudin Akbar', 85, footerY + 8, { align: 'center' });
+                doc.text(completionDate, 210, footerY + 8, { align: 'center' });
+                doc.setFontSize(9);
+                doc.setTextColor(71, 85, 105);
+                doc.text('INSTRUCTOR', 85, footerY + 14, { align: 'center' });
+                doc.text('DATE OF COMPLETION', 210, footerY + 14, { align: 'center' });
+
+                doc.save(`AI_Companion_Certificate_${userName.replace(/ /g, '_')}.pdf`);
+            });
+
+            generatePortfolioBtn.addEventListener('click', () => {
+                let portfolioContent = "My Portfolio for Module 5: AI as Companion\n=============================================\n\n";
+                contentSections.forEach(section => {
+                    const mainTitle = section.querySelector('h2');
+                    if (mainTitle) portfolioContent += `## ${mainTitle.innerText}\n\n`;
+                    section.querySelectorAll('textarea').forEach(textarea => {
+                        if (textarea.value.trim()) {
+                            const label = textarea.previousElementSibling?.innerText || 'Notes';
+                            portfolioContent += `### ${label}\n${textarea.value.trim()}\n\n---\n\n`;
+                        }
+                    });
+                });
+                const blob = new Blob([portfolioContent], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = 'AI_Companion_Portfolio.txt';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            });
+
+            updateProgress();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M2: Multimodality with Generative AI | Go Beyond with AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        dark: '#0f172a',
+                        highlight: '#FACC15',
+                        accent: '#0D9488',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8FAFC;
+            background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            color: #0f172a;
+        }
+        .neo-card {
+            border: 3px solid #0f172a;
+            box-shadow: 5px 5px 0px 0px #0f172a;
+        }
+        .neo-btn {
+            border: 3px solid #0f172a;
+            box-shadow: 4px 4px 0px 0px #0f172a;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+        }
+        .neo-btn:hover:not(:disabled) {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px #0f172a;
+        }
+        .neo-btn:active:not(:disabled) {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px #0f172a;
+        }
+        .neo-input {
+            border: 2px solid #0f172a;
+            transition: box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+        .neo-input:focus {
+            outline: none;
+            box-shadow: 3px 3px 0px 0px #0D9488;
+        }
+        .printable-container {
+            position: absolute;
+            left: -9999px;
+            top: auto;
+            width: 1240px;
+            background: white;
+            color: black;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <div id="app-container" class="flex-grow flex flex-col"></div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const lessonPlanData = [
+            { id: 'intro', isSpecial: true, icon: 'fa-solid fa-briefcase', badgeColor: 'bg-emerald-300', title: 'Multimodal AI for Professionals' },
+            { id: 'text-to-image', icon: 'fa-solid fa-image', badgeColor: 'bg-highlight', title: 'Lesson 1: Text → Image', learn: { what: "This AI function transforms your written descriptions (prompts) into unique, custom images. You are essentially commissioning an infinitely fast visual creator who can illustrate anything you can describe.", why: ["<b>Marketing & Branding:</b> Generate on-brand visuals for social media campaigns, ad creatives, and website banners.", "<b>Product Design:</b> Create rapid prototypes and mock-ups of products, user interfaces, or physical spaces for stakeholder feedback.", "<b>Data Visualization:</b> Conceptualize complex workflows or ideas into clear visuals for reports and presentations."] }, reflect: "How can you craft prompts that not only generate an image but also align with a specific brand identity (e.g., 'minimalist', 'bold', 'editorial')? How can you keep visual consistency across a series of generated images for a single campaign?", practice: { title: "Write your own Text-to-Image prompt:", description: "For this exercise, use Google AI Studio to experiment with image generation.", steps: ["Open Google AI Studio and navigate to the 'Generate Media' section.", "Select 'Gemini Image generation' or 'Imagen'.", "In the prompt box, type your detailed description of the image you want to create.", "Click 'Run' and inspect the generated image.", "Refine your prompt with style, lighting, and framing details and run it again."], examplePrompt: "A clean editorial illustration of a modern product team reviewing a visual storyboard in a sunlit studio, crisp geometric shapes, teal and yellow accents.", reflectionQuestion: "Did the generated image match your expectations? What specific words in your prompt were most effective?" } },
+            { id: 'image-to-text', icon: 'fa-solid fa-file-lines', badgeColor: 'bg-sky-300', title: 'Lesson 2: Image → Text', learn: { what: "This function analyzes a provided image and generates a textual description, summary, or structured analysis based on your instructions.", why: ["<b>Market Research:</b> Upload competitor advertisements or landing pages and prompt the AI to analyze their visual strategy and messaging.", "<b>Technical Documentation:</b> Generate step-by-step descriptions from screenshots for user manuals or onboarding guides.", "<b>Data Analysis:</b> Extract key information and trends from charts, whiteboards, and diagrams."] }, reflect: "How can you prompt the AI to move beyond surface description to genuine analysis? Consider prompts like 'Identify the primary visual hierarchy and call to action in this design.' How would you tailor the output for an executive vs. an analyst?", practice: { title: "Write your own Image-to-Text prompt:", description: "In Google AI Studio, upload an image relevant to your work and write an analytical prompt.", steps: ["Open Google AI Studio and create a new prompt.", "Upload an image file from your device.", "Type your analytical prompt below the image.", "Click 'Run' to review the AI's structured analysis."], examplePrompt: "Analyze this dashboard screenshot. Identify three usability improvements and write clear, actionable recommendations for a product team.", reflectionQuestion: "How accurate and insightful was the AI's analysis? What prompt adjustments could deepen the insights?" } },
+            { id: 'text-to-audio', icon: 'fa-solid fa-volume-high', badgeColor: 'bg-indigo-300', title: 'Lesson 3: Text → Audio', learn: { what: "This technology converts written scripts into natural-sounding spoken audio, allowing you to direct voice, tone, and pacing through instructions.", why: ["<b>Corporate Training:</b> Develop consistent voiceovers for onboarding modules and walkthrough videos.", "<b>Product Demos:</b> Create clear narration for software tutorials and feature launches.", "<b>Accessibility:</b> Produce audio versions of internal briefs, newsletters, and articles."] }, reflect: "Every brand has a distinct voice. How can you use style instructions to match your tone (e.g., 'calm and authoritative' vs. 'energetic and conversational') and handle pronunciation for domain terms?", practice: { title: "Write your own Text-to-Audio script:", description: "Use Google AI Studio's speech generation feature to turn a script into natural audio.", steps: ["Open Google AI Studio and go to 'Generate Media > Generate speech'.", "Choose Single-speaker or Multi-speaker audio mode.", "Write tone guidance in 'Style instructions' and enter your script.", "Click 'Run' to listen and iterate on pacing and tone."], examplePrompt: "Style instructions: Warm, concise product announcement. Script: Welcome to our Q3 release—three focused upgrades built to save your team hours every week.", reflectionQuestion: "How did your style instructions and script phrasing affect the audio delivery?" } },
+            { id: 'text-to-video', icon: 'fa-solid fa-video', badgeColor: 'bg-pink-300', title: 'Lesson 4: Text → Video', learn: { what: "You provide a structured scene description, and the AI generates a short video clip or motion concept.", why: ["Creating short explainer animations", "Producing rapid visual storyboards for campaigns or pitches"] }, reflect: "How could you use Text-to-Video to prototype a short product teaser? What details about camera movement, subject action, and pacing make the biggest difference?", practice: { title: "Write your own Text-to-Video prompt:", description: "Practice writing a clear, scene-by-scene prompt for a short video clip using Veo in Google AI Studio.", steps: ["Open Google AI Studio and select 'Generate Media > Veo'.", "Write a descriptive prompt specifying subject, camera motion, lighting, and mood.", "Run the prompt and evaluate motion consistency.", "Refine camera angles, colors, and pacing to improve the clip."], examplePrompt: "An 8-second clean motion graphic of an isometric city network lighting up sequentially, crisp daylight palette, smooth overhead camera pan.", reflectionQuestion: "Which elements of your prompt were most crucial for guiding the video's visual style?" } },
+            { id: 'video-to-text', icon: 'fa-solid fa-closed-captioning', badgeColor: 'bg-highlight', title: 'Lesson 5: Video → Text', learn: { what: "You provide a video file, and the AI summarizes, transcribes, or analyzes both visual and spoken details.", why: ["Creating concise summaries of recorded meetings or demos", "Generating timestamped notes, captions, and repurposed social posts from video"] }, reflect: "Beyond summarizing what was said, how could you prompt the AI to evaluate pacing, visual clarity, or key moments across a video?", practice: { title: "Write your own Video-to-Text prompt:", description: "Upload a short video in Google AI Studio and test an analytical prompt.", steps: ["Open Google AI Studio and start a new prompt.", "Upload a short video clip.", "Enter an analytical prompt asking for specific structured takeaways.", "Click 'Run' and inspect the output."], examplePrompt: "Summarize the core message of this clip in under 30 words, list 3 visual highlights, and note the speaker's tone.", reflectionQuestion: "How accurate were the summary and visual observations? What other tasks could you automate with video analysis?" } },
+            { id: 'workflow-challenge', icon: 'fa-solid fa-rocket', badgeColor: 'bg-emerald-300', title: 'Capstone Project: Your Professional Scenario', isSpecial: true },
+            { id: 'conclusion', isSpecial: true, icon: 'fa-solid fa-circle-check', badgeColor: 'bg-sky-300', title: 'Module Complete' },
+        ];
+        const TRACKABLE_ITEMS = ['text-to-image', 'image-to-text', 'text-to-audio', 'text-to-video', 'video-to-text', 'workflow-image', 'workflow-analysis', 'workflow-audio'];
+
+        const state = {
+            fontSize: 16,
+            userName: '',
+            moduleStarted: false,
+            capstoneContext: '',
+            isDownloading: false,
+            statusMessage: '',
+            userData: {},
+            activeTabs: lessonPlanData.reduce((acc, section) => {
+                if (!section.isSpecial) acc[section.id] = 'learn';
+                return acc;
+            }, {})
+        };
+
+        const appContainer = document.getElementById('app-container');
+
+        function updateState(newState) {
+            Object.assign(state, newState);
+            renderApp();
+        }
+
+        window.updateUserData = (id, data) => {
+            state.userData[id] = { ...state.userData[id], ...data };
+            const isComplete = (state.userData[id].prompt && state.userData[id].prompt.trim() !== '') || (state.userData[id].reflection && state.userData[id].reflection.trim() !== '');
+            state.userData[id].output = isComplete ? { completed: true } : null;
+
+            const progressBarContainer = document.querySelector('.progress-bar-container');
+            if (progressBarContainer) progressBarContainer.innerHTML = ProgressBar();
+        };
+
+        const getProgressPercent = () => {
+            const completedCount = TRACKABLE_ITEMS.reduce((count, key) => state.userData[key]?.output ? count + 1 : count, 0);
+            return Math.round((completedCount / TRACKABLE_ITEMS.length) * 100);
+        };
+
+        const ProgressBar = () => {
+            const progress = getProgressPercent();
+            return `
+                <div class="flex items-center gap-3">
+                    <div class="flex-1 bg-slate-100 border-2 border-dark rounded-full h-3 overflow-hidden">
+                        <div class="bg-accent h-full transition-all duration-300" style="width: ${progress}%"></div>
+                    </div>
+                    <span class="text-xs font-black tabular-nums text-dark">${progress}%</span>
+                </div>`;
+        };
+
+        const WelcomeScreen = () => `
+            <div class="flex-grow flex items-center justify-center px-4 py-16">
+                <div class="neo-card bg-white rounded-2xl p-8 sm:p-12 max-w-xl w-full text-center">
+                    <span class="inline-block bg-emerald-300 text-dark px-4 py-1 font-black uppercase text-xs border-2 border-dark shadow-[3px_3px_0px_0px_#0f172a] mb-5">
+                        Go Beyond with AI · Module 2
+                    </span>
+                    <h1 class="text-3xl sm:text-5xl font-black uppercase tracking-tight text-dark mb-4">
+                        Multimodality with Generative AI
+                    </h1>
+                    <p class="text-base font-medium text-slate-600 mb-8">
+                        Master text, image, audio, and video AI workflows for real-world professional projects.
+                    </p>
+                    <div class="space-y-4">
+                        <input
+                            type="text"
+                            id="welcome-name-input"
+                            value="${state.userName}"
+                            oninput="window.handleUserNameChange(this.value)"
+                            placeholder="Enter your full name"
+                            class="neo-input w-full px-4 py-3.5 text-base font-bold text-center bg-slate-50 rounded-xl"
+                            aria-label="Full Name Input"
+                        />
+                        <button
+                            type="button"
+                            id="begin-module-btn"
+                            onclick="window.handleStartModule()"
+                            ${!state.userName.trim() ? 'disabled' : ''}
+                            class="neo-btn w-full px-8 py-4 text-base font-black uppercase text-dark bg-highlight rounded-xl cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2"
+                        >
+                            <span>Begin Module</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>`;
+
+        const AIStudioPractice = (props) => {
+            const { title, description, steps, examplePrompt, taskId, reflectionQuestion } = props;
+            const currentPrompt = state.userData[taskId]?.prompt || '';
+            const currentReflection = state.userData[taskId]?.reflection || '';
+
+            return `
+                <div class="space-y-6">
+                    <p class="font-medium text-slate-700">${description}</p>
+                    <div class="bg-slate-50 border-2 border-dark rounded-xl p-5 space-y-4">
+                        <div>
+                            <h4 class="text-xs font-black uppercase tracking-wider text-dark mb-2">How to Practice</h4>
+                            <ol class="list-decimal pl-5 space-y-1.5 text-sm font-medium text-slate-700">
+                                ${steps.map(step => `<li>${step}</li>`).join('')}
+                            </ol>
+                        </div>
+                        <div class="bg-yellow-100 border-2 border-dark rounded-xl p-4">
+                            <p class="text-xs font-black uppercase tracking-wider text-dark mb-1">Example Prompt</p>
+                            <p class="text-sm font-semibold text-dark italic">${examplePrompt}</p>
+                        </div>
+                    </div>
+                    <a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer" class="neo-btn inline-flex items-center justify-center gap-2 px-5 py-3 font-black text-xs uppercase text-white bg-accent rounded-xl">
+                        <span>Practice in Google AI Studio</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                    <div class="space-y-4 pt-4 border-t-2 border-slate-200">
+                        <div>
+                            <label for="${taskId}-prompt" class="font-black text-xs uppercase tracking-wider text-dark block mb-2">${title}</label>
+                            <textarea id="${taskId}-prompt" class="neo-input w-full h-24 p-3.5 rounded-xl bg-slate-50 font-medium" placeholder="Enter your prompt here..." oninput="updateUserData('${taskId}', { prompt: this.value })">${currentPrompt}</textarea>
+                        </div>
+                        <div>
+                            <label for="${taskId}-reflection" class="font-black text-xs uppercase tracking-wider text-dark block mb-2">Reflection: ${reflectionQuestion}</label>
+                            <textarea id="${taskId}-reflection" class="neo-input w-full h-24 p-3.5 rounded-xl bg-slate-50 font-medium" placeholder="What were the results? What would you refine next time?" oninput="updateUserData('${taskId}', { reflection: this.value })">${currentReflection}</textarea>
+                        </div>
+                    </div>
+                </div>`;
+        };
+
+        const LessonContent = (section) => {
+            const activeTab = state.activeTabs[section.id];
+            const currentReflection = state.userData[section.id]?.reflection || '';
+
+            let content = '';
+            if (activeTab === 'learn') {
+                content = `
+                    <div class="space-y-5">
+                        <div>
+                            <h3 class="text-sm font-black uppercase tracking-wider text-dark mb-1.5">What It Is</h3>
+                            <p class="text-slate-700 font-medium leading-relaxed">${section.learn.what}</p>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-black uppercase tracking-wider text-dark mb-2">Professional Applications</h3>
+                            <ul class="list-disc pl-5 space-y-2 text-slate-700 font-medium">${section.learn.why.map(item => `<li>${item}</li>`).join('')}</ul>
+                        </div>
+                    </div>`;
+            } else if (activeTab === 'practice') {
+                content = AIStudioPractice({ ...section.practice, taskId: section.id });
+            } else if (activeTab === 'reflect') {
+                content = `
+                    <div class="bg-yellow-50 border-2 border-dark p-5 sm:p-6 rounded-xl">
+                        <div class="flex items-start gap-3">
+                            <span class="w-9 h-9 rounded-lg bg-highlight border-2 border-dark flex items-center justify-center flex-shrink-0 text-dark">
+                                <i class="fa-solid fa-lightbulb"></i>
+                            </span>
+                            <div class="w-full">
+                                <h3 class="text-sm font-black uppercase tracking-wider text-dark">Strategic Reflection</h3>
+                                <p class="mt-2 text-sm font-medium text-slate-700 leading-relaxed">${section.reflect}</p>
+                                <textarea class="neo-input mt-4 w-full p-3.5 rounded-xl bg-white font-medium" rows="4" placeholder="Enter your strategic analysis..." oninput="updateUserData('${section.id}', { reflection: this.value })">${currentReflection}</textarea>
+                            </div>
+                        </div>
+                    </div>`;
+            }
+
+            return `
+                <div class="flex flex-wrap gap-2 mb-6 pb-4 border-b-2 border-slate-200">
+                    ${['learn', 'practice', 'reflect'].map(tab => `
+                        <button type="button" onclick="window.handleTabChange('${section.id}', '${tab}')" class="neo-btn px-4 py-2 text-xs font-black uppercase rounded-xl cursor-pointer ${activeTab === tab ? 'bg-highlight text-dark' : 'bg-white text-slate-700'}">
+                            ${tab}
+                        </button>
+                    `).join('')}
+                </div>
+                <div>${content}</div>`;
+        };
+
+        const ModuleSection = (section) => {
+            let content = '';
+            if (section.id === 'intro') {
+                content = `<p class="text-base sm:text-lg font-medium text-slate-700 leading-relaxed">Welcome, <strong>${state.userName}</strong>. This module equips you with practical skills to combine text, image, audio, and video AI workflows in professional projects. Each lesson covers foundational concepts, hands-on practice, and strategic reflection.</p>`;
+            } else if (section.id === 'conclusion') {
+                content = `<p class="text-base sm:text-lg font-medium text-slate-700 leading-relaxed">You have completed the core lessons for Multimodality with Generative AI. Download your portfolio or generate your completion certificate below.</p>`;
+            } else if (section.id === 'workflow-challenge') {
+                content = `
+                    <div class="space-y-6">
+                        <p class="font-medium text-slate-700">Define your own professional scenario and apply the multimodal skills from this module to produce a cohesive set of assets.</p>
+                        <div>
+                            <label for="capstone-context" class="font-black text-xs uppercase tracking-wider text-dark block mb-2">Define Your Project Context</label>
+                            <textarea id="capstone-context" class="neo-input w-full h-28 p-3.5 rounded-xl bg-slate-50 font-medium" oninput="window.handleCapstoneContext(this.value)" placeholder="e.g., Developing an onboarding visual and audio walkthrough for a new SaaS feature...">${state.capstoneContext}</textarea>
+                        </div>
+                        <div class="space-y-6 pt-2">
+                            <div class="p-5 border-2 border-dark rounded-xl bg-slate-50">
+                                ${AIStudioPractice({taskId: "workflow-image", title: "1. Core Visual (Text → Image)", description: "Generate a central image that captures the essence of your project.", steps: ["Open Google AI Studio and select an image model.", "Write a detailed description matching your project context.", "Run and refine as needed."], examplePrompt: "Describe a crisp, brand-aligned visual representing your project's key message.", reflectionQuestion: "How well did the result match your vision?"})}
+                            </div>
+                            <div class="p-5 border-2 border-dark rounded-xl bg-slate-50">
+                                ${AIStudioPractice({taskId: "workflow-analysis", title: "2. Contextual Analysis (Image → Text)", description: "Upload a relevant visual reference and prompt the AI to analyze it for your project.", steps: ["Open Google AI Studio and upload an image.", "Write an analytical prompt below it.", "Click 'Run' to review the insights."], examplePrompt: "Analyze this visual reference and list three ways to strengthen clarity for our target audience.", reflectionQuestion: "What new insights did the analysis provide?"})}
+                            </div>
+                            <div class="p-5 border-2 border-dark rounded-xl bg-slate-50">
+                                ${AIStudioPractice({taskId: "workflow-audio", title: "3. Key Message (Text → Audio)", description: "Write a short spoken script and style guidance for a key message in your project.", steps: ["Draft a concise spoken script.", "Add tone, speaker, and pacing instructions.", "Test in Google AI Studio speech generation."], examplePrompt: "Style instructions: Confident, reassuring presenter. Script: Let's walk through the three steps to launch your workflow.", reflectionQuestion: "How did you control tone and pacing through your prompt?"})}
+                            </div>
+                        </div>
+                    </div>`;
+            } else {
+                content = LessonContent(section);
+            }
+
+            return `
+                <section data-module-id="${section.id}" class="neo-card bg-white rounded-2xl p-6 sm:p-8 mb-8">
+                    <div class="flex items-center gap-4 pb-4 mb-6 border-b-2 border-slate-200">
+                        <div class="w-12 h-12 ${section.badgeColor} border-2 border-dark rounded-xl flex items-center justify-center text-dark text-lg flex-shrink-0 shadow-[2px_2px_0px_0px_#0f172a]">
+                            <i class="${section.icon}"></i>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-dark">${section.title}</h2>
+                    </div>
+                    <div>${content}</div>
+                </section>`;
+        };
+
+        const PrintablePortfolio = () => {
+            const regularTasks = lessonPlanData.filter(s => !s.isSpecial && s.id !== 'intro' && s.id !== 'conclusion');
+            const workflowTasks = [
+                { id: 'workflow-image', title: 'Core Visual (Text → Image)' },
+                { id: 'workflow-analysis', title: 'Contextual Analysis (Image → Text)' },
+                { id: 'workflow-audio', title: 'Key Message (Text → Audio)' },
+            ];
+            const esc = (str) => String(str || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+            const regularTaskHTML = regularTasks.map(section => {
+                const sectionData = state.userData[section.id];
+                if (!sectionData || (!sectionData.prompt && !sectionData.reflection)) return '';
+                return `
+                    <div class="mb-6 p-6 border-2 border-slate-900 rounded-xl">
+                        <h2 class="text-xl font-black uppercase mb-3 text-slate-900">${section.title}</h2>
+                        <h3 class="font-bold text-sm uppercase mt-3 mb-1 text-slate-700">Practice Prompt</h3>
+                        <p class="bg-slate-50 p-4 rounded-lg border border-slate-300 text-slate-800">${esc(sectionData.prompt) || "No prompt submitted."}</p>
+                        <h3 class="font-bold text-sm uppercase mt-3 mb-1 text-slate-700">Practice Reflection</h3>
+                        <p class="bg-yellow-50 p-4 rounded-lg border border-slate-300 text-slate-800">${esc(sectionData.reflection) || "No reflection submitted."}</p>
+                    </div>`;
+            }).join('');
+
+            const workflowTaskHTML = workflowTasks.map(task => {
+                const taskData = state.userData[task.id];
+                if (!taskData || (!taskData.prompt && !taskData.reflection)) return '';
+                return `
+                    <div class="mt-4 border-t border-slate-300 pt-4">
+                        <h3 class="font-bold text-base text-slate-800">${task.title}</h3>
+                        ${taskData.prompt ? `<div class="my-2 p-3 rounded-lg bg-slate-50 border"><p><b>Your Prompt:</b> ${esc(taskData.prompt)}</p></div>` : ''}
+                        ${taskData.reflection ? `<div class="my-2 p-3 rounded-lg bg-yellow-50 border"><p><b>Your Reflection:</b> ${esc(taskData.reflection)}</p></div>` : ''}
+                    </div>`;
+            }).join('');
+
+            return `
+                <div class="p-10 bg-white">
+                    <div class="text-center mb-8">
+                        <h1 class="text-3xl font-black uppercase mb-1 text-slate-900">Multimodal AI Portfolio</h1>
+                        <p class="text-lg font-bold text-slate-600">For: ${esc(state.userName)}</p>
+                    </div>
+                    ${regularTaskHTML}
+                    <div class="mb-6 p-6 border-2 border-slate-900 rounded-xl">
+                        <h2 class="text-xl font-black uppercase mb-3 text-slate-900">Capstone Project: Your Professional Scenario</h2>
+                        <p class="bg-slate-50 p-4 rounded-lg border text-slate-800">${esc(state.capstoneContext) || "No context defined."}</p>
+                        ${workflowTaskHTML}
+                    </div>
+                </div>`;
+        };
+
+        const MainApp = () => `
+            <header class="sticky top-0 z-40 bg-white border-b-4 border-dark">
+                <div class="max-w-5xl mx-auto px-4 py-3.5">
+                    <div class="flex flex-wrap justify-between items-center gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-300 border-2 border-dark flex items-center justify-center font-black text-dark flex-shrink-0 shadow-[2px_2px_0px_0px_#0f172a]">
+                                M2
+                            </div>
+                            <div class="min-w-0">
+                                <p class="text-[11px] font-black uppercase tracking-wider text-accent">Go Beyond with AI</p>
+                                <h1 class="text-base sm:text-xl font-black uppercase tracking-tight text-dark truncate">Multimodality with Generative AI</h1>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2.5 flex-shrink-0">
+                            <div class="flex items-center gap-1.5 bg-slate-100 border-2 border-dark px-2.5 py-1 rounded-xl">
+                                <button type="button" onclick="window.handleFontSizeChange('decrease')" ${state.fontSize <= 14 ? 'disabled' : ''} class="px-1.5 py-0.5 font-black text-dark disabled:opacity-40 cursor-pointer" aria-label="Decrease font size">−</button>
+                                <span class="text-xs font-black tabular-nums w-10 text-center">${state.fontSize}px</span>
+                                <button type="button" onclick="window.handleFontSizeChange('increase')" ${state.fontSize >= 20 ? 'disabled' : ''} class="px-1.5 py-0.5 font-black text-dark disabled:opacity-40 cursor-pointer" aria-label="Increase font size">+</button>
+                            </div>
+                            <span class="hidden sm:inline-block bg-highlight border-2 border-dark px-3 py-1 rounded-xl text-xs font-black uppercase">${state.userName}</span>
+                        </div>
+                    </div>
+                    <div class="mt-3 progress-bar-container">${ProgressBar()}</div>
+                </div>
+            </header>
+            <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 flex-grow">
+                ${lessonPlanData.map(ModuleSection).join('')}
+                <div class="neo-card bg-white rounded-2xl p-6 sm:p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <button type="button" onclick="window.handleDownload('portfolio')" ${state.isDownloading ? 'disabled' : ''} class="neo-btn w-full px-6 py-4 font-black text-sm uppercase text-dark bg-emerald-300 rounded-xl cursor-pointer disabled:opacity-50 inline-flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-file-arrow-down"></i>
+                            <span>${state.isDownloading ? 'Generating PDF...' : 'Download Your Portfolio'}</span>
+                        </button>
+                        <button type="button" onclick="window.handleDownload('certificate')" ${state.isDownloading ? 'disabled' : ''} class="neo-btn w-full px-6 py-4 font-black text-sm uppercase text-dark bg-highlight rounded-xl cursor-pointer disabled:opacity-50 inline-flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-award"></i>
+                            <span>${state.isDownloading ? 'Generating PDF...' : 'Download Certificate'}</span>
+                        </button>
+                    </div>
+                    ${state.statusMessage ? `<p class="mt-4 text-center text-sm font-bold text-slate-700">${state.statusMessage}</p>` : ''}
+                </div>
+            </main>
+            <footer class="bg-dark text-white border-t-4 border-dark py-8 text-center mt-8">
+                <p class="text-sm sm:text-base font-black uppercase tracking-wider flex flex-wrap items-center justify-center gap-2">
+                    <span>Designed by</span>
+                    <a href="https://linkedin.com/in/fajarudinakbar" target="_blank" rel="noopener noreferrer" class="bg-highlight text-dark px-3 py-1 border-2 border-dark rounded-lg hover:bg-white transition-colors">
+                        Fajarudin Akbar
+                    </a>
+                </p>
+            </footer>
+            <div id="printable-container" class="printable-container"></div>
+        `;
+
+        window.handleCapstoneContext = (val) => { state.capstoneContext = val; };
+
+        window.handleUserNameChange = (value) => {
+            state.userName = value;
+            const button = document.getElementById('begin-module-btn');
+            if (button) button.disabled = !value.trim();
+        };
+
+        window.handleStartModule = () => {
+            if (state.userName.trim()) {
+                updateState({ moduleStarted: true });
+            }
+        };
+
+        window.handleTabChange = (sectionId, tab) => {
+            state.activeTabs[sectionId] = tab;
+            const moduleElement = document.querySelector(`#app-container [data-module-id="${sectionId}"]`);
+            const sectionData = lessonPlanData.find(s => s.id === sectionId);
+            if (moduleElement && sectionData) {
+                moduleElement.outerHTML = ModuleSection(sectionData);
+            } else {
+                renderApp();
+            }
+        };
+
+        window.handleFontSizeChange = (direction) => {
+            if (direction === 'increase') state.fontSize = Math.min(20, state.fontSize + 1);
+            else state.fontSize = Math.max(14, state.fontSize - 1);
+            document.documentElement.style.fontSize = `${state.fontSize}px`;
+            renderApp();
+        };
+
+        const generateCertificatePdf = (doc, userName) => {
+            const pageWidth = doc.internal.pageSize.getWidth();
+            const pageHeight = doc.internal.pageSize.getHeight();
+            const margin = 15;
+            doc.setFillColor(248, 250, 252);
+            doc.rect(0, 0, pageWidth, pageHeight, 'F');
+            doc.setDrawColor(15, 23, 42);
+            doc.setLineWidth(2);
+            doc.rect(margin, margin, pageWidth - margin * 2, pageHeight - margin * 2);
+            doc.setFillColor(250, 204, 21);
+            doc.rect(pageWidth / 2 - 42, margin + 12, 84, 10, 'FD');
+            doc.setTextColor('#0f172a');
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(9);
+            doc.text('GO BEYOND WITH AI', pageWidth / 2, margin + 18.5, { align: 'center' });
+            doc.setFontSize(28);
+            doc.text('CERTIFICATE OF COMPLETION', pageWidth / 2, margin + 38, { align: 'center' });
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(13);
+            doc.text('This certificate is proudly presented to', pageWidth / 2, margin + 54, { align: 'center' });
+            doc.setTextColor('#0D9488');
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(34);
+            doc.text(userName || 'Participant', pageWidth / 2, margin + 74, { align: 'center' });
+            doc.setTextColor('#0f172a');
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(13);
+            doc.text('for successfully completing Module 2:', pageWidth / 2, margin + 90, { align: 'center' });
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(17);
+            doc.text('Multimodality with Generative AI', pageWidth / 2, margin + 101, { align: 'center' });
+            const footerY = pageHeight - margin - 30;
+            const signatureX = margin + 55;
+            const dateX = pageWidth - margin - 55;
+            doc.setFont('times', 'italic');
+            doc.setFontSize(16);
+            doc.text('Fajarudin Akbar', signatureX, footerY + 8, { align: 'center' });
+            doc.setLineWidth(0.5);
+            doc.line(signatureX - 35, footerY + 11, signatureX + 35, footerY + 11);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(9);
+            doc.setTextColor('#475569');
+            doc.text('INSTRUCTOR', signatureX, footerY + 17, { align: 'center' });
+            const completionDate = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+            doc.setTextColor('#0f172a');
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(11);
+            doc.text(completionDate, dateX, footerY + 8, { align: 'center' });
+            doc.line(dateX - 35, footerY + 11, dateX + 35, footerY + 11);
+            doc.setFontSize(9);
+            doc.setTextColor('#475569');
+            doc.text('DATE OF COMPLETION', dateX, footerY + 17, { align: 'center' });
+        };
+
+        window.handleDownload = async (type) => {
+            if (state.isDownloading) return;
+            if (typeof window.jspdf === 'undefined' || (type === 'portfolio' && typeof window.html2canvas === 'undefined')) {
+                updateState({ statusMessage: 'PDF generator is still loading. Please try again in a moment.' });
+                return;
+            }
+            updateState({ isDownloading: true, statusMessage: '' });
+            const { jsPDF } = window.jspdf;
+            const sanitizedUserName = state.userName.replace(/\s+/g, '_') || 'User';
+            try {
+                if (type === 'certificate') {
+                    const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+                    generateCertificatePdf(doc, state.userName);
+                    doc.save(`Certificate-${sanitizedUserName}.pdf`);
+                } else if (type === 'portfolio') {
+                    const printableContainer = document.getElementById('printable-container');
+                    printableContainer.innerHTML = PrintablePortfolio();
+                    const canvas = await window.html2canvas(printableContainer.firstElementChild, { scale: 2, useCORS: true, logging: false, width: 1240, windowWidth: 1240 });
+                    const imgData = canvas.toDataURL('image/png');
+                    const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+                    const pdfWidth = doc.internal.pageSize.getWidth();
+                    const pdfHeight = doc.internal.pageSize.getHeight();
+                    const imgProps = doc.getImageProperties(imgData);
+                    const imgHeight = pdfWidth * (imgProps.height / imgProps.width);
+                    let heightLeft = imgHeight;
+                    let position = 0;
+                    doc.addImage(imgData, 'PNG', 0, position, pdfWidth, imgHeight);
+                    heightLeft -= pdfHeight;
+                    while (heightLeft > 0) {
+                        position -= pdfHeight;
+                        doc.addPage();
+                        doc.addImage(imgData, 'PNG', 0, position, pdfWidth, imgHeight);
+                        heightLeft -= pdfHeight;
+                    }
+                    doc.save(`Portfolio-${sanitizedUserName}.pdf`);
+                }
+            } catch (err) {
+                console.error(err);
+                state.statusMessage = 'Unable to generate PDF. Please try again.';
+            } finally {
+                updateState({ isDownloading: false });
+            }
+        };
+
+        function renderApp() {
+            appContainer.innerHTML = state.moduleStarted ? MainApp() : WelcomeScreen();
+        }
+
+        document.documentElement.style.fontSize = `${state.fontSize}px`;
+        renderApp();
+    });
+    </script>
+</body>
+</html>

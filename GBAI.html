@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Generative AI in ELT (GBAI) | Fajarudin Akbar</title>
+    <title>Go Beyond with AI (GBAI) | Fajarudin Akbar</title>
 
     <!-- Meta Description & Author -->
-    <meta name="description" content="Generative AI in English Language Teaching workshop modules and practical framework resources by Fajarudin Akbar.">
+    <meta name="description" content="Go Beyond with AI (GBAI) — an Applied AI Skills course with hands-on modules by Fajarudin Akbar covering prompting, multimodal AI, coding with AI, delegation, and AI companions.">
     <meta name="author" content="Fajarudin Akbar">
 
     <!-- Open Graph Meta Tags (URL Preview Thumbnail) -->
-    <meta property="og:title" content="Generative AI in ELT (GBAI) | Fajarudin Akbar">
+    <meta property="og:title" content="Go Beyond with AI (GBAI) | Fajarudin Akbar">
     <meta property="og:site_name" content="Fajarudin Akbar Portfolio">
-    <meta property="og:description" content="Generative AI in English Language Teaching workshop modules and practical framework resources by Fajarudin Akbar.">
+    <meta property="og:description" content="Go Beyond with AI (GBAI) — an Applied AI Skills course with hands-on modules by Fajarudin Akbar covering prompting, multimodal AI, coding with AI, delegation, and AI companions.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://fajarudinakbar.com/GBAI.html">
     <meta property="og:image" content="https://fajarudinakbar.com/assets/thumbnails/hero-gbai.png">
@@ -21,15 +21,15 @@
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Generative AI in ELT (GBAI) Workshop Modules Hero Section">
+    <meta property="og:image:alt" content="Go Beyond with AI (GBAI) Applied AI Skills Course Hero Section">
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Generative AI in ELT (GBAI) | Fajarudin Akbar">
-    <meta name="twitter:description" content="Generative AI in English Language Teaching workshop modules and practical framework resources by Fajarudin Akbar.">
+    <meta name="twitter:title" content="Go Beyond with AI (GBAI) | Fajarudin Akbar">
+    <meta name="twitter:description" content="Go Beyond with AI (GBAI) — an Applied AI Skills course with hands-on modules by Fajarudin Akbar covering prompting, multimodal AI, coding with AI, delegation, and AI companions.">
     <meta name="twitter:image" content="https://fajarudinakbar.com/assets/thumbnails/hero-gbai.png">
     <meta name="twitter:image:src" content="https://fajarudinakbar.com/assets/thumbnails/hero-gbai.png">
-    <meta name="twitter:image:alt" content="Generative AI in ELT (GBAI) Workshop Modules Hero Section">
+    <meta name="twitter:image:alt" content="Go Beyond with AI (GBAI) Applied AI Skills Course Hero Section">
 
     <!-- Legacy Link Rel Image Src -->
     <link rel="image_src" href="https://fajarudinakbar.com/assets/thumbnails/hero-gbai.png">
@@ -76,102 +76,241 @@
 </head>
 <body class="bg-slate-50 text-slate-900 font-sans min-h-screen flex flex-col">
     <!-- Navigation -->
-    <header class="bg-white border-b-4 border-dark sticky top-0 z-50">
+    <header class="bg-white border-b-4 border-dark sticky top-0 z-40">
         <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
             <a href="index.html" class="font-black text-xl uppercase tracking-tight text-dark flex items-center gap-2.5">
                 <img src="https://raw.githubusercontent.com/fajarudinakbar/Images/refs/heads/main/Fajarudin%20Akbar.png" alt="Fajarudin Akbar" class="w-8 h-8 rounded-full border-2 border-dark object-cover inline-block">
                 <span>Fajarudin Akbar</span>
             </a>
-            <span class="bg-highlight px-3 py-1 font-black border-2 border-dark text-xs uppercase shadow-[2px_2px_0px_0px_#0f172a]">
-                GBAI Modules
+            <span id="header-lock-badge" class="bg-highlight px-3 py-1 font-black border-2 border-dark text-xs uppercase shadow-[2px_2px_0px_0px_#0f172a] inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-lock"></i>
+                <span>GBAI Course</span>
             </span>
         </div>
     </header>
 
     <!-- Main Content -->
     <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-12">
-        <div class="text-center mb-12">
+        <div class="text-center mb-10">
             <span class="inline-block bg-accent text-white px-4 py-1 font-black uppercase text-xs border-2 border-dark shadow-[3px_3px_0px_0px_#0f172a] mb-4">
-                Workshop & Learning Series
+                Applied AI Skills Course
             </span>
             <h1 class="text-4xl sm:text-5xl font-black text-dark uppercase tracking-tight mb-4">
-                Generative AI in ELT (GBAI)
+                Go Beyond with AI (GBAI)
             </h1>
             <p class="text-lg font-bold text-slate-600 max-w-2xl mx-auto">
-                Practical, hands-on interactive modules for English language teachers exploring generative AI prompt engineering, multimodal creation, coding, delegation, and AI companions.
+                Practical, hands-on interactive modules for building applied AI skills across prompt engineering, multimodal creation, coding with AI, delegation, and AI companions.
             </p>
         </div>
 
-        <div class="space-y-6 flex flex-col items-center">
+        <!-- Access Gate Section -->
+        <section id="access-gate" class="max-w-3xl mx-auto mb-10">
+            <!-- Loading State -->
+            <div id="gate-loading" class="neo-card bg-white p-6 rounded-2xl text-center">
+                <p class="font-bold text-slate-600 text-sm uppercase tracking-wider">Checking course access status...</p>
+            </div>
+
+            <!-- First-Run Setup Form (shown only when no access code is configured yet) -->
+            <div id="gate-setup" class="hidden neo-card bg-white p-6 sm:p-8 rounded-2xl">
+                <div class="flex items-start gap-4 mb-5">
+                    <div class="w-11 h-11 rounded-xl bg-accent text-white border-2 border-dark flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-shield-halved text-lg"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-black uppercase text-dark">Set Course Access Code</h2>
+                        <p class="text-sm font-medium text-slate-600 mt-1">
+                            Initialize the passcode to lock and protect the GBAI modules before sharing.
+                        </p>
+                    </div>
+                </div>
+                <form id="setup-form" class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-grow">
+                        <input
+                            id="setup-code-input"
+                            type="password"
+                            autocomplete="new-password"
+                            required
+                            minlength="4"
+                            maxlength="64"
+                            placeholder="Enter access code"
+                            aria-label="Course access code"
+                            class="w-full px-4 py-3 pr-12 bg-slate-50 border-2 border-dark rounded-xl font-bold text-dark focus:outline-none focus:bg-white"
+                        >
+                        <button
+                            type="button"
+                            id="toggle-setup-visibility"
+                            aria-label="Show or hide access code"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-dark p-1 cursor-pointer"
+                        >
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                    <button type="submit" id="setup-submit-btn" class="neo-btn bg-highlight hover:bg-yellow-300 text-dark font-black uppercase text-sm px-6 py-3 rounded-xl inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>Save &amp; Unlock Modules</span>
+                    </button>
+                </form>
+                <p id="setup-error" class="hidden mt-3 text-sm font-bold text-red-600" role="alert"></p>
+            </div>
+
+            <!-- Locked Form (shown when configured and locked) -->
+            <div id="gate-locked" class="hidden neo-card bg-white p-6 sm:p-8 rounded-2xl transition-all">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-highlight text-dark border-2 border-dark flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-lock text-lg"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-black uppercase text-dark">Modules Locked</h2>
+                            <p class="text-sm font-medium text-slate-600 mt-0.5">
+                                Enter the course access code to unlock and launch the interactive modules below.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <form id="unlock-form" class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-grow">
+                        <input
+                            id="unlock-code-input"
+                            type="password"
+                            inputmode="numeric"
+                            autocomplete="off"
+                            required
+                            placeholder="Enter access code"
+                            aria-label="Course access code"
+                            class="w-full px-4 py-3 pr-12 bg-slate-50 border-2 border-dark rounded-xl font-bold text-dark focus:outline-none focus:bg-white"
+                        >
+                        <button
+                            type="button"
+                            id="toggle-code-visibility"
+                            aria-label="Show or hide access code"
+                            class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-dark p-1 cursor-pointer"
+                        >
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                    <button type="submit" id="unlock-submit-btn" class="neo-btn bg-accent hover:bg-teal-700 text-white font-black uppercase text-sm px-6 py-3 rounded-xl inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap">
+                        <i class="fa-solid fa-unlock-keyhole"></i>
+                        <span>Unlock Modules</span>
+                    </button>
+                </form>
+                <p id="unlock-error" class="hidden mt-3 text-sm font-bold text-red-600" role="alert"></p>
+            </div>
+
+            <!-- Unlocked Bar (shown when unlocked) -->
+            <div id="gate-unlocked" class="hidden neo-card bg-emerald-50 p-4 sm:p-5 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-400 border-2 border-dark flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-unlock text-dark"></i>
+                    </div>
+                    <div>
+                        <p class="font-black uppercase text-sm text-dark">Course Unlocked</p>
+                        <p class="text-xs font-semibold text-slate-600">Select any module below to launch it.</p>
+                    </div>
+                </div>
+                <button type="button" id="lock-modules-btn" class="neo-btn bg-white hover:bg-slate-100 text-dark font-black uppercase text-xs px-4 py-2 rounded-xl inline-flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Lock Modules</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Modules List -->
+        <div id="modules-list" class="space-y-6 flex flex-col items-center">
             <!-- Module 1 -->
-            <a href="https://fajarudinakbar.github.io/GBAI/M1-PromptingAI" target="_blank" class="neo-btn bg-white hover:bg-yellow-50 p-6 rounded-2xl w-full max-w-3xl flex items-center justify-between group">
+            <button type="button" data-module-id="M1-PromptingAI" data-module-title="Module 1: Prompting AI" class="module-card neo-btn bg-white hover:bg-yellow-50 p-6 rounded-2xl w-full max-w-3xl flex items-center justify-between group text-left cursor-pointer">
                 <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-highlight border-2 border-dark flex items-center justify-center font-black text-xl">
+                    <div class="w-12 h-12 rounded-xl bg-highlight border-2 border-dark flex items-center justify-center font-black text-xl flex-shrink-0">
                         M1
                     </div>
                     <div>
-                        <h3 class="text-xl font-black uppercase text-dark group-hover:text-accent transition-colors">Prompting AI in ELT</h3>
-                        <p class="text-slate-600 text-sm font-medium">Mastering prompt engineering techniques tailored for communicative language teaching.</p>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h3 class="text-xl font-black uppercase text-dark group-hover:text-accent transition-colors">Prompting AI</h3>
+                            <span class="module-status-pill bg-slate-200 text-slate-700 border border-dark px-2 py-0.5 rounded text-[10px] font-black uppercase inline-flex items-center gap-1">
+                                <i class="fa-solid fa-lock text-[9px]"></i> Locked
+                            </span>
+                        </div>
+                        <p class="text-slate-600 text-sm font-medium mt-0.5">Mastering practical prompt engineering techniques to get reliable, high-impact results from generative AI.</p>
                     </div>
                 </div>
-                <i class="fa-solid fa-arrow-right text-xl text-dark group-hover:translate-x-2 transition-transform"></i>
-            </a>
+                <i class="module-action-icon fa-solid fa-lock text-xl text-slate-400 group-hover:text-dark transition-all ml-4 flex-shrink-0"></i>
+            </button>
 
             <!-- Module 2 -->
-            <a href="https://fajarudinakbar.github.io/GBAI/M2-MultimodalAI" target="_blank" class="neo-btn bg-white hover:bg-yellow-50 p-6 rounded-2xl w-full max-w-3xl flex items-center justify-between group">
+            <button type="button" data-module-id="M2-MultimodalAI" data-module-title="Module 2: Multimodal AI Tools" class="module-card neo-btn bg-white hover:bg-yellow-50 p-6 rounded-2xl w-full max-w-3xl flex items-center justify-between group text-left cursor-pointer">
                 <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-300 border-2 border-dark flex items-center justify-center font-black text-xl">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-300 border-2 border-dark flex items-center justify-center font-black text-xl flex-shrink-0">
                         M2
                     </div>
                     <div>
-                        <h3 class="text-xl font-black uppercase text-dark group-hover:text-accent transition-colors">Multimodal AI Tools</h3>
-                        <p class="text-slate-600 text-sm font-medium">Combining text, audio, and visual AI models for immersive classroom content.</p>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h3 class="text-xl font-black uppercase text-dark group-hover:text-accent transition-colors">Multimodal AI Tools</h3>
+                            <span class="module-status-pill bg-slate-200 text-slate-700 border border-dark px-2 py-0.5 rounded text-[10px] font-black uppercase inline-flex items-center gap-1">
+                                <i class="fa-solid fa-lock text-[9px]"></i> Locked
+                            </span>
+                        </div>
+                        <p class="text-slate-600 text-sm font-medium mt-0.5">Combining text, audio, and visual AI models to create versatile content and practical workflows.</p>
                     </div>
                 </div>
-                <i class="fa-solid fa-arrow-right text-xl text-dark group-hover:translate-x-2 transition-transform"></i>
-            </a>
+                <i class="module-action-icon fa-solid fa-lock text-xl text-slate-400 group-hover:text-dark transition-all ml-4 flex-shrink-0"></i>
+            </button>
 
             <!-- Module 3 -->
-            <a href="https://fajarudinakbar.github.io/GBAI/M3-CodingAI" target="_blank" class="neo-btn bg-white hover:bg-yellow-50 p-6 rounded-2xl w-full max-w-3xl flex items-center justify-between group">
+            <button type="button" data-module-id="M3-CodingAI" data-module-title="Module 3: Coding with AI" class="module-card neo-btn bg-white hover:bg-yellow-50 p-6 rounded-2xl w-full max-w-3xl flex items-center justify-between group text-left cursor-pointer">
                 <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-sky-300 border-2 border-dark flex items-center justify-center font-black text-xl">
+                    <div class="w-12 h-12 rounded-xl bg-sky-300 border-2 border-dark flex items-center justify-center font-black text-xl flex-shrink-0">
                         M3
                     </div>
                     <div>
-                        <h3 class="text-xl font-black uppercase text-dark group-hover:text-accent transition-colors">Coding AI for Educators</h3>
-                        <p class="text-slate-600 text-sm font-medium">Building custom web widgets and interactive learning applets without prior code experience.</p>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h3 class="text-xl font-black uppercase text-dark group-hover:text-accent transition-colors">Coding with AI</h3>
+                            <span class="module-status-pill bg-slate-200 text-slate-700 border border-dark px-2 py-0.5 rounded text-[10px] font-black uppercase inline-flex items-center gap-1">
+                                <i class="fa-solid fa-lock text-[9px]"></i> Locked
+                            </span>
+                        </div>
+                        <p class="text-slate-600 text-sm font-medium mt-0.5">Building custom web apps, interactive tools, and automated workflows with AI without prior coding experience.</p>
                     </div>
                 </div>
-                <i class="fa-solid fa-arrow-right text-xl text-dark group-hover:translate-x-2 transition-transform"></i>
-            </a>
+                <i class="module-action-icon fa-solid fa-lock text-xl text-slate-400 group-hover:text-dark transition-all ml-4 flex-shrink-0"></i>
+            </button>
 
             <!-- Module 4 -->
-            <a href="https://fajarudinakbar.github.io/GBAI/M4-DelegatingAI" target="_blank" class="neo-btn bg-white hover:bg-yellow-50 p-6 rounded-2xl w-full max-w-3xl flex items-center justify-between group">
+            <button type="button" data-module-id="M4-DelegatingAI" data-module-title="Module 4: Delegating AI Workflows" class="module-card neo-btn bg-white hover:bg-yellow-50 p-6 rounded-2xl w-full max-w-3xl flex items-center justify-between group text-left cursor-pointer">
                 <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-indigo-300 border-2 border-dark flex items-center justify-center font-black text-xl">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-300 border-2 border-dark flex items-center justify-center font-black text-xl flex-shrink-0">
                         M4
                     </div>
                     <div>
-                        <h3 class="text-xl font-black uppercase text-dark group-hover:text-accent transition-colors">Delegating AI Workflows</h3>
-                        <p class="text-slate-600 text-sm font-medium">Automating routine administrative, grading, and preparation tasks responsibly.</p>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h3 class="text-xl font-black uppercase text-dark group-hover:text-accent transition-colors">Delegating AI Workflows</h3>
+                            <span class="module-status-pill bg-slate-200 text-slate-700 border border-dark px-2 py-0.5 rounded text-[10px] font-black uppercase inline-flex items-center gap-1">
+                                <i class="fa-solid fa-lock text-[9px]"></i> Locked
+                            </span>
+                        </div>
+                        <p class="text-slate-600 text-sm font-medium mt-0.5">Automating routine tasks, research, and multi-step operational workflows responsibly.</p>
                     </div>
                 </div>
-                <i class="fa-solid fa-arrow-right text-xl text-dark group-hover:translate-x-2 transition-transform"></i>
-            </a>
+                <i class="module-action-icon fa-solid fa-lock text-xl text-slate-400 group-hover:text-dark transition-all ml-4 flex-shrink-0"></i>
+            </button>
 
             <!-- Module 5 -->
-            <a href="https://fajarudinakbar.github.io/GBAI/M5-AICompanion" target="_blank" class="neo-btn bg-white hover:bg-yellow-50 p-6 rounded-2xl w-full max-w-3xl flex items-center justify-between group">
+            <button type="button" data-module-id="M5-AICompanion" data-module-title="Module 5: AI Companions" class="module-card neo-btn bg-white hover:bg-yellow-50 p-6 rounded-2xl w-full max-w-3xl flex items-center justify-between group text-left cursor-pointer">
                 <div class="flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-xl bg-pink-300 border-2 border-dark flex items-center justify-center font-black text-xl">
+                    <div class="w-12 h-12 rounded-xl bg-pink-300 border-2 border-dark flex items-center justify-center font-black text-xl flex-shrink-0">
                         M5
                     </div>
                     <div>
-                        <h3 class="text-xl font-black uppercase text-dark group-hover:text-accent transition-colors">AI Learning Companions</h3>
-                        <p class="text-slate-600 text-sm font-medium">Designing student-facing conversational tutors and personalized practice partners.</p>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h3 class="text-xl font-black uppercase text-dark group-hover:text-accent transition-colors">AI Companions</h3>
+                            <span class="module-status-pill bg-slate-200 text-slate-700 border border-dark px-2 py-0.5 rounded text-[10px] font-black uppercase inline-flex items-center gap-1">
+                                <i class="fa-solid fa-lock text-[9px]"></i> Locked
+                            </span>
+                        </div>
+                        <p class="text-slate-600 text-sm font-medium mt-0.5">Designing custom AI assistants and personalized partners for everyday productivity and learning.</p>
                     </div>
                 </div>
-                <i class="fa-solid fa-arrow-right text-xl text-dark group-hover:translate-x-2 transition-transform"></i>
-            </a>
+                <i class="module-action-icon fa-solid fa-lock text-xl text-slate-400 group-hover:text-dark transition-all ml-4 flex-shrink-0"></i>
+            </button>
         </div>
     </main>
 
@@ -184,5 +323,298 @@
             </a>
         </h3>
     </footer>
+
+    <!-- Full-Viewport Module Viewer Overlay -->
+    <div id="module-viewer-modal" class="hidden fixed inset-0 z-50 bg-slate-900/95 flex flex-col">
+        <div class="bg-white border-b-4 border-dark px-4 py-3 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+                <span class="bg-highlight border-2 border-dark px-2.5 py-1 text-xs font-black uppercase flex-shrink-0">GBAI</span>
+                <h2 id="viewer-module-title" class="font-black text-sm sm:text-base uppercase text-dark truncate">Module</h2>
+            </div>
+            <button type="button" id="close-viewer-btn" class="neo-btn bg-dark text-white hover:bg-slate-800 px-4 py-1.5 rounded-lg text-xs font-black uppercase inline-flex items-center gap-2 cursor-pointer flex-shrink-0">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Back to Modules</span>
+            </button>
+        </div>
+        <div id="viewer-loading" class="hidden flex-1 flex items-center justify-center text-white font-bold text-lg">
+            Loading module...
+        </div>
+        <iframe id="viewer-iframe" title="GBAI Interactive Module" class="w-full flex-1 border-0 bg-white"></iframe>
+    </div>
+
+    <script>
+        (() => {
+            // Token is kept strictly in memory (never written to localStorage or sessionStorage)
+            let accessToken = null;
+            let isConfigured = false;
+            let activeBlobUrl = null;
+
+            const gateLoading = document.getElementById('gate-loading');
+            const gateSetup = document.getElementById('gate-setup');
+            const gateLocked = document.getElementById('gate-locked');
+            const gateUnlocked = document.getElementById('gate-unlocked');
+            const headerLockBadge = document.getElementById('header-lock-badge');
+
+            const setupForm = document.getElementById('setup-form');
+            const setupCodeInput = document.getElementById('setup-code-input');
+            const toggleSetupVisibilityBtn = document.getElementById('toggle-setup-visibility');
+            const setupError = document.getElementById('setup-error');
+            const setupSubmitBtn = document.getElementById('setup-submit-btn');
+
+            const unlockForm = document.getElementById('unlock-form');
+            const unlockCodeInput = document.getElementById('unlock-code-input');
+            const unlockError = document.getElementById('unlock-error');
+            const unlockSubmitBtn = document.getElementById('unlock-submit-btn');
+            const toggleVisibilityBtn = document.getElementById('toggle-code-visibility');
+            const lockModulesBtn = document.getElementById('lock-modules-btn');
+
+            const moduleCards = document.querySelectorAll('.module-card');
+            const viewerModal = document.getElementById('module-viewer-modal');
+            const viewerTitle = document.getElementById('viewer-module-title');
+            const viewerIframe = document.getElementById('viewer-iframe');
+            const viewerLoading = document.getElementById('viewer-loading');
+            const closeViewerBtn = document.getElementById('close-viewer-btn');
+
+            function updateModuleCardsUI(unlocked) {
+                moduleCards.forEach((card) => {
+                    const pill = card.querySelector('.module-status-pill');
+                    const icon = card.querySelector('.module-action-icon');
+                    if (unlocked) {
+                        pill.className = 'module-status-pill bg-emerald-200 text-dark border border-dark px-2 py-0.5 rounded text-[10px] font-black uppercase inline-flex items-center gap-1';
+                        pill.innerHTML = '<i class="fa-solid fa-unlock text-[9px]"></i> Unlocked';
+                        icon.className = 'module-action-icon fa-solid fa-arrow-right text-xl text-dark group-hover:translate-x-2 transition-all ml-4 flex-shrink-0';
+                    } else {
+                        pill.className = 'module-status-pill bg-slate-200 text-slate-700 border border-dark px-2 py-0.5 rounded text-[10px] font-black uppercase inline-flex items-center gap-1';
+                        pill.innerHTML = '<i class="fa-solid fa-lock text-[9px]"></i> Locked';
+                        icon.className = 'module-action-icon fa-solid fa-lock text-xl text-slate-400 group-hover:text-dark transition-all ml-4 flex-shrink-0';
+                    }
+                });
+
+                if (unlocked) {
+                    headerLockBadge.className = 'bg-emerald-300 px-3 py-1 font-black border-2 border-dark text-xs uppercase shadow-[2px_2px_0px_0px_#0f172a] inline-flex items-center gap-1.5';
+                    headerLockBadge.innerHTML = '<i class="fa-solid fa-unlock"></i><span>GBAI Unlocked</span>';
+                } else {
+                    headerLockBadge.className = 'bg-highlight px-3 py-1 font-black border-2 border-dark text-xs uppercase shadow-[2px_2px_0px_0px_#0f172a] inline-flex items-center gap-1.5';
+                    headerLockBadge.innerHTML = '<i class="fa-solid fa-lock"></i><span>GBAI Course</span>';
+                }
+            }
+
+            function renderGateState() {
+                gateLoading.classList.add('hidden');
+                const unlocked = Boolean(accessToken);
+
+                if (!isConfigured) {
+                    gateSetup.classList.remove('hidden');
+                    gateLocked.classList.add('hidden');
+                    gateUnlocked.classList.add('hidden');
+                } else if (!unlocked) {
+                    gateSetup.classList.add('hidden');
+                    gateLocked.classList.remove('hidden');
+                    gateUnlocked.classList.add('hidden');
+                } else {
+                    gateSetup.classList.add('hidden');
+                    gateLocked.classList.add('hidden');
+                    gateUnlocked.classList.remove('hidden');
+                }
+
+                updateModuleCardsUI(unlocked);
+            }
+
+            async function checkStatus() {
+                try {
+                    const headers = accessToken ? { Authorization: `Bearer ${accessToken}` } : {};
+                    const res = await fetch('/api/gbai/status', { headers, cache: 'no-store' });
+                    const data = await res.json();
+                    isConfigured = Boolean(data.configured);
+                    if (!data.unlocked) {
+                        accessToken = null;
+                    }
+                } catch {
+                    isConfigured = true;
+                    accessToken = null;
+                }
+                renderGateState();
+            }
+
+            function showInlineError(el, msg) {
+                el.textContent = msg;
+                el.classList.remove('hidden');
+            }
+
+            function clearInlineError(el) {
+                el.textContent = '';
+                el.classList.add('hidden');
+            }
+
+            toggleVisibilityBtn.addEventListener('click', () => {
+                const isPassword = unlockCodeInput.type === 'password';
+                unlockCodeInput.type = isPassword ? 'text' : 'password';
+                toggleVisibilityBtn.innerHTML = isPassword
+                    ? '<i class="fa-solid fa-eye-slash"></i>'
+                    : '<i class="fa-solid fa-eye"></i>';
+            });
+
+            toggleSetupVisibilityBtn.addEventListener('click', () => {
+                const isPassword = setupCodeInput.type === 'password';
+                setupCodeInput.type = isPassword ? 'text' : 'password';
+                toggleSetupVisibilityBtn.innerHTML = isPassword
+                    ? '<i class="fa-solid fa-eye-slash"></i>'
+                    : '<i class="fa-solid fa-eye"></i>';
+            });
+
+            setupForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                clearInlineError(setupError);
+
+                const code = setupCodeInput.value.trim();
+
+                if (code.length < 4) {
+                    showInlineError(setupError, 'Access code must be at least 4 characters.');
+                    return;
+                }
+
+                setupSubmitBtn.disabled = true;
+                try {
+                    const res = await fetch('/api/gbai/setup', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ code }),
+                    });
+                    const data = await res.json();
+                    if (!res.ok) {
+                        showInlineError(setupError, data.error || 'Could not configure access code.');
+                        if (res.status === 403) {
+                            await checkStatus();
+                        }
+                        return;
+                    }
+                    accessToken = data.token;
+                    isConfigured = true;
+                    setupCodeInput.value = '';
+                    renderGateState();
+                } catch {
+                    showInlineError(setupError, 'Network error. Please try again.');
+                } finally {
+                    setupSubmitBtn.disabled = false;
+                }
+            });
+
+            unlockForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                clearInlineError(unlockError);
+
+                const code = unlockCodeInput.value.trim();
+                if (!code) {
+                    showInlineError(unlockError, 'Please enter the access code.');
+                    return;
+                }
+
+                unlockSubmitBtn.disabled = true;
+                try {
+                    const res = await fetch('/api/gbai/unlock', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ code }),
+                    });
+                    const data = await res.json();
+                    if (!res.ok) {
+                        showInlineError(unlockError, data.error || 'Incorrect access code.');
+                        unlockCodeInput.select();
+                        return;
+                    }
+                    accessToken = data.token;
+                    unlockCodeInput.value = '';
+                    unlockCodeInput.type = 'password';
+                    toggleVisibilityBtn.innerHTML = '<i class="fa-solid fa-eye"></i>';
+                    renderGateState();
+                } catch {
+                    showInlineError(unlockError, 'Network error. Please try again.');
+                } finally {
+                    unlockSubmitBtn.disabled = false;
+                }
+            });
+
+            lockModulesBtn.addEventListener('click', () => {
+                accessToken = null;
+                closeViewer();
+                renderGateState();
+            });
+
+            function closeViewer() {
+                viewerModal.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+                viewerIframe.src = 'about:blank';
+                if (activeBlobUrl) {
+                    URL.revokeObjectURL(activeBlobUrl);
+                    activeBlobUrl = null;
+                }
+            }
+
+            closeViewerBtn.addEventListener('click', closeViewer);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !viewerModal.classList.contains('hidden')) {
+                    closeViewer();
+                }
+            });
+
+            async function openModule(moduleId, title) {
+                if (!accessToken) {
+                    const targetInput = isConfigured ? unlockCodeInput : setupCodeInput;
+                    const targetBox = isConfigured ? gateLocked : gateSetup;
+                    targetBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    setTimeout(() => targetInput.focus(), 250);
+                    return;
+                }
+
+                viewerTitle.textContent = title;
+                viewerModal.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+                viewerIframe.classList.add('hidden');
+                viewerLoading.classList.remove('hidden');
+
+                try {
+                    const res = await fetch(`/api/gbai/modules/${encodeURIComponent(moduleId)}`, {
+                        headers: { Authorization: `Bearer ${accessToken}` },
+                        cache: 'no-store',
+                    });
+
+                    if (res.status === 401) {
+                        closeViewer();
+                        accessToken = null;
+                        renderGateState();
+                        showInlineError(unlockError, 'Session expired. Please enter the access code again.');
+                        unlockCodeInput.focus();
+                        return;
+                    }
+
+                    if (!res.ok) {
+                        throw new Error('Failed to load module.');
+                    }
+
+                    const html = await res.text();
+                    if (activeBlobUrl) {
+                        URL.revokeObjectURL(activeBlobUrl);
+                    }
+                    activeBlobUrl = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+                    viewerIframe.src = activeBlobUrl;
+                    viewerLoading.classList.add('hidden');
+                    viewerIframe.classList.remove('hidden');
+                } catch {
+                    closeViewer();
+                    showInlineError(unlockError, 'Unable to load module. Please try again.');
+                }
+            }
+
+            moduleCards.forEach((card) => {
+                card.addEventListener('click', () => {
+                    const moduleId = card.dataset.moduleId;
+                    const title = card.dataset.moduleTitle;
+                    openModule(moduleId, title);
+                });
+            });
+
+            checkStatus();
+        })();
+    </script>
 </body>
 </html>
