@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Module 5: Global Deployment and Professional Portfolio</title>
+
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/fajarudinakbar/Images/refs/heads/main/Fajarudin%20Akbar.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        dark: '#0f172a',
+                        highlight: '#FACC15',
+                        accent: '#0D9488',
+                        'accent-hover': '#0F766E',
+                    },
+                    boxShadow: {
+                        'neo': '6px 6px 0px 0px #0f172a',
+                        'neo-sm': '4px 4px 0px 0px #0f172a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8FAFC;
+            background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            color: #0f172a;
+        }
+        .neo-card {
+            border: 3px solid #0f172a;
+            box-shadow: 6px 6px 0px 0px #0f172a;
+            background-color: #ffffff;
+        }
+        .neo-btn {
+            border: 3px solid #0f172a;
+            box-shadow: 4px 4px 0px 0px #0f172a;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+            font-weight: 800;
+        }
+        .neo-btn:hover:not(:disabled) {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px #0f172a;
+        }
+        .neo-btn:active:not(:disabled) {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px #0f172a;
+        }
+        .neo-input {
+            border: 2px solid #0f172a;
+            background-color: #ffffff;
+            transition: box-shadow 0.15s ease;
+        }
+        .neo-input:focus {
+            outline: none;
+            box-shadow: 3px 3px 0px 0px #0D9488;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%230f172a' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.75rem center;
+            background-repeat: no-repeat;
+            background-size: 1.25em 1.25em;
+        }
+        .accordion-content { display: none; }
+        .accordion-content.active { display: block; }
+        .answer-box.hidden { display: none; }
+        .answer-box.visible { display: block; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-highlight selection:text-dark">
+
+    <!-- Header -->
+    <header class="bg-white border-b-4 border-dark sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 bg-highlight border-2 border-dark flex items-center justify-center font-black text-dark flex-shrink-0 shadow-[2px_2px_0px_0px_#0f172a]">
+                    M5
+                </div>
+                <div class="min-w-0">
+                    <p class="text-xs font-black uppercase tracking-wider text-accent">Teaching English Innovatively with AI</p>
+                    <h1 class="text-lg sm:text-xl font-black uppercase tracking-tight text-dark truncate">Global Deployment and Professional Portfolio</h1>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button type="button" onclick="openResetModal()" class="neo-btn bg-white hover:bg-highlight text-dark px-4 py-2 text-xs uppercase inline-flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>Reset All</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 flex-grow space-y-8">
+
+        <!-- Intro Card -->
+        <section class="neo-card p-6 sm:p-8">
+            <p class="text-xs font-black uppercase tracking-widest text-accent mb-2">Module 5 · Global Deployment</p>
+            <h2 class="text-3xl sm:text-4xl font-black uppercase tracking-tight text-dark mb-3">
+                Publishing Your Innovations Online
+            </h2>
+            <p class="text-base sm:text-lg font-medium text-slate-700 leading-relaxed">
+                This final module focuses on making your work visible. Complete the <strong>Preparation</strong>, learn how to use <strong>GitHub Pages</strong>, and build your professional <strong>Innovation Portfolio</strong>.
+            </p>
+        </section>
+
+        <!-- Part 1: Preparation -->
+        <section class="neo-card overflow-hidden">
+            <button type="button" onclick="toggleAccordion('part1')" class="w-full flex items-center justify-between p-5 sm:p-6 bg-highlight hover:bg-yellow-300 border-b-3 border-dark transition-colors text-left cursor-pointer">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-white border-2 border-dark flex items-center justify-center font-black text-dark shadow-[2px_2px_0px_0px_#0f172a] flex-shrink-0">1</div>
+                    <span class="text-lg sm:text-2xl font-black uppercase text-dark">Preparation (Tasks 1–2)</span>
+                </div>
+                <i id="icon-part1" class="fa-solid fa-chevron-down text-dark text-xl transition-transform duration-200 rotate-180"></i>
+            </button>
+            <div id="content-part1" class="accordion-content active p-5 sm:p-8 space-y-10 bg-white">
+                <!-- Task 1 -->
+                <div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <h3 class="text-xl sm:text-2xl font-black uppercase text-dark">Task 1 · Reflection</h3>
+                        <button type="button" onclick="toggleAnswer('ans-t1', this, 'Show Insight', 'Hide Insight')" class="neo-btn bg-white hover:bg-highlight text-dark px-4 py-2 text-xs uppercase cursor-pointer self-start sm:self-auto">Show Insight</button>
+                    </div>
+                    <p class="text-base sm:text-lg font-medium text-slate-700 mb-4">
+                        Why do most teachers' innovations stay inside the classroom? What is the benefit of making your work public and accessible online?
+                    </p>
+                    <textarea class="neo-input w-full p-4 text-base font-medium" placeholder="Write your reflection here..."></textarea>
+                    <div id="ans-t1" class="answer-box hidden mt-4 p-5 bg-slate-50 border-2 border-dark text-base font-medium text-slate-800">
+                        <strong class="uppercase text-xs tracking-wider text-accent block mb-1">Insight</strong>
+                        Digital deployment turns private materials into a <strong>Professional Portfolio</strong>. It provides evidence of innovation, shares resources with learners, and positions you as an educational innovator, not just a teacher.
+                    </div>
+                </div>
+
+                <!-- Task 2 -->
+                <div class="pt-6 border-t-2 border-slate-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                        <h3 class="text-xl sm:text-2xl font-black uppercase text-dark">Task 2 · Key Terminology</h3>
+                        <button type="button" onclick="checkVocab()" class="neo-btn bg-accent hover:bg-accent-hover text-white px-5 py-2 text-xs uppercase cursor-pointer self-start sm:self-auto">Check Terms</button>
+                    </div>
+                    <div id="vocab-container" class="space-y-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 2: Module Content -->
+        <section class="neo-card overflow-hidden">
+            <button type="button" onclick="toggleAccordion('part2')" class="w-full flex items-center justify-between p-5 sm:p-6 bg-white hover:bg-slate-50 border-b-3 border-dark transition-colors text-left cursor-pointer">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-accent text-white border-2 border-dark flex items-center justify-center font-black shadow-[2px_2px_0px_0px_#0f172a] flex-shrink-0">
+                        <i class="fa-solid fa-globe text-sm"></i>
+                    </div>
+                    <span class="text-lg sm:text-2xl font-black uppercase text-dark">Module Content</span>
+                </div>
+                <i id="icon-part2" class="fa-solid fa-chevron-down text-dark text-xl transition-transform duration-200 rotate-180"></i>
+            </button>
+            <div id="content-part2" class="accordion-content active p-5 sm:p-8 space-y-8 bg-white text-base sm:text-lg leading-relaxed text-slate-700 font-medium">
+
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-black uppercase text-dark mb-3">Section 1. Why Deployment Matters</h3>
+                    <p class="mb-3">Traditionally, teaching expertise stays hidden. Digital deployment turns your work into:</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>A professional portfolio</li>
+                        <li>Evidence of innovation</li>
+                        <li>Shareable resources for learners</li>
+                        <li>A demonstration of AI-integrated pedagogy</li>
+                    </ul>
+                </div>
+
+                <div class="pt-6 border-t-2 border-slate-200">
+                    <h3 class="text-xl sm:text-2xl font-black uppercase text-dark mb-3">Section 2. What Is GitHub Pages?</h3>
+                    <p><a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer" class="text-accent font-black underline">GitHub Pages</a> is a free service that allows you to host websites directly from your GitHub repository. You can publish interactive apps, lesson examples, and scenario packs without needing server management.</p>
+                </div>
+
+                <div class="pt-6 border-t-2 border-slate-200">
+                    <h3 class="text-xl sm:text-2xl font-black uppercase text-dark mb-4">Section 3. Your Innovation Portfolio</h3>
+                    <p class="mb-4">Your portfolio should contain three key parts:</p>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="bg-slate-50 p-5 border-2 border-dark">
+                            <h4 class="font-black text-accent uppercase text-base mb-2">1. Teaching Approach</h4>
+                            <p class="text-sm sm:text-base">Explain your use of AI, pedagogy, and standards.</p>
+                        </div>
+                        <div class="bg-slate-50 p-5 border-2 border-dark">
+                            <h4 class="font-black text-accent uppercase text-base mb-2">2. Sample Innovations</h4>
+                            <p class="text-sm sm:text-base">Items from Modules 1–4 (Lessons, Scenarios, Apps).</p>
+                        </div>
+                        <div class="bg-slate-50 p-5 border-2 border-dark">
+                            <h4 class="font-black text-accent uppercase text-base mb-2">3. Pedagogical Explanations</h4>
+                            <p class="text-sm sm:text-base">Describe the learning problem each tool solves.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t-2 border-slate-200">
+                    <h3 class="text-xl sm:text-2xl font-black uppercase text-dark mb-3">Section 4. Basic Steps to Publish</h3>
+                    <ol class="list-decimal pl-6 space-y-2 font-bold text-dark">
+                        <li>Create a GitHub account (<a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="text-accent underline">github.com</a>).</li>
+                        <li>Create a new repository (e.g., ai-elt-portfolio).</li>
+                        <li>Upload your files (HTML apps, text descriptions).</li>
+                        <li>Enable GitHub Pages in settings.</li>
+                    </ol>
+                </div>
+
+                <div class="pt-6 border-t-2 border-slate-200">
+                    <h3 class="text-xl sm:text-2xl font-black uppercase text-dark mb-3">Section 5. What to Write on Each Page</h3>
+                    <p class="mb-4">For every project you upload, answer these questions to show professional thinking:</p>
+                    <div class="bg-dark text-slate-100 p-5 border-2 border-dark font-mono text-sm space-y-1.5">
+                        <p>• What learning objective does this address?</p>
+                        <p>• Which GSE Can-Do statement guided design?</p>
+                        <p>• What problem does this tool solve?</p>
+                        <p>• How does AI support learning here?</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 3: Understanding -->
+        <section class="neo-card overflow-hidden">
+            <button type="button" onclick="toggleAccordion('part3')" class="w-full flex items-center justify-between p-5 sm:p-6 bg-white hover:bg-slate-50 border-b-3 border-dark transition-colors text-left cursor-pointer">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-emerald-300 text-dark border-2 border-dark flex items-center justify-center font-black shadow-[2px_2px_0px_0px_#0f172a] flex-shrink-0">3</div>
+                    <span class="text-lg sm:text-2xl font-black uppercase text-dark">Understanding (Tasks 3–4)</span>
+                </div>
+                <i id="icon-part3" class="fa-solid fa-chevron-down text-dark text-xl transition-transform duration-200"></i>
+            </button>
+            <div id="content-part3" class="accordion-content p-5 sm:p-8 space-y-10 bg-white">
+                <!-- Task 3 -->
+                <div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <h3 class="text-xl sm:text-2xl font-black uppercase text-dark">Task 3 · Portfolio Content</h3>
+                        <button type="button" onclick="toggleAnswer('ans-t3', this, 'Show Answer', 'Hide Answer')" class="neo-btn bg-white hover:bg-highlight text-dark px-4 py-2 text-xs uppercase cursor-pointer self-start sm:self-auto">Show Answer</button>
+                    </div>
+                    <p class="text-base sm:text-lg font-medium text-slate-700 mb-4">List the three parts your Innovation Portfolio should include.</p>
+                    <textarea placeholder="1... 2... 3..." class="neo-input w-full p-4 text-base font-medium h-40"></textarea>
+                    <div id="ans-t3" class="answer-box hidden mt-4 p-5 bg-slate-50 border-2 border-dark text-base font-medium text-slate-800">
+                        <ol class="list-decimal pl-6 space-y-2">
+                            <li>About Your Teaching Approach</li>
+                            <li>Sample Innovations (from Modules 1–4)</li>
+                            <li>Pedagogical Explanations</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Task 4 -->
+                <div class="pt-6 border-t-2 border-slate-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                        <h3 class="text-xl sm:text-2xl font-black uppercase text-dark">Task 4 · Concept Check</h3>
+                        <button type="button" onclick="checkTF()" class="neo-btn bg-accent hover:bg-accent-hover text-white px-5 py-2 text-xs uppercase cursor-pointer self-start sm:self-auto">Check Answers</button>
+                    </div>
+                    <div id="tf-container" class="space-y-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 4: Practice Activities -->
+        <section class="neo-card overflow-hidden">
+            <button type="button" onclick="toggleAccordion('part4')" class="w-full flex items-center justify-between p-5 sm:p-6 bg-white hover:bg-slate-50 border-b-3 border-dark transition-colors text-left cursor-pointer">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-sky-300 text-dark border-2 border-dark flex items-center justify-center font-black shadow-[2px_2px_0px_0px_#0f172a] flex-shrink-0">4</div>
+                    <span class="text-lg sm:text-2xl font-black uppercase text-dark">Practice Activities (Task 6)</span>
+                </div>
+                <i id="icon-part4" class="fa-solid fa-chevron-down text-dark text-xl transition-transform duration-200"></i>
+            </button>
+            <div id="content-part4" class="accordion-content p-5 sm:p-8 space-y-8 bg-white">
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-black uppercase text-dark mb-3">Task 6 · Prepare a Project for Publication</h3>
+                    <p class="text-base sm:text-lg font-medium text-slate-700 mb-5">Choose one of your best works from the previous modules and draft its explanation below.</p>
+                    <div class="space-y-5 mb-8">
+                        <div>
+                            <label class="block text-xs font-black text-dark mb-2 uppercase tracking-wider">Project Name</label>
+                            <input type="text" placeholder="e.g. B1 Customer Service Simulation" class="neo-input w-full p-3.5 text-base font-medium">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-dark mb-2 uppercase tracking-wider">GSE Can-Do Statement</label>
+                            <input type="text" placeholder="e.g. Can handle basic customer service..." class="neo-input w-full p-3.5 text-base font-medium">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-dark mb-2 uppercase tracking-wider">Pedagogical Explanation</label>
+                            <textarea placeholder="What problem does this tool solve? How does AI support learning here?" class="neo-input w-full p-3.5 text-base font-medium h-32"></textarea>
+                        </div>
+                    </div>
+
+                    <p class="text-base font-black uppercase text-dark mb-3">Publication Checklist</p>
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-4 p-4 bg-slate-50 border-2 border-dark cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 accent-teal-600 flex-shrink-0">
+                            <span class="text-base font-bold text-dark">Created GitHub Repository</span>
+                        </label>
+                        <label class="flex items-center gap-4 p-4 bg-slate-50 border-2 border-dark cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 accent-teal-600 flex-shrink-0">
+                            <span class="text-base font-bold text-dark">Uploaded HTML/Asset files</span>
+                        </label>
+                        <label class="flex items-center gap-4 p-4 bg-slate-50 border-2 border-dark cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 accent-teal-600 flex-shrink-0">
+                            <span class="text-base font-bold text-dark">Enabled GitHub Pages</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 5: Assignment -->
+        <section class="neo-card overflow-hidden">
+            <button type="button" onclick="toggleAccordion('part5')" class="w-full flex items-center justify-between p-5 sm:p-6 bg-white hover:bg-slate-50 border-b-3 border-dark transition-colors text-left cursor-pointer">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-dark text-white border-2 border-dark flex items-center justify-center font-black shadow-[2px_2px_0px_0px_#FACC15] flex-shrink-0">5</div>
+                    <span class="text-lg sm:text-2xl font-black uppercase text-dark">Module Assignment</span>
+                </div>
+                <i id="icon-part5" class="fa-solid fa-chevron-down text-dark text-xl transition-transform duration-200"></i>
+            </button>
+            <div id="content-part5" class="accordion-content p-5 sm:p-8 space-y-8 bg-white">
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-black uppercase text-dark mb-4">Submission Requirements</h3>
+                    <div class="bg-slate-50 p-6 border-2 border-dark">
+                        <p class="text-base sm:text-lg font-black uppercase text-dark mb-3">Submit the following:</p>
+                        <ol class="list-decimal pl-6 space-y-2 text-base font-medium text-slate-700">
+                            <li>Your Portfolio Link (GitHub Pages URL).</li>
+                            <li>One published project.</li>
+                            <li>A short explanation of how it demonstrates AI-integrated pedagogy.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t-2 border-slate-200">
+                    <h3 class="text-xl font-black uppercase text-dark mb-2">What You Can Now Do</h3>
+                    <p class="text-base font-medium text-slate-700 leading-relaxed">You can now share your teaching innovations globally, build a professional digital identity, and show evidence of AI integration. You are no longer just using AI in class—you are contributing to the global conversation on innovative ELT practice.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white border-t-4 border-dark py-8 text-center mt-8">
+        <p class="text-sm sm:text-base font-black uppercase tracking-wider flex flex-wrap items-center justify-center gap-2">
+            <span>Designed by</span>
+            <a href="https://fajarudinakbar.com" target="_blank" rel="noopener noreferrer" class="bg-highlight text-dark px-3 py-1 border-2 border-dark hover:bg-white transition-colors neo-btn">
+                fajarudinakbar.com
+            </a>
+        </p>
+    </footer>
+
+    <!-- Reset Confirmation Modal -->
+    <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-dark/75 flex items-center justify-center p-4">
+        <div class="neo-card bg-white p-6 max-w-md w-full">
+            <h3 class="text-xl font-black uppercase text-dark mb-2">Reset Module?</h3>
+            <p class="text-sm font-medium text-slate-600 mb-6">This will clear all your notes, text inputs, and quiz selections in Module 5.</p>
+            <div class="flex justify-end gap-3">
+                <button type="button" onclick="closeResetModal()" class="neo-btn bg-white hover:bg-slate-100 text-dark px-4 py-2 text-xs uppercase cursor-pointer">Cancel</button>
+                <button type="button" onclick="confirmResetAll()" class="neo-btn bg-highlight hover:bg-yellow-400 text-dark px-4 py-2 text-xs uppercase cursor-pointer">Confirm Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const attempts = {};
+
+        const vocabData = [
+            { id: "v1", word: "1. GitHub Pages", correct: "a", explanation: "A free service that allows you to host websites directly from your GitHub repository.", options: { a: "Free website hosting from GitHub", b: "A paid coding course", c: "A social network for teachers", d: "A PDF editor" } },
+            { id: "v2", word: "2. Repository", correct: "b", explanation: "A digital folder where your project files are stored in GitHub.", options: { a: "A bank account", b: "A storage folder for project files", c: "A type of code", d: "A website link" } },
+            { id: "v3", word: "3. Deployment", correct: "c", explanation: "The process of publishing your digital work online so others can see and use it.", options: { a: "Deleting files", b: "Writing code", c: "Publishing work online", d: "Downloading apps" } },
+            { id: "v4", word: "4. Professional Portfolio", correct: "d", explanation: "A collection of your work that demonstrates your skills and innovations to others.", options: { a: "A list of students", b: "A gradebook", c: "A lesson plan", d: "Collection of professional work/evidence" } }
+        ];
+
+        const tfData = [
+            { id: "tf1", text: "1. You need to pay for a server to host your portfolio on GitHub Pages.", correct: "False", explanation: "GitHub Pages is a free service." },
+            { id: "tf2", text: "2. Your portfolio should only include the final product, not your pedagogical explanation.", correct: "False", explanation: "It must include explanations to show your professional thinking." },
+            { id: "tf3", text: "3. Deployment helps turn private classroom materials into public professional assets.", correct: "True", explanation: "Yes, this is the main benefit of deployment." },
+            { id: "tf4", text: "4. You can host interactive apps created in Module 4 on GitHub Pages.", correct: "True", explanation: "Yes, HTML/JS apps run perfectly on GitHub Pages." }
+        ];
+
+        function renderVocab() {
+            const container = document.getElementById('vocab-container');
+            container.innerHTML = vocabData.map(item => {
+                let specificOptions = `<option value="">Select definition...</option>`;
+                Object.keys(item.options).forEach(key => {
+                    specificOptions += `<option value="${key}">${item.options[key]}</option>`;
+                });
+                return `
+                <div class="p-4 sm:p-5 bg-slate-50 border-2 border-dark">
+                    <div class="flex flex-col md:flex-row md:items-center gap-4">
+                        <div class="md:w-1/3 font-black text-dark text-base sm:text-lg">${item.word}</div>
+                        <div class="md:w-2/3 flex items-center gap-3">
+                            <select id="${item.id}" class="neo-input flex-1 p-3 pr-10 text-sm sm:text-base font-bold cursor-pointer">
+                                ${specificOptions}
+                            </select>
+                            <div id="feedback-${item.id}" class="w-auto flex-shrink-0 text-xl font-black min-w-[32px] flex justify-center"></div>
+                        </div>
+                    </div>
+                    <div id="explain-${item.id}" class="hidden mt-3 p-3.5 bg-white border-2 border-dark text-sm sm:text-base font-medium text-slate-800"></div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderTF() {
+            const container = document.getElementById('tf-container');
+            container.innerHTML = tfData.map(item => `
+                <div class="p-4 sm:p-5 bg-slate-50 border-2 border-dark">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <span class="text-base sm:text-lg text-dark font-bold sm:w-2/3">${item.text}</span>
+                        <div class="flex items-center gap-5 text-base font-black">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="${item.id}" value="True" class="w-5 h-5 accent-teal-600"> True
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="${item.id}" value="False" class="w-5 h-5 accent-teal-600"> False
+                            </label>
+                            <span id="feedback-${item.id}" class="w-12 flex justify-center text-lg"></span>
+                        </div>
+                    </div>
+                    <div id="explain-${item.id}" class="hidden mt-3 p-3.5 bg-white border-2 border-dark text-sm sm:text-base font-medium text-slate-800"></div>
+                </div>
+            `).join('');
+        }
+
+        function checkVocab() {
+            vocabData.forEach(item => {
+                const select = document.getElementById(item.id);
+                const feedback = document.getElementById(`feedback-${item.id}`);
+                const explainDiv = document.getElementById(`explain-${item.id}`);
+                const key = item.id;
+                if (!attempts[key]) attempts[key] = 0;
+
+                if (select.value === item.correct) {
+                    feedback.innerHTML = '<i class="fa-solid fa-circle-check text-accent"></i>';
+                    select.classList.add('bg-emerald-50');
+                    select.disabled = true;
+                    explainDiv.innerHTML = `<strong>Explanation:</strong> ${item.explanation}`;
+                    explainDiv.classList.remove('hidden');
+                } else if (select.value !== "") {
+                    attempts[key]++;
+                    if (attempts[key] >= 2) {
+                        feedback.innerHTML = `<span class="text-xs font-black text-red-700 bg-red-100 border border-dark px-2 py-0.5 uppercase">Ans: ${item.correct.toUpperCase()}</span>`;
+                        explainDiv.innerHTML = `<strong>Correct Answer: ${item.correct.toUpperCase()}</strong><br>${item.explanation}`;
+                        explainDiv.classList.remove('hidden');
+                    } else {
+                        feedback.innerHTML = '<i class="fa-solid fa-circle-xmark text-red-600"></i>';
+                    }
+                }
+            });
+        }
+
+        function checkTF() {
+            tfData.forEach(item => {
+                const radios = document.getElementsByName(item.id);
+                const feedback = document.getElementById(`feedback-${item.id}`);
+                const explainDiv = document.getElementById(`explain-${item.id}`);
+                const key = item.id;
+                if (!attempts[key]) attempts[key] = 0;
+
+                let userVal = "";
+                radios.forEach(r => { if (r.checked) userVal = r.value; });
+
+                if (userVal === item.correct) {
+                    feedback.innerHTML = '<i class="fa-solid fa-circle-check text-accent"></i>';
+                    radios.forEach(r => r.disabled = true);
+                    explainDiv.innerHTML = `<strong>Explanation:</strong> ${item.explanation}`;
+                    explainDiv.classList.remove('hidden');
+                } else if (userVal !== "") {
+                    attempts[key]++;
+                    if (attempts[key] >= 2) {
+                        feedback.innerHTML = `<span class="text-xs font-black text-red-700 bg-red-100 border border-dark px-2 py-0.5 uppercase">Ans: ${item.correct}</span>`;
+                        explainDiv.innerHTML = `<strong>Correct Answer: ${item.correct}</strong><br>${item.explanation}`;
+                        explainDiv.classList.remove('hidden');
+                    } else {
+                        feedback.innerHTML = '<i class="fa-solid fa-circle-xmark text-red-600"></i>';
+                    }
+                }
+            });
+        }
+
+        function toggleAnswer(elementId, btn, showLabel, hideLabel) {
+            const el = document.getElementById(elementId);
+            if (!btn.dataset.showLabel) {
+                btn.dataset.showLabel = showLabel || 'Show Answer';
+                btn.dataset.hideLabel = hideLabel || 'Hide Answer';
+            }
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                el.classList.add('visible');
+                btn.innerText = btn.dataset.hideLabel;
+            } else {
+                el.classList.remove('visible');
+                el.classList.add('hidden');
+                btn.innerText = btn.dataset.showLabel;
+            }
+        }
+
+        function toggleAccordion(id) {
+            const content = document.getElementById(`content-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                icon.classList.remove('rotate-180');
+            } else {
+                content.classList.add('active');
+                icon.classList.add('rotate-180');
+            }
+        }
+
+        function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+        function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
+
+        function confirmResetAll() {
+            for (const key in attempts) delete attempts[key];
+            document.querySelectorAll('textarea').forEach(t => t.value = "");
+            document.querySelectorAll('input[type="text"]').forEach(i => i.value = "");
+            document.querySelectorAll('input[type="checkbox"]').forEach(c => c.checked = false);
+            document.querySelectorAll('input[type="radio"]').forEach(r => { r.checked = false; r.disabled = false; });
+            document.querySelectorAll('select').forEach(s => { s.value = ""; s.disabled = false; s.classList.remove('bg-emerald-50'); });
+            document.querySelectorAll('[id^="feedback-"]').forEach(f => f.innerHTML = "");
+            document.querySelectorAll('[id^="explain-"]').forEach(f => {
+                f.innerHTML = "";
+                f.classList.add('hidden');
+            });
+            document.querySelectorAll('.answer-box').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('visible');
+            });
+            document.querySelectorAll('button[data-show-label]').forEach(btn => {
+                btn.innerText = btn.dataset.showLabel;
+            });
+            closeResetModal();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderVocab();
+            renderTF();
+        });
+    </script>
+</body>
+</html>

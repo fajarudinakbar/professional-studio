@@ -2,8 +2,8 @@
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hands-On with Generative AI: Personalizing ELT Materials</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Hands-On with Generative AI: Personalizing ELT Materials | Fajarudin Akbar</title>
 
     <!-- Meta Description & Author -->
     <meta name="description" content="Hands-on workshop session recording, prompt templates, and step-by-step guidance on personalizing ELT materials with Generative AI.">
@@ -33,36 +33,42 @@
 
     <!-- Legacy Link Rel Image Src -->
     <link rel="image_src" href="https://fajarudinakbar.com/assets/thumbnails/hero-handson-genai.png">
-    
-    <!-- Open Graph / Facebook & GitHub Preview -->
-
-    <!-- Twitter Card -->
-    <meta property="twitter:url" content="https://fajarudinakbar.github.io/hands-on-generative-ai/">
+    <meta property="twitter:url" content="https://fajarudinakbar.com/handson-genai.html">
+    <link rel="canonical" href="https://fajarudinakbar.com/handson-genai.html">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/fajarudinakbar/Images/refs/heads/main/Fajarudin%20Akbar.png">
 
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome & Lucide Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://unpkg.com/lucide@latest"></script>
 
-    <!-- Tailwind Config for Brutalist Shadows -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Space Grotesk"', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#0f172a',
+                        accent: '#0d9488',
+                        'accent-hover': '#0f766e',
+                        highlight: '#facc15',
+                        paper: '#f8fafc',
                     },
                     boxShadow: {
-                        'brutal': '8px 8px 0px 0px rgba(0,0,0,1)',
-                        'brutal-hover': '4px 4px 0px 0px rgba(0,0,0,1)',
-                        'brutal-sm': '4px 4px 0px 0px rgba(0,0,0,1)',
-                        'brutal-sm-hover': '2px 2px 0px 0px rgba(0,0,0,1)',
-                        'brutal-lg': '12px 12px 0px 0px rgba(0,0,0,1)',
+                        'neo-sm': '4px 4px 0px 0px #0f172a',
+                        'neo': '6px 6px 0px 0px #0f172a',
+                        'neo-hover': '8px 8px 0px 0px #0f172a',
                     }
                 }
             }
@@ -70,140 +76,92 @@
     </script>
 
     <style>
-        :root {
-            --bg-light: #fdfdf8; 
-            --text-light: #000000;
-        }
-
         body {
-            background-color: var(--bg-light);
-            color: var(--text-light);
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-
-        /* Blueprint Grid Background */
-        .bg-grid {
-            background-size: 40px 40px;
-            background-image: 
-                linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -1;
-        }
-
-        .brutal-card {
-            background: #ffffff;
-            border: 4px solid #000000;
-            box-shadow: 12px 12px 0px 0px #000000;
-        }
-
-        .brutal-interactive {
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-        }
-
-        .brutal-interactive:hover {
-            transform: translate(4px, 4px);
-            box-shadow: 4px 4px 0px 0px #000 !important;
-        }
-
-        .brutal-interactive:active {
-            transform: translate(8px, 8px);
-            box-shadow: 0px 0px 0px 0px #000 !important;
-        }
-
-        /* Vertical Stepper Styles (Brutalist) */
-        .step {
-            position: relative;
-            padding-left: 4rem;
-            padding-bottom: 2rem;
-        }
-        .step:last-child {
-            padding-bottom: 0;
-        }
-        .step-number {
-            position: absolute;
-            left: 0;
-            top: -0.25rem;
-            width: 3rem;
-            height: 3rem;
-            background-color: #fef08a; /* yellow-200 */
-            border: 4px solid #000;
-            color: #000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 900;
-            font-size: 1.25rem;
-            transition: all 0.3s ease;
-            box-shadow: 4px 4px 0px 0px #000;
-        }
-        .step-line {
-            position: absolute;
-            left: 1.35rem; 
-            top: 3rem;
-            bottom: -0.5rem;
-            width: 4px;
-            background-color: #000;
-            transition: all 0.3s ease;
-        }
-        .step:last-child .step-line {
-            display: none;
-        }
-        .step-header {
-            cursor: pointer;
-            padding: 1rem;
-            border: 4px solid transparent;
-            transition: all 0.2s ease-in-out;
             background-color: #f8fafc;
-            border: 4px solid #000;
-            box-shadow: 4px 4px 0px 0px #000;
+            background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            color: #0f172a;
+            overflow-x: hidden;
         }
-        .step-header:hover {
-            background-color: #fef08a; /* yellow-200 */
+
+        .neo-card {
+            border: 3px solid #0f172a;
+            box-shadow: 6px 6px 0px 0px #0f172a;
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            background-color: #ffffff;
+        }
+        .neo-card:hover {
             transform: translate(-2px, -2px);
-            box-shadow: 6px 6px 0px 0px #000;
+            box-shadow: 8px 8px 0px 0px #0f172a;
         }
-        .step-content {
-            max-height: 0;
+
+        .neo-btn {
+            border: 3px solid #0f172a;
+            box-shadow: 4px 4px 0px 0px #0f172a;
+            transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease;
+            font-weight: 800;
+        }
+        .neo-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px #0f172a;
+        }
+        .neo-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px #0f172a;
+        }
+
+        .nav-link {
+            position: relative;
+            font-weight: 700;
+            transition: color 0.15s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: #0d9488;
+            transition: width 0.2s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Accordion Stepper */
+        .step-panel {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .step-item.active .step-panel {
+            grid-template-rows: 1fr;
+        }
+        .step-panel-inner {
             overflow: hidden;
-            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), margin-top 0.5s ease;
-            margin-top: 0;
-        }
-        .step.active .step-number {
-            background-color: #000;
-            color: #fff;
-            box-shadow: 0px 0px 0px 0px #000;
-            transform: translate(4px, 4px);
-        }
-        .step.active .step-content {
-            max-height: 800px;
-            margin-top: 1rem;
-            padding: 1.5rem;
-            border: 4px solid #000;
-            background-color: #fff;
-            box-shadow: 4px 4px 0px 0px #000;
-        }
-        .step.active .step-arrow {
-            transform: rotate(180deg);
         }
         .step-arrow {
-            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        
+        .step-item.active .step-arrow {
+            transform: rotate(180deg);
+        }
+        .step-item.active .step-num {
+            background-color: #0d9488;
+            color: #ffffff;
+        }
+
         /* Responsive Video Container */
         .video-container {
             position: relative;
-            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+            padding-bottom: 56.25%;
             height: 0;
             overflow: hidden;
             max-width: 100%;
-            background: #000;
-            border: 4px solid #000;
-            box-shadow: 8px 8px 0px 0px #000;
+            background: #0f172a;
+            border: 3px solid #0f172a;
+            box-shadow: 6px 6px 0px 0px #0f172a;
         }
         .video-container iframe {
             position: absolute;
@@ -213,361 +171,535 @@
             height: 100%;
         }
 
-        #scrollTopBtn {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            transition: opacity 0.3s, transform 0.3s;
-            opacity: 0;
-            transform: translateY(20px);
-            pointer-events: none;
-        }
-        #scrollTopBtn.show {
-            opacity: 1;
-            transform: translateY(0);
-            pointer-events: auto;
+        /* Checklist Completed State */
+        .checklist-row.is-checked {
+            background-color: #f0fdfa;
         }
 
-        /* Custom selection color */
         ::selection {
-            background-color: #fef08a; /* yellow-200 */
-            color: #000;
+            background-color: #facc15;
+            color: #0f172a;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
         }
     </style>
 </head>
-<body class="text-slate-900 selection:bg-yellow-300 selection:text-black antialiased">
-    <!-- Blueprint Grid -->
-    <div class="bg-grid"></div>
+<body class="min-h-screen flex flex-col font-sans antialiased text-dark selection:bg-highlight selection:text-dark">
 
-    <div class="relative container mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-16">
+    <!-- Top Navigation Bar (3-zone portfolio contract) -->
+    <header class="sticky top-0 z-50 bg-white border-b-4 border-dark">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-8">
+            <!-- Zone 1: Brand Wordmark -->
+            <a href="index.html" class="text-lg sm:text-xl font-extrabold tracking-tight text-dark flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded">
+                <img src="https://raw.githubusercontent.com/fajarudinakbar/Images/refs/heads/main/Fajarudin%20Akbar.png" alt="Fajarudin Akbar" referrerpolicy="no-referrer" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 border-dark object-cover">
+                <span>Fajarudin<span class="text-accent">Akbar</span>.</span>
+            </a>
 
-        <!-- Header Section -->
-        <header class="text-center mb-24 animate__animated animate__fadeInDown">
-            <h1 class="text-5xl md:text-7xl lg:text-8xl font-black text-black uppercase tracking-tight leading-none mb-6">
-                Hands-On with <br class="hidden md:block">
-                <span class="inline-block mt-4 bg-orange-400 text-black px-6 py-2 border-4 border-black shadow-brutal transform -rotate-2">
-                    Generative AI
-                </span>
+            <!-- Zone 2: Section Navigation -->
+            <nav class="hidden md:flex items-center gap-6 text-sm text-slate-700" aria-label="Page sections">
+                <a href="#why-personalize" class="nav-link hover:text-dark whitespace-nowrap shrink-0">Why Personalize</a>
+                <a href="#prompting" class="nav-link hover:text-dark whitespace-nowrap shrink-0">Prompting</a>
+                <a href="#workflow" class="nav-link hover:text-dark whitespace-nowrap shrink-0">Workflow</a>
+                <a href="#checklist" class="nav-link hover:text-dark whitespace-nowrap shrink-0">Checklist</a>
+                <a href="#recording" class="nav-link hover:text-dark whitespace-nowrap shrink-0">Recording</a>
+            </nav>
+
+            <!-- Zone 3: Primary Action -->
+            <div class="flex items-center shrink-0">
+                <a href="index.html#projects" class="neo-btn bg-highlight hover:bg-yellow-300 text-dark px-4 py-2 text-xs sm:text-sm whitespace-nowrap shrink-0 inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                    <i class="fa-solid fa-arrow-left text-xs"></i>
+                    <span>Back to Portfolio</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-14 sm:space-y-16">
+
+        <!-- Hero Section -->
+        <section class="neo-card p-6 sm:p-10 md:p-12 bg-white">
+            <p class="text-xs sm:text-sm font-bold text-slate-500 mb-4 flex flex-wrap items-center gap-2">
+                <span class="text-accent font-extrabold">Trinity College London FoELT Workshop</span>
+                <span aria-hidden="true">·</span>
+                <span>Practical ELT Guide</span>
+            </p>
+
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-dark leading-[1.08] mb-5 max-w-3xl" style="text-wrap: balance;">
+                Hands-On with <span class="text-accent">Generative AI</span>
             </h1>
-            
-            <div class="mt-12 inline-block bg-white border-4 border-black p-4 shadow-brutal">
-                <p class="text-xl md:text-2xl font-bold">A practical guide to personalizing ELT materials</p>
-                <p class="mt-2 text-md font-semibold text-slate-600">for different learners and contexts.</p>
+
+            <p class="text-slate-600 font-medium text-base sm:text-lg md:text-xl leading-relaxed max-w-3xl mb-8">
+                A practical guide to personalizing English language teaching materials for diverse learners, proficiency levels, and classroom contexts.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4">
+                <a href="#workflow" class="neo-btn bg-accent hover:bg-accent-hover text-white px-5 py-2.5 text-sm whitespace-nowrap inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark">
+                    <span>Explore Workflow</span>
+                    <i class="fa-solid fa-arrow-down text-xs"></i>
+                </a>
+                <a href="#recording" class="neo-btn bg-white hover:bg-slate-50 text-dark px-5 py-2.5 text-sm whitespace-nowrap inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+                    <i class="fa-solid fa-play text-accent text-xs"></i>
+                    <span>Watch Recording</span>
+                </a>
+                <a href="https://www.trinitycollege.com/qualifications/teaching-english/blog/view-blog/hands-on-with-generative-ai" target="_blank" rel="noopener noreferrer" class="text-sm font-bold text-slate-700 hover:text-accent underline underline-offset-4 px-2 py-2 whitespace-nowrap inline-flex items-center gap-1.5">
+                    <span>Read Trinity Article</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                </a>
             </div>
-        </header>
+        </section>
 
-        <main class="space-y-20 max-w-5xl mx-auto">
-
-            <!-- Why Personalize with AI? -->
-            <div class="brutal-card p-8 md:p-12 opacity-0" data-animate>
-                <h2 class="text-4xl md:text-5xl font-black uppercase mb-8 flex items-center">
-                    <span class="flex items-center justify-center h-16 w-16 border-4 border-black bg-emerald-300 mr-5 shadow-brutal-sm">
-                        <i data-lucide="target" class="h-8 w-8 text-black stroke-[3]"></i>
-                    </span>
-                    Why Personalize?
+        <!-- Section 1: Why Personalize? -->
+        <section id="why-personalize" class="scroll-mt-24">
+            <div class="mb-6 sm:mb-8">
+                <p class="text-xs font-bold text-accent uppercase tracking-wider mb-1">01. Rationale</p>
+                <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-dark">
+                    Why Personalize with AI?
                 </h2>
-                <div class="space-y-6 text-xl">
-                    <div class="flex items-start bg-emerald-50 border-4 border-black p-5 shadow-brutal-sm brutal-interactive">
-                        <span class="flex-shrink-0 h-10 w-10 flex items-center justify-center border-4 border-black bg-emerald-300 text-black font-black mr-4 mt-1">✓</span>
-                        <div>
-                            <p class="font-black uppercase mb-1">Clear Goals</p>
-                            <p class="font-medium">Create measurable, learner-specific materials.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start bg-violet-50 border-4 border-black p-5 shadow-brutal-sm brutal-interactive">
-                        <span class="flex-shrink-0 h-10 w-10 flex items-center justify-center border-4 border-black bg-violet-300 text-black font-black mr-4 mt-1">✓</span>
-                        <div>
-                            <p class="font-black uppercase mb-1">Adaptable Content</p>
-                            <p class="font-medium">Adapt for diverse learning contexts and proficiency levels.</p>
-                        </div>
-                    </div>
-                    <div class="flex items-start bg-yellow-50 border-4 border-black p-5 shadow-brutal-sm brutal-interactive">
-                        <span class="flex-shrink-0 h-10 w-10 flex items-center justify-center border-4 border-black bg-yellow-300 text-black font-black mr-4 mt-1">✓</span>
-                        <div>
-                            <p class="font-black uppercase mb-1">Increased Efficiency</p>
-                            <p class="font-medium">Significantly boost efficiency and spark innovation in lesson planning.</p>
-                        </div>
-                    </div>
-                </div>
             </div>
 
-            <!-- Foundation: The Art of Prompting -->
-            <div class="brutal-card p-8 md:p-12 opacity-0" data-animate>
-                <h2 class="text-4xl md:text-5xl font-black uppercase mb-8 flex items-center">
-                    <span class="flex items-center justify-center h-16 w-16 border-4 border-black bg-cyan-300 mr-5 shadow-brutal-sm">
-                        <i data-lucide="message-square" class="h-8 w-8 text-black stroke-[3]"></i>
-                    </span>
-                    The Art of Prompting
-                </h2>
-                <p class="text-xl font-medium mb-8">Master communicating your needs to AI. Clearly describe the following elements for the best results:</p>
-                
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
-                    <div class="border-4 border-black bg-cyan-200 p-6 shadow-brutal-sm flex flex-col items-center justify-center">
-                        <div class="bg-white border-4 border-black p-3 rounded-full mb-4">
-                            <i data-lucide="clipboard-list" class="h-8 w-8 text-black"></i>
-                        </div>
-                        <span class="text-2xl font-black uppercase">Task</span>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="neo-card p-6 bg-white flex flex-col">
+                    <div class="w-11 h-11 bg-teal-50 border-2 border-dark rounded-lg flex items-center justify-center mb-4 text-accent">
+                        <i data-lucide="target" class="w-5 h-5 stroke-[2.5]"></i>
                     </div>
-                    <div class="border-4 border-black bg-pink-300 p-6 shadow-brutal-sm flex flex-col items-center justify-center">
-                        <div class="bg-white border-4 border-black p-3 rounded-full mb-4">
-                            <i data-lucide="users" class="h-8 w-8 text-black"></i>
-                        </div>
-                        <span class="text-2xl font-black uppercase">Context</span>
-                    </div>
-                    <div class="border-4 border-black bg-emerald-300 p-6 shadow-brutal-sm flex flex-col items-center justify-center">
-                        <div class="bg-white border-4 border-black p-3 rounded-full mb-4">
-                            <i data-lucide="award" class="h-8 w-8 text-black"></i>
-                        </div>
-                        <span class="text-2xl font-black uppercase">Outcome</span>
-                    </div>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-dark mb-2">Clear Goals</h3>
+                    <p class="text-slate-600 font-medium text-sm sm:text-base leading-relaxed">
+                        Create measurable, learner-specific materials aligned with clear pedagogical outcomes.
+                    </p>
                 </div>
-                <div class="mt-10 bg-slate-100 border-4 border-black p-4 inline-block transform rotate-1">
-                    <p class="text-lg font-bold">Inspired by Google's <a href="https://artsandculture.google.com/experiment/say-what-you-see/jwG3m7wQShZngw?hl=en" target="_blank" class="underline decoration-4 underline-offset-2 hover:bg-yellow-300 transition-colors">"Say What You See"</a> experiment.</p>
+
+                <div class="neo-card p-6 bg-white flex flex-col">
+                    <div class="w-11 h-11 bg-amber-50 border-2 border-dark rounded-lg flex items-center justify-center mb-4 text-dark">
+                        <i data-lucide="sliders-horizontal" class="w-5 h-5 stroke-[2.5]"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-dark mb-2">Adaptable Content</h3>
+                    <p class="text-slate-600 font-medium text-sm sm:text-base leading-relaxed">
+                        Tailor reading levels, topics, and tasks for diverse learning contexts and proficiency bands.
+                    </p>
+                </div>
+
+                <div class="neo-card p-6 bg-white flex flex-col">
+                    <div class="w-11 h-11 bg-slate-100 border-2 border-dark rounded-lg flex items-center justify-center mb-4 text-dark">
+                        <i data-lucide="zap" class="w-5 h-5 stroke-[2.5]"></i>
+                    </div>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-dark mb-2">Higher Efficiency</h3>
+                    <p class="text-slate-600 font-medium text-sm sm:text-base leading-relaxed">
+                        Save preparation time and spark practical innovation in everyday lesson planning.
+                    </p>
                 </div>
             </div>
-            
-            <!-- A Practical Workflow for Personalization -->
-            <div class="brutal-card p-8 md:p-12 opacity-0" data-animate>
-                <h2 class="text-4xl md:text-5xl font-black uppercase mb-12 flex items-center">
-                    <span class="flex items-center justify-center h-16 w-16 border-4 border-black bg-blue-300 mr-5 shadow-brutal-sm">
-                        <i data-lucide="layers" class="h-8 w-8 text-black stroke-[3]"></i>
-                    </span>
+        </section>
+
+        <!-- Section 2: The Art of Prompting -->
+        <section id="prompting" class="scroll-mt-24">
+            <div class="neo-card p-6 sm:p-10 bg-white">
+                <div class="mb-6 sm:mb-8">
+                    <p class="text-xs font-bold text-accent uppercase tracking-wider mb-1">02. Foundation</p>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-dark mb-3">
+                        The Art of Prompting
+                    </h2>
+                    <p class="text-slate-600 font-medium text-base sm:text-lg max-w-3xl">
+                        Master communicating your teaching needs to AI. Clearly describe three core elements to move beyond generic outputs:
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                    <div class="border-2 border-dark bg-slate-50 p-6 flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-extrabold text-accent uppercase tracking-wider tabular-nums">Element 01</span>
+                            <i data-lucide="clipboard-list" class="w-5 h-5 text-dark stroke-[2.5]"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-extrabold text-dark mb-1">Task</h3>
+                            <p class="text-sm text-slate-600 font-medium">Specify the exact activity, text type, or material you want created.</p>
+                        </div>
+                    </div>
+
+                    <div class="border-2 border-dark bg-teal-50/60 p-6 flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-extrabold text-accent uppercase tracking-wider tabular-nums">Element 02</span>
+                            <i data-lucide="users" class="w-5 h-5 text-dark stroke-[2.5]"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-extrabold text-dark mb-1">Context</h3>
+                            <p class="text-sm text-slate-600 font-medium">Define learner age, CEFR/GSE level, background, and class setting.</p>
+                        </div>
+                    </div>
+
+                    <div class="border-2 border-dark bg-amber-50/70 p-6 flex flex-col justify-between">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-extrabold text-dark uppercase tracking-wider tabular-nums">Element 03</span>
+                            <i data-lucide="award" class="w-5 h-5 text-dark stroke-[2.5]"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-extrabold text-dark mb-1">Outcome</h3>
+                            <p class="text-sm text-slate-600 font-medium">Describe the learning objective, format, length, and success criteria.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-6 border-t-2 border-slate-200 flex flex-wrap items-center justify-between gap-3 text-sm sm:text-base">
+                    <p class="font-medium text-slate-700">
+                        Inspired by Google Arts &amp; Culture's
+                        <a href="https://artsandculture.google.com/experiment/say-what-you-see/jwG3m7wQShZngw?hl=en" target="_blank" rel="noopener noreferrer" class="font-extrabold text-accent hover:text-accent-hover underline underline-offset-4">
+                            "Say What You See"
+                        </a>
+                        prompt-precision experiment.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: A Practical Workflow -->
+        <section id="workflow" class="scroll-mt-24">
+            <div class="mb-6 sm:mb-8">
+                <p class="text-xs font-bold text-accent uppercase tracking-wider mb-1">03. Step-by-Step</p>
+                <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-dark mb-2">
                     A Practical Workflow
                 </h2>
-                <div id="stepper-container">
-                    <!-- Step 1 -->
-                    <div class="step">
-                        <div class="step-number">1</div>
-                        <div class="step-line"></div>
-                        <div class="step-header flex justify-between items-center">
-                            <h3 class="font-black uppercase text-2xl lg:text-3xl">Define Learner Needs</h3>
-                            <i data-lucide="chevron-down" class="step-arrow h-8 w-8 text-black stroke-[3]"></i>
+                <p class="text-slate-600 font-medium text-base sm:text-lg">
+                    Select each stage to inspect the tools, roles, and outputs used to personalize classroom materials.
+                </p>
+            </div>
+
+            <div id="stepper-container" class="space-y-4">
+                <!-- Step 1 -->
+                <div class="step-item active neo-card bg-white overflow-hidden">
+                    <button type="button" class="step-trigger w-full px-5 sm:px-7 py-5 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent" aria-expanded="true">
+                        <div class="flex items-center gap-4 min-w-0">
+                            <span class="step-num w-10 h-10 bg-highlight text-dark border-2 border-dark flex items-center justify-center font-extrabold text-base tabular-nums shrink-0 transition-colors">1</span>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-dark">Define Learner Needs</h3>
                         </div>
-                        <div class="step-content text-xl">
-                            <p class="font-medium mb-4 pb-4 border-b-4 border-black">Use frameworks to define learning objectives. Specify the learner profile, target skill, and proficiency level.</p>
-                            <p class="font-bold uppercase text-sm bg-yellow-200 inline-block px-2 py-1 border-2 border-black mb-2">Key Tool:</p><br>
-                            <a href="https://www.english.com/gse/teacher-toolkit/user/lo" target="_blank" class="font-bold underline decoration-4 hover:bg-yellow-200 transition-colors inline-block mt-1">GSE Teacher Toolkit</a> to align materials with GSE/CEFR standards.
-                        </div>
-                    </div>
-                    <!-- Step 2 -->
-                    <div class="step">
-                        <div class="step-number">2</div>
-                        <div class="step-line"></div>
-                        <div class="step-header flex justify-between items-center">
-                            <h3 class="font-black uppercase text-2xl lg:text-3xl">Choose Your AI Co-Pilot</h3>
-                            <i data-lucide="chevron-down" class="step-arrow h-8 w-8 text-black stroke-[3]"></i>
-                        </div>
-                        <div class="step-content text-xl">
-                            <p class="font-medium mb-4 pb-4 border-b-4 border-black">Select a powerful Generative AI model and assign a specific role for your pedagogical goal.</p>
-                            <ul class="space-y-4 font-medium mt-4">
-                                <li class="flex items-center flex-wrap gap-2"><span class="bg-black text-white px-3 py-1 font-bold uppercase border-2 border-black">ChatGPT</span> The Content Creator for lessons and scripts.</li>
-                                <li class="flex items-center flex-wrap gap-2"><span class="bg-black text-white px-3 py-1 font-bold uppercase border-2 border-black">Gemini</span> The App Developer to build interactive tools.</li>
-                                <li class="flex items-center flex-wrap gap-2"><span class="bg-black text-white px-3 py-1 font-bold uppercase border-2 border-black">Copilot</span> The Practice Partner for speaking scenarios.</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <!-- Step 3 -->
-                    <div class="step">
-                        <div class="step-number">3</div>
-                        <div class="step-line"></div>
-                        <div class="step-header flex justify-between items-center">
-                            <h3 class="font-black uppercase text-2xl lg:text-3xl">Generate Diverse Media</h3>
-                            <i data-lucide="chevron-down" class="step-arrow h-8 w-8 text-black stroke-[3]"></i>
-                        </div>
-                        <div class="step-content text-xl">
-                            <p class="font-medium mb-4 pb-4 border-b-4 border-black">Go beyond text. Create engaging, multimodal content to cater to different learning styles.</p>
-                            <div class="mb-4">
-                                <p class="font-bold uppercase text-sm bg-yellow-200 inline-block px-2 py-1 border-2 border-black mb-2">Key Platform:</p><br>
-                                <a href="https://aistudio.google.com/generate-speech" target="_blank" class="font-bold underline decoration-4 hover:bg-yellow-200 transition-colors">Google AI Studio</a>
-                            </div>
-                            <div class="flex flex-wrap gap-3 mt-4">
-                                <span class="border-2 border-black bg-white px-3 py-1 font-black uppercase shadow-[2px_2px_0px_0px_#000]">Images</span>
-                                <span class="border-2 border-black bg-white px-3 py-1 font-black uppercase shadow-[2px_2px_0px_0px_#000]">Speech</span>
-                                <span class="border-2 border-black bg-white px-3 py-1 font-black uppercase shadow-[2px_2px_0px_0px_#000]">Video</span>
-                                <span class="border-2 border-black bg-white px-3 py-1 font-black uppercase shadow-[2px_2px_0px_0px_#000]">Music</span>
+                        <i data-lucide="chevron-down" class="step-arrow w-5 h-5 text-dark stroke-[2.5] shrink-0"></i>
+                    </button>
+                    <div class="step-panel">
+                        <div class="step-panel-inner">
+                            <div class="px-5 sm:px-7 pb-6 pt-2 border-t-2 border-slate-100 space-y-4">
+                                <p class="text-slate-700 font-medium text-base leading-relaxed">
+                                    Use established frameworks to define concrete learning objectives. Specify the learner profile, target language skill, and proficiency level before opening any AI tool.
+                                </p>
+                                <div class="bg-slate-50 border-2 border-dark p-4 flex flex-wrap items-center justify-between gap-3">
+                                    <div>
+                                        <span class="text-xs font-extrabold uppercase tracking-wider text-accent block">Key Resource</span>
+                                        <p class="text-sm sm:text-base font-bold text-dark">Align materials with GSE / CEFR standards</p>
+                                    </div>
+                                    <a href="https://www.english.com/gse/teacher-toolkit/user/lo" target="_blank" rel="noopener noreferrer" class="neo-btn bg-highlight hover:bg-yellow-300 text-dark px-4 py-2 text-xs sm:text-sm whitespace-nowrap inline-flex items-center gap-1.5">
+                                        <span>GSE Teacher Toolkit</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
-                    <!-- Step 4 -->
-                    <div class="step">
-                        <div class="step-number">4</div>
-                        <div class="step-line"></div>
-                        <div class="step-header flex justify-between items-center">
-                            <h3 class="font-black uppercase text-2xl lg:text-3xl">Use Specialized Tools</h3>
-                            <i data-lucide="chevron-down" class="step-arrow h-8 w-8 text-black stroke-[3]"></i>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-item neo-card bg-white overflow-hidden">
+                    <button type="button" class="step-trigger w-full px-5 sm:px-7 py-5 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent" aria-expanded="false">
+                        <div class="flex items-center gap-4 min-w-0">
+                            <span class="step-num w-10 h-10 bg-highlight text-dark border-2 border-dark flex items-center justify-center font-extrabold text-base tabular-nums shrink-0 transition-colors">2</span>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-dark">Choose Your AI Co-Pilot</h3>
                         </div>
-                        <div class="step-content text-xl">
-                            <p class="font-medium mb-4 pb-4 border-b-4 border-black">Leverage platforms designed specifically for education to enhance your teaching workflow.</p>
-                            <p class="font-bold uppercase text-sm bg-yellow-200 inline-block px-2 py-1 border-2 border-black mb-2">Platform Example:</p><br>
-                            <a href="https://www.trinitycollege.com/qualifications/english-language/notelab-english" target="_blank" class="font-bold underline decoration-4 hover:bg-yellow-200 transition-colors inline-block mt-1">NoteLab English</a>, a dedicated teacher tool.
+                        <i data-lucide="chevron-down" class="step-arrow w-5 h-5 text-dark stroke-[2.5] shrink-0"></i>
+                    </button>
+                    <div class="step-panel">
+                        <div class="step-panel-inner">
+                            <div class="px-5 sm:px-7 pb-6 pt-2 border-t-2 border-slate-100 space-y-4">
+                                <p class="text-slate-700 font-medium text-base leading-relaxed">
+                                    Select a Generative AI assistant and assign it a clear pedagogical role tailored to your lesson goal:
+                                </p>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <div class="border-2 border-dark bg-slate-50 p-4">
+                                        <p class="font-extrabold text-dark text-sm uppercase tracking-wide mb-1">ChatGPT</p>
+                                        <p class="text-sm text-slate-600 font-medium">The Content Creator for differentiated texts, lessons, and scripts.</p>
+                                    </div>
+                                    <div class="border-2 border-dark bg-slate-50 p-4">
+                                        <p class="font-extrabold text-dark text-sm uppercase tracking-wide mb-1">Gemini</p>
+                                        <p class="text-sm text-slate-600 font-medium">The App Developer for building interactive classroom tools.</p>
+                                    </div>
+                                    <div class="border-2 border-dark bg-slate-50 p-4">
+                                        <p class="font-extrabold text-dark text-sm uppercase tracking-wide mb-1">Copilot</p>
+                                        <p class="text-sm text-slate-600 font-medium">The Practice Partner for guided speaking and dialogue scenarios.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-item neo-card bg-white overflow-hidden">
+                    <button type="button" class="step-trigger w-full px-5 sm:px-7 py-5 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent" aria-expanded="false">
+                        <div class="flex items-center gap-4 min-w-0">
+                            <span class="step-num w-10 h-10 bg-highlight text-dark border-2 border-dark flex items-center justify-center font-extrabold text-base tabular-nums shrink-0 transition-colors">3</span>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-dark">Generate Diverse Media</h3>
+                        </div>
+                        <i data-lucide="chevron-down" class="step-arrow w-5 h-5 text-dark stroke-[2.5] shrink-0"></i>
+                    </button>
+                    <div class="step-panel">
+                        <div class="step-panel-inner">
+                            <div class="px-5 sm:px-7 pb-6 pt-2 border-t-2 border-slate-100 space-y-4">
+                                <p class="text-slate-700 font-medium text-base leading-relaxed">
+                                    Go beyond text-only worksheets. Create engaging multimodal assets to support listening, visual literacy, and varied learning preferences.
+                                </p>
+                                <p class="text-sm font-bold text-slate-600 flex flex-wrap items-center gap-2">
+                                    <span class="text-dark">Supported Formats:</span>
+                                    <span>Images</span>
+                                    <span aria-hidden="true">·</span>
+                                    <span>Speech</span>
+                                    <span aria-hidden="true">·</span>
+                                    <span>Video</span>
+                                    <span aria-hidden="true">·</span>
+                                    <span>Music</span>
+                                </p>
+                                <div class="bg-slate-50 border-2 border-dark p-4 flex flex-wrap items-center justify-between gap-3">
+                                    <div>
+                                        <span class="text-xs font-extrabold uppercase tracking-wider text-accent block">Key Platform</span>
+                                        <p class="text-sm sm:text-base font-bold text-dark">Generate natural multi-speaker audio &amp; speech</p>
+                                    </div>
+                                    <a href="https://aistudio.google.com/generate-speech" target="_blank" rel="noopener noreferrer" class="neo-btn bg-white hover:bg-highlight text-dark px-4 py-2 text-xs sm:text-sm whitespace-nowrap inline-flex items-center gap-1.5">
+                                        <span>Google AI Studio</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="step-item neo-card bg-white overflow-hidden">
+                    <button type="button" class="step-trigger w-full px-5 sm:px-7 py-5 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-slate-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent" aria-expanded="false">
+                        <div class="flex items-center gap-4 min-w-0">
+                            <span class="step-num w-10 h-10 bg-highlight text-dark border-2 border-dark flex items-center justify-center font-extrabold text-base tabular-nums shrink-0 transition-colors">4</span>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-dark">Use Specialized Tools</h3>
+                        </div>
+                        <i data-lucide="chevron-down" class="step-arrow w-5 h-5 text-dark stroke-[2.5] shrink-0"></i>
+                    </button>
+                    <div class="step-panel">
+                        <div class="step-panel-inner">
+                            <div class="px-5 sm:px-7 pb-6 pt-2 border-t-2 border-slate-100 space-y-4">
+                                <p class="text-slate-700 font-medium text-base leading-relaxed">
+                                    Leverage platforms purpose-built for language education to streamline preparation and classroom delivery.
+                                </p>
+                                <div class="bg-slate-50 border-2 border-dark p-4 flex flex-wrap items-center justify-between gap-3">
+                                    <div>
+                                        <span class="text-xs font-extrabold uppercase tracking-wider text-accent block">Platform Example</span>
+                                        <p class="text-sm sm:text-base font-bold text-dark">NoteLab English — a dedicated teacher tool</p>
+                                    </div>
+                                    <a href="https://www.trinitycollege.com/qualifications/english-language/notelab-english" target="_blank" rel="noopener noreferrer" class="neo-btn bg-white hover:bg-highlight text-dark px-4 py-2 text-xs sm:text-sm whitespace-nowrap inline-flex items-center gap-1.5">
+                                        <span>Open NoteLab English</span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                                    </a>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <!-- Responsible-Use Checklist -->
-            <div class="brutal-card p-8 md:p-12 opacity-0" data-animate>
-                <h2 class="text-4xl md:text-5xl font-black uppercase mb-8 flex items-center">
-                     <span class="flex items-center justify-center h-16 w-16 border-4 border-black bg-red-300 mr-5 shadow-brutal-sm">
-                        <i data-lucide="shield-check" class="h-8 w-8 text-black stroke-[3]"></i>
-                    </span>
-                    Responsible-Use Checklist
-                </h2>
-                <p class="text-xl font-bold mb-8 uppercase border-b-4 border-black pb-4">Before using AI-generated content, confirm:</p>
-                <div class="space-y-4">
-                    <label class="flex items-center group cursor-pointer border-4 border-black p-4 brutal-interactive bg-slate-50 hover:bg-yellow-100">
-                        <div class="relative flex items-center justify-center flex-shrink-0">
-                            <input type="checkbox" class="peer sr-only">
-                            <div class="w-8 h-8 border-4 border-black bg-white peer-checked:bg-black transition-colors"></div>
-                            <i data-lucide="check" class="absolute text-white opacity-0 peer-checked:opacity-100 w-6 h-6"></i>
-                        </div>
-                        <span class="ml-4 text-xl font-medium select-none group-hover:font-bold">The language level is appropriate.</span>
+        <!-- Section 4: Responsible-Use Checklist -->
+        <section id="checklist" class="scroll-mt-24">
+            <div class="neo-card p-6 sm:p-10 bg-white">
+                <div class="flex flex-wrap items-end justify-between gap-4 border-b-2 border-slate-200 pb-5 mb-6">
+                    <div>
+                        <p class="text-xs font-bold text-accent uppercase tracking-wider mb-1">04. Quality &amp; Safeguarding</p>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-dark">
+                            Responsible-Use Checklist
+                        </h2>
+                        <p class="text-slate-600 font-medium text-sm sm:text-base mt-1">
+                            Before using AI-generated content with students, confirm each safeguard:
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <span id="checklist-progress" class="text-sm font-extrabold text-dark tabular-nums">0 of 5 verified</span>
+                        <button id="checklist-reset" type="button" class="hidden text-xs font-bold text-slate-600 hover:text-dark underline underline-offset-4 cursor-pointer">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-3" id="checklist-items">
+                    <label class="checklist-row flex items-center gap-4 border-2 border-dark bg-slate-50 hover:bg-amber-50/60 p-4 cursor-pointer transition-colors">
+                        <input type="checkbox" class="checklist-input peer sr-only">
+                        <span class="w-6 h-6 border-2 border-dark bg-white peer-checked:bg-accent peer-checked:border-dark flex items-center justify-center shrink-0 transition-colors">
+                            <i data-lucide="check" class="w-4 h-4 text-white opacity-0 peer-checked:opacity-100 stroke-[3]"></i>
+                        </span>
+                        <span class="text-sm sm:text-base font-semibold text-dark select-none">The language level is appropriate for the target learners.</span>
                     </label>
 
-                    <label class="flex items-center group cursor-pointer border-4 border-black p-4 brutal-interactive bg-slate-50 hover:bg-yellow-100">
-                        <div class="relative flex items-center justify-center flex-shrink-0">
-                            <input type="checkbox" class="peer sr-only">
-                            <div class="w-8 h-8 border-4 border-black bg-white peer-checked:bg-black transition-colors"></div>
-                            <i data-lucide="check" class="absolute text-white opacity-0 peer-checked:opacity-100 w-6 h-6"></i>
-                        </div>
-                        <span class="ml-4 text-xl font-medium select-none group-hover:font-bold">Content is free of bias, stereotypes, and factual errors.</span>
+                    <label class="checklist-row flex items-center gap-4 border-2 border-dark bg-slate-50 hover:bg-amber-50/60 p-4 cursor-pointer transition-colors">
+                        <input type="checkbox" class="checklist-input peer sr-only">
+                        <span class="w-6 h-6 border-2 border-dark bg-white peer-checked:bg-accent peer-checked:border-dark flex items-center justify-center shrink-0 transition-colors">
+                            <i data-lucide="check" class="w-4 h-4 text-white opacity-0 peer-checked:opacity-100 stroke-[3]"></i>
+                        </span>
+                        <span class="text-sm sm:text-base font-semibold text-dark select-none">Content is free of bias, stereotypes, and factual errors.</span>
                     </label>
 
-                    <label class="flex items-center group cursor-pointer border-4 border-black p-4 brutal-interactive bg-slate-50 hover:bg-yellow-100">
-                        <div class="relative flex items-center justify-center flex-shrink-0">
-                            <input type="checkbox" class="peer sr-only">
-                            <div class="w-8 h-8 border-4 border-black bg-white peer-checked:bg-black transition-colors"></div>
-                            <i data-lucide="check" class="absolute text-white opacity-0 peer-checked:opacity-100 w-6 h-6"></i>
-                        </div>
-                        <span class="ml-4 text-xl font-medium select-none group-hover:font-bold">I have reviewed and edited the content.</span>
+                    <label class="checklist-row flex items-center gap-4 border-2 border-dark bg-slate-50 hover:bg-amber-50/60 p-4 cursor-pointer transition-colors">
+                        <input type="checkbox" class="checklist-input peer sr-only">
+                        <span class="w-6 h-6 border-2 border-dark bg-white peer-checked:bg-accent peer-checked:border-dark flex items-center justify-center shrink-0 transition-colors">
+                            <i data-lucide="check" class="w-4 h-4 text-white opacity-0 peer-checked:opacity-100 stroke-[3]"></i>
+                        </span>
+                        <span class="text-sm sm:text-base font-semibold text-dark select-none">I have reviewed and edited the generated content.</span>
                     </label>
 
-                    <label class="flex items-center group cursor-pointer border-4 border-black p-4 brutal-interactive bg-slate-50 hover:bg-yellow-100">
-                        <div class="relative flex items-center justify-center flex-shrink-0">
-                            <input type="checkbox" class="peer sr-only">
-                            <div class="w-8 h-8 border-4 border-black bg-white peer-checked:bg-black transition-colors"></div>
-                            <i data-lucide="check" class="absolute text-white opacity-0 peer-checked:opacity-100 w-6 h-6"></i>
-                        </div>
-                        <span class="ml-4 text-xl font-medium select-none group-hover:font-bold">Using AI as an assistant, not replacing professional judgment.</span>
+                    <label class="checklist-row flex items-center gap-4 border-2 border-dark bg-slate-50 hover:bg-amber-50/60 p-4 cursor-pointer transition-colors">
+                        <input type="checkbox" class="checklist-input peer sr-only">
+                        <span class="w-6 h-6 border-2 border-dark bg-white peer-checked:bg-accent peer-checked:border-dark flex items-center justify-center shrink-0 transition-colors">
+                            <i data-lucide="check" class="w-4 h-4 text-white opacity-0 peer-checked:opacity-100 stroke-[3]"></i>
+                        </span>
+                        <span class="text-sm sm:text-base font-semibold text-dark select-none">AI is used as an assistant, not replacing professional judgment.</span>
                     </label>
 
-                    <label class="flex items-center group cursor-pointer border-4 border-black p-4 brutal-interactive bg-slate-50 hover:bg-yellow-100">
-                        <div class="relative flex items-center justify-center flex-shrink-0">
-                            <input type="checkbox" class="peer sr-only">
-                            <div class="w-8 h-8 border-4 border-black bg-white peer-checked:bg-black transition-colors"></div>
-                            <i data-lucide="check" class="absolute text-white opacity-0 peer-checked:opacity-100 w-6 h-6"></i>
-                        </div>
-                        <span class="ml-4 text-xl font-medium select-none group-hover:font-bold">Learners understand what AI is at an age-appropriate level.</span>
+                    <label class="checklist-row flex items-center gap-4 border-2 border-dark bg-slate-50 hover:bg-amber-50/60 p-4 cursor-pointer transition-colors">
+                        <input type="checkbox" class="checklist-input peer sr-only">
+                        <span class="w-6 h-6 border-2 border-dark bg-white peer-checked:bg-accent peer-checked:border-dark flex items-center justify-center shrink-0 transition-colors">
+                            <i data-lucide="check" class="w-4 h-4 text-white opacity-0 peer-checked:opacity-100 stroke-[3]"></i>
+                        </span>
+                        <span class="text-sm sm:text-base font-semibold text-dark select-none">Learners understand what AI is at an age-appropriate level.</span>
                     </label>
                 </div>
             </div>
-            
-            <!-- See It in Action -->
-            <div class="brutal-card p-8 md:p-12 opacity-0 bg-white" data-animate>
-                <h2 class="text-4xl md:text-5xl font-black uppercase mb-6 flex items-center">
-                    <span class="flex items-center justify-center h-16 w-16 border-4 border-black bg-orange-300 mr-5 shadow-brutal-sm">
-                        <i data-lucide="play" class="h-8 w-8 text-black fill-current stroke-[3]"></i>
-                    </span>
-                    See It in Action
-                </h2>
-                <p class="mb-8 text-xl font-medium">Watch the recorded webinar to see a live demonstration of these principles and tools being used to create personalized ELT materials.</p>
+        </section>
+
+        <!-- Section 5: See It in Action -->
+        <section id="recording" class="scroll-mt-24">
+            <div class="neo-card p-6 sm:p-10 bg-white">
+                <div class="mb-6">
+                    <p class="text-xs font-bold text-accent uppercase tracking-wider mb-1">05. Workshop Session</p>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-dark mb-2">
+                        See It in Action
+                    </h2>
+                    <p class="text-slate-600 font-medium text-base sm:text-lg max-w-3xl">
+                        Watch the recorded webinar to see a live demonstration of these principles and tools used to create personalized ELT materials.
+                    </p>
+                </div>
+
                 <div class="video-container">
-                    <iframe 
-                        src="https://www.youtube.com/embed/eOXMtO94F3g" 
-                        title="YouTube video player" 
-                        frameborder="0" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    <iframe
+                        src="https://www.youtube.com/embed/eOXMtO94F3g"
+                        title="Hands-On with Generative AI: Personalizing ELT Materials"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowfullscreen>
                     </iframe>
                 </div>
             </div>
+        </section>
 
-        </main>
+    </main>
 
-        <!-- Footer -->
-        <footer class="text-center my-10 py-6 opacity-0" data-animate>
-            <h3 class="text-xl md:text-2xl font-black uppercase text-black flex flex-wrap items-center justify-center gap-2">
+    <!-- Footer (matches index.html) -->
+    <footer class="py-8 bg-dark text-white text-center mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h3 class="text-lg sm:text-xl font-black uppercase tracking-wider text-white flex flex-wrap items-center justify-center gap-2">
                 <span>Designed by</span>
-                <a href="https://fajarudinakbar.com" target="_blank" rel="noopener noreferrer" class="bg-yellow-300 px-4 py-2 border-4 border-black hover:bg-black hover:text-yellow-300 transition-colors inline-flex items-center gap-2 text-black font-black shadow-brutal-sm">
+                <a href="https://fajarudinakbar.com" target="_blank" rel="noopener noreferrer" class="bg-highlight px-3 py-1.5 border-2 border-dark hover:bg-white hover:text-dark transition-colors inline-flex items-center gap-2 text-dark font-black neo-btn text-base sm:text-lg">
                     fajarudinakbar.com
                 </a>
             </h3>
-        </footer>
+        </div>
+    </footer>
 
-    </div>
-    
-    <!-- Scroll to Top Button -->
-    <button id="scrollTopBtn" class="bg-blue-400 border-4 border-black p-4 shadow-brutal brutal-interactive z-50 pointer-events-none" aria-label="Scroll to top">
-        <i data-lucide="arrow-up" class="w-6 h-6 font-bold text-black stroke-[3]"></i>
+    <!-- Back to Top Button -->
+    <button id="scrollTopBtn" type="button" class="neo-btn hidden fixed bottom-4 sm:bottom-6 right-4 sm:right-6 bg-highlight text-dark w-11 h-11 flex items-center justify-center hover:bg-white z-50 cursor-pointer" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up text-lg font-black"></i>
     </button>
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            // Initialize Lucide Icons
             if (typeof lucide !== 'undefined' && lucide.createIcons) {
-                try { lucide.createIcons(); } catch (e) { console.error('Error running lucide.createIcons():', e); }
+                try { lucide.createIcons(); } catch (e) { console.error('Lucide error:', e); }
             }
 
-            // --- Vertical Stepper Functionality ---
+            // Accordion Stepper
             const stepperContainer = document.getElementById('stepper-container');
             if (stepperContainer) {
                 stepperContainer.addEventListener('click', function (event) {
-                    const header = event.target.closest('.step-header');
-                    if (!header) return;
+                    const trigger = event.target.closest('.step-trigger');
+                    if (!trigger) return;
 
-                    const step = header.parentElement;
-                    const allSteps = stepperContainer.querySelectorAll('.step');
-                    const wasActive = step.classList.contains('active');
+                    const stepItem = trigger.closest('.step-item');
+                    const allItems = stepperContainer.querySelectorAll('.step-item');
+                    const willOpen = !stepItem.classList.contains('active');
 
-                    allSteps.forEach(s => {
-                        if (s !== step) {
-                            s.classList.remove('active');
-                        }
+                    allItems.forEach(function (item) {
+                        item.classList.remove('active');
+                        const btn = item.querySelector('.step-trigger');
+                        if (btn) btn.setAttribute('aria-expanded', 'false');
                     });
 
-                    if (!wasActive) {
-                        step.classList.add('active');
-                    } else {
-                        step.classList.remove('active');
+                    if (willOpen) {
+                        stepItem.classList.add('active');
+                        trigger.setAttribute('aria-expanded', 'true');
                     }
                 });
-                
-                // Activate first step by default
-                const firstStep = stepperContainer.querySelector('.step');
-                if(firstStep) firstStep.classList.add('active');
             }
 
-            // --- Scroll to Top Functionality ---
+            // Checklist Progress & Reset
+            const checklistInputs = document.querySelectorAll('.checklist-input');
+            const progressEl = document.getElementById('checklist-progress');
+            const resetBtn = document.getElementById('checklist-reset');
+
+            function updateChecklistUI() {
+                let checkedCount = 0;
+                checklistInputs.forEach(function (input) {
+                    const row = input.closest('.checklist-row');
+                    const checkIcon = row ? row.querySelector('[data-lucide="check"], svg') : null;
+                    if (input.checked) {
+                        checkedCount += 1;
+                        if (row) row.classList.add('is-checked');
+                        if (checkIcon) checkIcon.classList.remove('opacity-0');
+                    } else {
+                        if (row) row.classList.remove('is-checked');
+                        if (checkIcon) checkIcon.classList.add('opacity-0');
+                    }
+                });
+                if (progressEl) {
+                    progressEl.textContent = checkedCount + ' of ' + checklistInputs.length + ' verified';
+                }
+                if (resetBtn) {
+                    resetBtn.classList.toggle('hidden', checkedCount === 0);
+                }
+            }
+
+            checklistInputs.forEach(function (input) {
+                input.addEventListener('change', updateChecklistUI);
+            });
+
+            if (resetBtn) {
+                resetBtn.addEventListener('click', function () {
+                    checklistInputs.forEach(function (input) {
+                        input.checked = false;
+                    });
+                    updateChecklistUI();
+                });
+            }
+
+            // Back to Top Button
             const scrollTopBtn = document.getElementById('scrollTopBtn');
             if (scrollTopBtn) {
-                window.onscroll = function() {
-                    if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
-                        scrollTopBtn.classList.add('show');
+                window.addEventListener('scroll', function () {
+                    if (window.scrollY > 300) {
+                        scrollTopBtn.classList.remove('hidden');
                     } else {
-                        scrollTopBtn.classList.remove('show');
+                        scrollTopBtn.classList.add('hidden');
                     }
-                };
-                scrollTopBtn.addEventListener('click', function() {
-                    window.scrollTo({top: 0, behavior: 'smooth'});
+                });
+                scrollTopBtn.addEventListener('click', function () {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
                 });
             }
-            
-            // --- Animate on Scroll (Intersection Observer) ---
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('animate__animated', 'animate__fadeInUp');
-                        entry.target.classList.remove('opacity-0');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
-
-            document.querySelectorAll('[data-animate]').forEach(el => {
-                observer.observe(el);
-            });
         });
     </script>
-
 </body>
 </html>

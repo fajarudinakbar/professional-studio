@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Module 4: Interactive Learning Design with AI</title>
+
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/fajarudinakbar/Images/refs/heads/main/Fajarudin%20Akbar.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        dark: '#0f172a',
+                        highlight: '#FACC15',
+                        accent: '#0D9488',
+                        'accent-hover': '#0F766E',
+                    },
+                    boxShadow: {
+                        'neo': '6px 6px 0px 0px #0f172a',
+                        'neo-sm': '4px 4px 0px 0px #0f172a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F8FAFC;
+            background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            color: #0f172a;
+        }
+        .neo-card {
+            border: 3px solid #0f172a;
+            box-shadow: 6px 6px 0px 0px #0f172a;
+            background-color: #ffffff;
+        }
+        .neo-btn {
+            border: 3px solid #0f172a;
+            box-shadow: 4px 4px 0px 0px #0f172a;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+            font-weight: 800;
+        }
+        .neo-btn:hover:not(:disabled) {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px #0f172a;
+        }
+        .neo-btn:active:not(:disabled) {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px 0px #0f172a;
+        }
+        .neo-input {
+            border: 2px solid #0f172a;
+            background-color: #ffffff;
+            transition: box-shadow 0.15s ease;
+        }
+        .neo-input:focus {
+            outline: none;
+            box-shadow: 3px 3px 0px 0px #0D9488;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%230f172a' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.75rem center;
+            background-repeat: no-repeat;
+            background-size: 1.25em 1.25em;
+        }
+        .accordion-content { display: none; }
+        .accordion-content.active { display: block; }
+        .answer-box.hidden { display: none; }
+        .answer-box.visible { display: block; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-highlight selection:text-dark">
+
+    <!-- Header -->
+    <header class="bg-white border-b-4 border-dark sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 bg-highlight border-2 border-dark flex items-center justify-center font-black text-dark flex-shrink-0 shadow-[2px_2px_0px_0px_#0f172a]">
+                    M4
+                </div>
+                <div class="min-w-0">
+                    <p class="text-xs font-black uppercase tracking-wider text-accent">Teaching English Innovatively with AI</p>
+                    <h1 class="text-lg sm:text-xl font-black uppercase tracking-tight text-dark truncate">Interactive Learning Design with AI</h1>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <button type="button" onclick="openResetModal()" class="neo-btn bg-white hover:bg-highlight text-dark px-4 py-2 text-xs uppercase inline-flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>Reset All</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-10 flex-grow space-y-8">
+
+        <!-- Intro Card -->
+        <section class="neo-card p-6 sm:p-8">
+            <p class="text-xs font-black uppercase tracking-widest text-accent mb-2">Module 4 · Interactive Learning Design</p>
+            <h2 class="text-3xl sm:text-4xl font-black uppercase tracking-tight text-dark mb-3">
+                Building Web-Based Learning Tools (Vibe Coding)
+            </h2>
+            <p class="text-base sm:text-lg font-medium text-slate-700 leading-relaxed">
+                You are moving from static materials to interactive systems. Complete the <strong>Preparation</strong>, learn the principles of <strong>Vibe Coding</strong> using Gemini Canvas, and plan your first interactive English language app.
+            </p>
+        </section>
+
+        <!-- Part 1: Preparation -->
+        <section class="neo-card overflow-hidden">
+            <button type="button" onclick="toggleAccordion('part1')" class="w-full flex items-center justify-between p-5 sm:p-6 bg-highlight hover:bg-yellow-300 border-b-3 border-dark transition-colors text-left cursor-pointer">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-white border-2 border-dark flex items-center justify-center font-black text-dark shadow-[2px_2px_0px_0px_#0f172a] flex-shrink-0">1</div>
+                    <span class="text-lg sm:text-2xl font-black uppercase text-dark">Preparation (Tasks 1–2)</span>
+                </div>
+                <i id="icon-part1" class="fa-solid fa-chevron-down text-dark text-xl transition-transform duration-200 rotate-180"></i>
+            </button>
+            <div id="content-part1" class="accordion-content active p-5 sm:p-8 space-y-10 bg-white">
+                <!-- Task 1 -->
+                <div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <h3 class="text-xl sm:text-2xl font-black uppercase text-dark">Task 1 · Reflection</h3>
+                        <button type="button" onclick="toggleAnswer('ans-t1', this, 'Show Insight', 'Hide Insight')" class="neo-btn bg-white hover:bg-highlight text-dark px-4 py-2 text-xs uppercase cursor-pointer self-start sm:self-auto">Show Insight</button>
+                    </div>
+                    <p class="text-base sm:text-lg font-medium text-slate-700 mb-4">
+                        Think about a static worksheet. It delivers tasks in a fixed order. How is an app different? What happens when a learner makes a choice in an app versus a worksheet?
+                    </p>
+                    <textarea class="neo-input w-full p-4 text-base font-medium" placeholder="Write your reflection here..."></textarea>
+                    <div id="ans-t1" class="answer-box hidden mt-4 p-5 bg-slate-50 border-2 border-dark text-base font-medium text-slate-800">
+                        <strong class="uppercase text-xs tracking-wider text-accent block mb-1">Insight</strong>
+                        A worksheet is static. An interactive tool allows for <strong>immediate feedback</strong>, <strong>branching outcomes</strong>, and <strong>higher learner agency</strong>. You are designing interaction logic, not just content.
+                    </div>
+                </div>
+
+                <!-- Task 2 -->
+                <div class="pt-6 border-t-2 border-slate-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                        <h3 class="text-xl sm:text-2xl font-black uppercase text-dark">Task 2 · Key Terminology</h3>
+                        <button type="button" onclick="checkVocab()" class="neo-btn bg-accent hover:bg-accent-hover text-white px-5 py-2 text-xs uppercase cursor-pointer self-start sm:self-auto">Check Terms</button>
+                    </div>
+                    <div id="vocab-container" class="space-y-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 2: Module Content -->
+        <section class="neo-card overflow-hidden">
+            <button type="button" onclick="toggleAccordion('part2')" class="w-full flex items-center justify-between p-5 sm:p-6 bg-white hover:bg-slate-50 border-b-3 border-dark transition-colors text-left cursor-pointer">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-accent text-white border-2 border-dark flex items-center justify-center font-black shadow-[2px_2px_0px_0px_#0f172a] flex-shrink-0">
+                        <i class="fa-solid fa-code text-sm"></i>
+                    </div>
+                    <span class="text-lg sm:text-2xl font-black uppercase text-dark">Module Content</span>
+                </div>
+                <i id="icon-part2" class="fa-solid fa-chevron-down text-dark text-xl transition-transform duration-200 rotate-180"></i>
+            </button>
+            <div id="content-part2" class="accordion-content active p-5 sm:p-8 space-y-8 bg-white text-base sm:text-lg leading-relaxed text-slate-700 font-medium">
+
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-black uppercase text-dark mb-3">Section 1. From Worksheet to Learning System</h3>
+                    <p class="mb-3">A worksheet delivers tasks in a fixed order. An interactive tool responds to learner choices. This allows:</p>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li>Immediate feedback</li>
+                        <li>Branching outcomes</li>
+                        <li>Repeated practice without repetition</li>
+                        <li>Higher learner agency</li>
+                    </ul>
+                </div>
+
+                <div class="pt-6 border-t-2 border-slate-200">
+                    <h3 class="text-xl sm:text-2xl font-black uppercase text-dark mb-3">Section 2. What Is "Vibe Coding"?</h3>
+                    <p>Vibe coding means describing how an app should behave using natural language. The AI writes the code behind the scenes. You describe <strong>what learners see</strong>, <strong>what happens when they click</strong>, and <strong>how feedback works</strong>.</p>
+                </div>
+
+                <div class="pt-6 border-t-2 border-slate-200">
+                    <h3 class="text-xl sm:text-2xl font-black uppercase text-dark mb-3">Section 3. The Pedagogical Rule Still Applies</h3>
+                    <p class="mb-4">Even though you are building an app, the starting point remains a <strong>GSE Can-Do statement</strong>. Your app must create interaction that requires this performance.</p>
+                    <div class="p-4 bg-highlight/30 border-2 border-dark italic">
+                        Example: "Can handle basic customer service questions in a shop."
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t-2 border-slate-200">
+                    <h3 class="text-xl sm:text-2xl font-black uppercase text-dark mb-3">Section 4. Types of ELT Apps You Can Build</h3>
+                    <ul class="list-disc pl-6 mb-4 space-y-2">
+                        <li>Dialogue choice simulations</li>
+                        <li>Branching role-play scenarios</li>
+                        <li>Vocabulary decision games</li>
+                        <li>Negotiation simulations</li>
+                    </ul>
+                    <p>These are not games for entertainment. They are structured communicative systems.</p>
+                </div>
+
+                <div class="pt-6 border-t-2 border-slate-200">
+                    <h3 class="text-xl sm:text-2xl font-black uppercase text-dark mb-3">Section 5. Mastering the Tool: Gemini Canvas</h3>
+                    <p class="mb-5">To build these apps effectively, use the <strong>Canvas</strong> feature in Gemini. Canvas provides a dedicated workspace where code is generated and previewed.</p>
+
+                    <div class="bg-slate-50 border-2 border-dark p-6">
+                        <h4 class="font-black uppercase text-dark text-lg mb-5">Setup Guide</h4>
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <h5 class="font-black text-dark text-base uppercase mb-2">1. Activating Canvas</h5>
+                                <p class="text-sm sm:text-base text-slate-600 mb-3">Canvas often activates automatically when you ask for code. You can also trigger it by selecting the Canvas option or starting your prompt with phrases like <em>"Create a web app..."</em>.</p>
+                                <div class="bg-white p-3 border-2 border-dark font-mono text-xs text-dark">
+                                    Prompt: "Open a canvas and create..."
+                                </div>
+                            </div>
+
+                            <div>
+                                <h5 class="font-black text-dark text-base uppercase mb-2">2. Choosing the AI Model</h5>
+                                <ul class="space-y-3 text-sm sm:text-base">
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-bolt text-amber-500 mt-1"></i>
+                                        <div>
+                                            <strong class="text-dark">Fast (Flash):</strong>
+                                            <span class="text-slate-600 block text-sm">Best for quick text edits or simple brainstorming. Avoid for complex coding.</span>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-brain text-dark mt-1"></i>
+                                        <div>
+                                            <strong class="text-dark">Thinking (Reasoning):</strong>
+                                            <span class="text-slate-600 block text-sm">Use this for complex logic or if your code has bugs. It reasons before writing.</span>
+                                        </div>
+                                    </li>
+                                    <li class="flex items-start gap-2.5">
+                                        <i class="fa-solid fa-star text-accent mt-1"></i>
+                                        <div>
+                                            <strong class="text-dark">Pro (Gemini Pro):</strong>
+                                            <span class="text-slate-600 block text-sm"><strong>Recommended for Vibe Coding.</strong> Best balance of speed and capability for interactive apps.</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t-2 border-slate-200">
+                    <h3 class="text-xl sm:text-2xl font-black uppercase text-dark mb-3">Section 6. Prompting &amp; Logic</h3>
+                    <p class="mb-4">Once you have selected <strong>Pro</strong> (recommended) or <strong>Thinking</strong> mode, use a prompt like this:</p>
+                    <div class="bg-dark text-slate-100 p-5 border-2 border-dark font-mono text-sm mb-4">
+                        "You are an educational web app developer. Create a simple interactive web app for English learners. Learning objective: Learners can handle basic customer service questions in a shop. The app should show a customer question, offer three possible responses, and give feedback on the choice. After feedback, show the next situation."
+                    </div>
+                    <p><strong>Interaction Logic:</strong> Situation → Learner choice → Feedback → Next situation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 3: Understanding -->
+        <section class="neo-card overflow-hidden">
+            <button type="button" onclick="toggleAccordion('part3')" class="w-full flex items-center justify-between p-5 sm:p-6 bg-white hover:bg-slate-50 border-b-3 border-dark transition-colors text-left cursor-pointer">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-emerald-300 text-dark border-2 border-dark flex items-center justify-center font-black shadow-[2px_2px_0px_0px_#0f172a] flex-shrink-0">3</div>
+                    <span class="text-lg sm:text-2xl font-black uppercase text-dark">Understanding (Tasks 3–4)</span>
+                </div>
+                <i id="icon-part3" class="fa-solid fa-chevron-down text-dark text-xl transition-transform duration-200"></i>
+            </button>
+            <div id="content-part3" class="accordion-content p-5 sm:p-8 space-y-10 bg-white">
+                <!-- Task 3 -->
+                <div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <h3 class="text-xl sm:text-2xl font-black uppercase text-dark">Task 3 · Interaction Logic</h3>
+                        <button type="button" onclick="toggleAnswer('ans-t3', this, 'Show Answer', 'Hide Answer')" class="neo-btn bg-white hover:bg-highlight text-dark px-4 py-2 text-xs uppercase cursor-pointer self-start sm:self-auto">Show Answer</button>
+                    </div>
+                    <p class="text-base sm:text-lg font-medium text-slate-700 mb-4">What is the four-step flow of interaction logic you need to design?</p>
+                    <textarea placeholder="Step 1... Step 2..." class="neo-input w-full p-4 text-base font-medium h-40"></textarea>
+                    <div id="ans-t3" class="answer-box hidden mt-4 p-5 bg-slate-50 border-2 border-dark text-base font-medium text-slate-800">
+                        <ol class="list-decimal pl-6 space-y-2">
+                            <li>Situation</li>
+                            <li>Learner choice</li>
+                            <li>Feedback</li>
+                            <li>Next situation</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Task 4 -->
+                <div class="pt-6 border-t-2 border-slate-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                        <h3 class="text-xl sm:text-2xl font-black uppercase text-dark">Task 4 · Concept Check</h3>
+                        <button type="button" onclick="checkTF()" class="neo-btn bg-accent hover:bg-accent-hover text-white px-5 py-2 text-xs uppercase cursor-pointer self-start sm:self-auto">Check Answers</button>
+                    </div>
+                    <div id="tf-container" class="space-y-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 4: Practice Activities -->
+        <section class="neo-card overflow-hidden">
+            <button type="button" onclick="toggleAccordion('part4')" class="w-full flex items-center justify-between p-5 sm:p-6 bg-white hover:bg-slate-50 border-b-3 border-dark transition-colors text-left cursor-pointer">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-sky-300 text-dark border-2 border-dark flex items-center justify-center font-black shadow-[2px_2px_0px_0px_#0f172a] flex-shrink-0">4</div>
+                    <span class="text-lg sm:text-2xl font-black uppercase text-dark">Practice Activities (Tasks 5–7)</span>
+                </div>
+                <i id="icon-part4" class="fa-solid fa-chevron-down text-dark text-xl transition-transform duration-200"></i>
+            </button>
+            <div id="content-part4" class="accordion-content p-5 sm:p-8 space-y-10 bg-white">
+                <!-- Task 5 -->
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-black uppercase text-dark mb-3">Task 5 · Plan Your App</h3>
+                    <p class="text-base sm:text-lg font-medium text-slate-700 mb-5">Define the core pedagogical elements before you prompt the AI.</p>
+                    <div class="space-y-5">
+                        <div>
+                            <label class="block text-xs font-black text-dark mb-2 uppercase tracking-wider">GSE Can-Do Statement</label>
+                            <input type="text" placeholder="e.g. Can handle basic customer service..." class="neo-input w-full p-3.5 text-base font-medium">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-dark mb-2 uppercase tracking-wider">Scenario Type</label>
+                            <input type="text" placeholder="e.g. Meeting, Interview, Shop..." class="neo-input w-full p-3.5 text-base font-medium">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black text-dark mb-2 uppercase tracking-wider">Interaction Type</label>
+                            <input type="text" placeholder="e.g. Branching dialogue, quiz, simulation..." class="neo-input w-full p-3.5 text-base font-medium">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task 6 -->
+                <div class="pt-6 border-t-2 border-slate-200">
+                    <h3 class="text-xl sm:text-2xl font-black uppercase text-dark mb-3">Task 6 · Generate the App</h3>
+                    <p class="text-base sm:text-lg font-medium text-slate-700 mb-4">
+                        Use <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="text-accent font-black underline">Gemini</a> to create the app. Checklist:
+                    </p>
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-4 p-4 bg-slate-50 border-2 border-dark cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 accent-teal-600 flex-shrink-0">
+                            <span class="text-base font-bold text-dark">Used "Thinking" or "Pro" model</span>
+                        </label>
+                        <label class="flex items-center gap-4 p-4 bg-slate-50 border-2 border-dark cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 accent-teal-600 flex-shrink-0">
+                            <span class="text-base font-bold text-dark">Used a specific pedagogical prompt</span>
+                        </label>
+                        <label class="flex items-center gap-4 p-4 bg-slate-50 border-2 border-dark cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 accent-teal-600 flex-shrink-0">
+                            <span class="text-base font-bold text-dark">Refined the output (e.g. "Make feedback more detailed")</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Task 7 -->
+                <div class="pt-6 border-t-2 border-slate-200">
+                    <h3 class="text-xl sm:text-2xl font-black uppercase text-dark mb-3">Task 7 · Test the Learning Value</h3>
+                    <p class="text-base sm:text-lg font-medium text-slate-700 mb-4">Evaluate your generated app. Does it match the standards?</p>
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-4 p-4 bg-slate-50 border-2 border-dark cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 accent-teal-600 flex-shrink-0">
+                            <span class="text-base font-bold text-dark">Does the app require real communication decisions?</span>
+                        </label>
+                        <label class="flex items-center gap-4 p-4 bg-slate-50 border-2 border-dark cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 accent-teal-600 flex-shrink-0">
+                            <span class="text-base font-bold text-dark">Is feedback meaningful (not just right/wrong)?</span>
+                        </label>
+                        <label class="flex items-center gap-4 p-4 bg-slate-50 border-2 border-dark cursor-pointer">
+                            <input type="checkbox" class="w-5 h-5 accent-teal-600 flex-shrink-0">
+                            <span class="text-base font-bold text-dark">Does language match the Can-Do level?</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part 5: Assignment -->
+        <section class="neo-card overflow-hidden">
+            <button type="button" onclick="toggleAccordion('part5')" class="w-full flex items-center justify-between p-5 sm:p-6 bg-white hover:bg-slate-50 border-b-3 border-dark transition-colors text-left cursor-pointer">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-dark text-white border-2 border-dark flex items-center justify-center font-black shadow-[2px_2px_0px_0px_#FACC15] flex-shrink-0">5</div>
+                    <span class="text-lg sm:text-2xl font-black uppercase text-dark">Module Assignment</span>
+                </div>
+                <i id="icon-part5" class="fa-solid fa-chevron-down text-dark text-xl transition-transform duration-200"></i>
+            </button>
+            <div id="content-part5" class="accordion-content p-5 sm:p-8 space-y-8 bg-white">
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-black uppercase text-dark mb-4">Submission Requirements</h3>
+                    <div class="bg-slate-50 p-6 border-2 border-dark">
+                        <p class="text-base sm:text-lg font-black uppercase text-dark mb-3">Submit the following:</p>
+                        <ol class="list-decimal pl-6 space-y-2 text-base font-medium text-slate-700">
+                            <li>The Can-Do descriptor used.</li>
+                            <li>The App Design Prompt you wrote.</li>
+                            <li>A screenshot or link to the generated app.</li>
+                            <li>A short explanation of how the interaction supports the performance.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t-2 border-slate-200">
+                    <h3 class="text-xl font-black uppercase text-dark mb-2">What You Can Now Do</h3>
+                    <p class="text-base font-medium text-slate-700 leading-relaxed">You can now turn lessons into interactive experiences, provide instant AI-guided feedback, and design branching communicative practice. You are now designing learning systems, not just materials.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white border-t-4 border-dark py-8 text-center mt-8">
+        <p class="text-sm sm:text-base font-black uppercase tracking-wider flex flex-wrap items-center justify-center gap-2">
+            <span>Designed by</span>
+            <a href="https://fajarudinakbar.com" target="_blank" rel="noopener noreferrer" class="bg-highlight text-dark px-3 py-1 border-2 border-dark hover:bg-white transition-colors neo-btn">
+                fajarudinakbar.com
+            </a>
+        </p>
+    </footer>
+
+    <!-- Reset Confirmation Modal -->
+    <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-dark/75 flex items-center justify-center p-4">
+        <div class="neo-card bg-white p-6 max-w-md w-full">
+            <h3 class="text-xl font-black uppercase text-dark mb-2">Reset Module?</h3>
+            <p class="text-sm font-medium text-slate-600 mb-6">This will clear all your notes, text inputs, and quiz selections in Module 4.</p>
+            <div class="flex justify-end gap-3">
+                <button type="button" onclick="closeResetModal()" class="neo-btn bg-white hover:bg-slate-100 text-dark px-4 py-2 text-xs uppercase cursor-pointer">Cancel</button>
+                <button type="button" onclick="confirmResetAll()" class="neo-btn bg-highlight hover:bg-yellow-400 text-dark px-4 py-2 text-xs uppercase cursor-pointer">Confirm Reset</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const attempts = {};
+
+        const vocabData = [
+            { id: "v1", word: "1. Vibe Coding", correct: "a", explanation: "Describing how an app should behave using natural language so AI writes the code.", options: { a: "Coding via natural language prompts", b: "Writing Python code manually", c: "Designing static worksheets", d: "Selecting music for apps" } },
+            { id: "v2", word: "2. Interaction Logic", correct: "b", explanation: "The flow of the app: Situation → Choice → Feedback → Next.", options: { a: "The color scheme of the app", b: "The flow: Situation -> Choice -> Feedback", c: "The grammar rules used", d: "The learner's login info" } },
+            { id: "v3", word: "3. Branching Outcomes", correct: "c", explanation: "Different results or paths that occur based on the learner's decisions.", options: { a: "Fixed linear tasks", b: "Multiple choice tests", c: "Different paths based on decisions", d: "Tree diagrams in reading" } },
+            { id: "v4", word: "4. Learning System", correct: "d", explanation: "An interactive tool that allows repeated practice and agency, unlike a static worksheet.", options: { a: "A textbook", b: "A PDF file", c: "A lecture", d: "Interactive tool with learner agency" } }
+        ];
+
+        const tfData = [
+            { id: "tf1", text: "1. Vibe coding requires you to know how to program in Python or HTML.", correct: "False", explanation: "It uses natural language instructions; AI writes the code." },
+            { id: "tf2", text: "2. The starting point for an interactive app is still a GSE Can-Do statement.", correct: "True", explanation: "Yes, technology serves the pedagogy." },
+            { id: "tf3", text: "3. Interactive apps are just digital worksheets that deliver tasks in a fixed order.", correct: "False", explanation: "Apps respond to choices and offer branching, unlike fixed worksheets." },
+            { id: "tf4", text: "4. You can build branching role-plays and simulations using natural language prompts.", correct: "True", explanation: "AI can generate the logic and code for these complex scenarios." }
+        ];
+
+        function renderVocab() {
+            const container = document.getElementById('vocab-container');
+            container.innerHTML = vocabData.map(item => {
+                let specificOptions = `<option value="">Select definition...</option>`;
+                Object.keys(item.options).forEach(key => {
+                    specificOptions += `<option value="${key}">${item.options[key]}</option>`;
+                });
+                return `
+                <div class="p-4 sm:p-5 bg-slate-50 border-2 border-dark">
+                    <div class="flex flex-col md:flex-row md:items-center gap-4">
+                        <div class="md:w-1/3 font-black text-dark text-base sm:text-lg">${item.word}</div>
+                        <div class="md:w-2/3 flex items-center gap-3">
+                            <select id="${item.id}" class="neo-input flex-1 p-3 pr-10 text-sm sm:text-base font-bold cursor-pointer">
+                                ${specificOptions}
+                            </select>
+                            <div id="feedback-${item.id}" class="w-auto flex-shrink-0 text-xl font-black min-w-[32px] flex justify-center"></div>
+                        </div>
+                    </div>
+                    <div id="explain-${item.id}" class="hidden mt-3 p-3.5 bg-white border-2 border-dark text-sm sm:text-base font-medium text-slate-800"></div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderTF() {
+            const container = document.getElementById('tf-container');
+            container.innerHTML = tfData.map(item => `
+                <div class="p-4 sm:p-5 bg-slate-50 border-2 border-dark">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <span class="text-base sm:text-lg text-dark font-bold sm:w-2/3">${item.text}</span>
+                        <div class="flex items-center gap-5 text-base font-black">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="${item.id}" value="True" class="w-5 h-5 accent-teal-600"> True
+                            </label>
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="radio" name="${item.id}" value="False" class="w-5 h-5 accent-teal-600"> False
+                            </label>
+                            <span id="feedback-${item.id}" class="w-12 flex justify-center text-lg"></span>
+                        </div>
+                    </div>
+                    <div id="explain-${item.id}" class="hidden mt-3 p-3.5 bg-white border-2 border-dark text-sm sm:text-base font-medium text-slate-800"></div>
+                </div>
+            `).join('');
+        }
+
+        function checkVocab() {
+            vocabData.forEach(item => {
+                const select = document.getElementById(item.id);
+                const feedback = document.getElementById(`feedback-${item.id}`);
+                const explainDiv = document.getElementById(`explain-${item.id}`);
+                const key = item.id;
+                if (!attempts[key]) attempts[key] = 0;
+
+                if (select.value === item.correct) {
+                    feedback.innerHTML = '<i class="fa-solid fa-circle-check text-accent"></i>';
+                    select.classList.add('bg-emerald-50');
+                    select.disabled = true;
+                    explainDiv.innerHTML = `<strong>Explanation:</strong> ${item.explanation}`;
+                    explainDiv.classList.remove('hidden');
+                } else if (select.value !== "") {
+                    attempts[key]++;
+                    if (attempts[key] >= 2) {
+                        feedback.innerHTML = `<span class="text-xs font-black text-red-700 bg-red-100 border border-dark px-2 py-0.5 uppercase">Ans: ${item.correct.toUpperCase()}</span>`;
+                        explainDiv.innerHTML = `<strong>Correct Answer: ${item.correct.toUpperCase()}</strong><br>${item.explanation}`;
+                        explainDiv.classList.remove('hidden');
+                    } else {
+                        feedback.innerHTML = '<i class="fa-solid fa-circle-xmark text-red-600"></i>';
+                    }
+                }
+            });
+        }
+
+        function checkTF() {
+            tfData.forEach(item => {
+                const radios = document.getElementsByName(item.id);
+                const feedback = document.getElementById(`feedback-${item.id}`);
+                const explainDiv = document.getElementById(`explain-${item.id}`);
+                const key = item.id;
+                if (!attempts[key]) attempts[key] = 0;
+
+                let userVal = "";
+                radios.forEach(r => { if (r.checked) userVal = r.value; });
+
+                if (userVal === item.correct) {
+                    feedback.innerHTML = '<i class="fa-solid fa-circle-check text-accent"></i>';
+                    radios.forEach(r => r.disabled = true);
+                    explainDiv.innerHTML = `<strong>Explanation:</strong> ${item.explanation}`;
+                    explainDiv.classList.remove('hidden');
+                } else if (userVal !== "") {
+                    attempts[key]++;
+                    if (attempts[key] >= 2) {
+                        feedback.innerHTML = `<span class="text-xs font-black text-red-700 bg-red-100 border border-dark px-2 py-0.5 uppercase">Ans: ${item.correct}</span>`;
+                        explainDiv.innerHTML = `<strong>Correct Answer: ${item.correct}</strong><br>${item.explanation}`;
+                        explainDiv.classList.remove('hidden');
+                    } else {
+                        feedback.innerHTML = '<i class="fa-solid fa-circle-xmark text-red-600"></i>';
+                    }
+                }
+            });
+        }
+
+        function toggleAnswer(elementId, btn, showLabel, hideLabel) {
+            const el = document.getElementById(elementId);
+            if (!btn.dataset.showLabel) {
+                btn.dataset.showLabel = showLabel || 'Show Answer';
+                btn.dataset.hideLabel = hideLabel || 'Hide Answer';
+            }
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                el.classList.add('visible');
+                btn.innerText = btn.dataset.hideLabel;
+            } else {
+                el.classList.remove('visible');
+                el.classList.add('hidden');
+                btn.innerText = btn.dataset.showLabel;
+            }
+        }
+
+        function toggleAccordion(id) {
+            const content = document.getElementById(`content-${id}`);
+            const icon = document.getElementById(`icon-${id}`);
+            if (content.classList.contains('active')) {
+                content.classList.remove('active');
+                icon.classList.remove('rotate-180');
+            } else {
+                content.classList.add('active');
+                icon.classList.add('rotate-180');
+            }
+        }
+
+        function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+        function closeResetModal() { document.getElementById('reset-modal').classList.add('hidden'); }
+
+        function confirmResetAll() {
+            for (const key in attempts) delete attempts[key];
+            document.querySelectorAll('textarea').forEach(t => t.value = "");
+            document.querySelectorAll('input[type="text"]').forEach(i => i.value = "");
+            document.querySelectorAll('input[type="checkbox"]').forEach(c => c.checked = false);
+            document.querySelectorAll('input[type="radio"]').forEach(r => { r.checked = false; r.disabled = false; });
+            document.querySelectorAll('select').forEach(s => { s.value = ""; s.disabled = false; s.classList.remove('bg-emerald-50'); });
+            document.querySelectorAll('[id^="feedback-"]').forEach(f => f.innerHTML = "");
+            document.querySelectorAll('[id^="explain-"]').forEach(f => {
+                f.innerHTML = "";
+                f.classList.add('hidden');
+            });
+            document.querySelectorAll('.answer-box').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('visible');
+            });
+            document.querySelectorAll('button[data-show-label]').forEach(btn => {
+                btn.innerText = btn.dataset.showLabel;
+            });
+            closeResetModal();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderVocab();
+            renderTF();
+        });
+    </script>
+</body>
+</html>
