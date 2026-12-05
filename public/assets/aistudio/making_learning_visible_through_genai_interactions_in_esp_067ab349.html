@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Making Learning Visible through GenAI Interactions in ESP | Exploring GSE Learning Objectives</title>
+
+    <!-- Meta Description & Author -->
+    <meta name="description" content="Exploring how professionals' everyday GenAI interactions can become purposeful opportunities for English language learning using GSE Learning Objectives.">
+    <meta name="author" content="Fajarudin Akbar">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Making Learning Visible through GenAI Interactions in ESP | Fajarudin Akbar">
+    <meta property="og:site_name" content="Fajarudin Akbar Portfolio">
+    <meta property="og:description" content="Exploring GSE Learning Objectives for GenAI Interactions in English for Specific Purposes (ESP).">
+    <meta property="og:type" content="website">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Making Learning Visible through GenAI Interactions in ESP | Fajarudin Akbar">
+    <meta name="twitter:description" content="Exploring GSE Learning Objectives for GenAI Interactions in English for Specific Purposes (ESP).">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/fajarudinakbar/Images/refs/heads/main/Fajarudin%20Akbar.png">
+
+    <!-- Tailwind CSS & Fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Space+Grotesk:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Space Grotesk"', 'sans-serif'],
+                        body: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            800: '#0f172a',
+                            900: '#0f172a',
+                        },
+                        brand: {
+                            yellow: '#fde047',
+                            blue: '#bfdbfe',
+                            green: '#bbf7d0',
+                            red: '#fecaca',
+                            purple: '#e9d5ff',
+                            orange: '#fed7aa',
+                            teal: '#99f6e4',
+                            cream: '#fdfbf7',
+                            pink: '#fbcfe8',
+                            indigo: '#c7d2fe'
+                        }
+                    },
+                    boxShadow: {
+                        'brutal-sm': '3px 3px 0px 0px #0f172a',
+                        'brutal': '4px 4px 0px 0px #0f172a',
+                        'brutal-lg': '8px 8px 0px 0px #0f172a',
+                        'brutal-xl': '10px 10px 0px 0px #0f172a',
+                    },
+                    borderWidth: {
+                        '3': '3px',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+            font-weight: 600;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Enforce accessible dark slate text globally */
+        *, *::before, *::after {
+            color: #0f172a;
+        }
+
+        /* Prevent awkward sentence breaks and orphan words */
+        h1, h2, h3, h4, .text-balance {
+            text-wrap: balance;
+        }
+
+        p, li, .text-pretty {
+            text-wrap: pretty;
+        }
+
+        /* Graph paper background grid with subtle architectural dots */
+        .bg-grid {
+            background-size: 36px 36px;
+            background-image:
+                radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.09) 1.25px, transparent 0),
+                linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .brutal-card {
+            background: #ffffff;
+            border: 4px solid #0f172a;
+            box-shadow: 6px 6px 0px 0px #0f172a;
+        }
+
+        .brutal-btn {
+            border: 4px solid #0f172a;
+            box-shadow: 4px 4px 0px 0px #0f172a;
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease;
+            cursor: pointer;
+        }
+        .brutal-btn:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 7px 7px 0px 0px #0f172a;
+        }
+        .brutal-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px 0px #0f172a;
+        }
+
+        /* Subtle striped pattern for accent headers */
+        .bg-stripes {
+            background-image: repeating-linear-gradient(
+                -45deg,
+                rgba(15, 23, 42, 0.04),
+                rgba(15, 23, 42, 0.04) 8px,
+                transparent 8px,
+                transparent 16px
+            );
+        }
+
+        /* Custom Scrollbar for Modal */
+        .modal-scroll::-webkit-scrollbar {
+            width: 10px;
+        }
+        .modal-scroll::-webkit-scrollbar-track {
+            background: #fdfbf7;
+            border-left: 3px solid #0f172a;
+        }
+        .modal-scroll::-webkit-scrollbar-thumb {
+            background-color: #99f6e4;
+            border: 2px solid #0f172a;
+        }
+
+        ::selection {
+            background-color: #fde047;
+            color: #0f172a;
+        }
+
+        *:focus-visible {
+            outline: 4px dashed #0f172a;
+            outline-offset: 4px;
+        }
+
+        /* Modal Transition */
+        .modal-backdrop {
+            transition: opacity 0.2s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .modal-backdrop.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content-wrapper {
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+            transform: scale(0.95) translateY(12px);
+            opacity: 0;
+        }
+        .modal-backdrop.is-open .modal-content-wrapper {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="antialiased text-slate-900 text-lg leading-relaxed">
+
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <div id="top" class="relative w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
+
+        <!-- HEADER SECTION -->
+        <header class="mb-14 animate__animated animate__fadeInDown">
+            <div class="brutal-card bg-white bg-stripes p-6 sm:p-8 lg:p-10 shadow-brutal-lg rounded-sm relative overflow-hidden">
+                <!-- Decorative Neo-Brutalist Corner Blocks -->
+                <div class="hidden md:flex items-center gap-2 absolute top-5 right-5" aria-hidden="true">
+                    <span class="w-4 h-4 bg-brand-yellow border-2 border-slate-900 shadow-brutal-sm"></span>
+                    <span class="w-4 h-4 bg-brand-teal border-2 border-slate-900 shadow-brutal-sm"></span>
+                    <span class="w-4 h-4 bg-brand-purple border-2 border-slate-900 shadow-brutal-sm"></span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2.5 mb-6 pr-0 md:pr-20">
+                    <div class="inline-flex flex-wrap items-center gap-2 border-3 border-slate-900 bg-brand-purple px-3.5 py-1 shadow-brutal-sm text-slate-900 font-bold uppercase text-xs md:text-sm tracking-wider rounded-sm">
+                        <span>Fajarudin Akbar &bull; English Language Teacher | Pearson GSE&nbsp;Ambassador</span>
+                    </div>
+                    <div class="inline-flex flex-wrap items-center gap-2 border-3 border-slate-900 bg-brand-cream px-3.5 py-1 shadow-brutal-sm text-slate-900 font-black uppercase text-xs md:text-sm tracking-wider rounded-sm">
+                        <span>IATEFL ESPSIG Online Open Forum&nbsp;2026</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col justify-center">
+                    <h1 class="font-black uppercase leading-[1.12] tracking-tight text-slate-900 flex flex-col items-start gap-3.5">
+                        <span class="bg-brand-yellow px-5 py-3.5 border-4 border-slate-900 shadow-brutal w-full text-2xl sm:text-4xl lg:text-[2.85rem] leading-tight text-balance rounded-sm">
+                            Making Learning Visible through GenAI Interactions in&nbsp;ESP
+                        </span>
+                        <span class="bg-brand-teal px-5 py-2.5 border-4 border-slate-900 shadow-brutal text-lg sm:text-2xl lg:text-3xl leading-snug text-balance rounded-sm">
+                            Exploring GSE Learning Objectives for GenAI&nbsp;Interactions
+                        </span>
+                    </h1>
+
+                    <!-- Hero Quick Actions -->
+                    <div class="mt-7 flex flex-wrap items-center gap-4">
+                        <button id="start-deck-hero-btn" type="button" class="brutal-btn bg-brand-orange hover:bg-brand-yellow px-5 py-3 font-black uppercase text-sm sm:text-base inline-flex items-center gap-2.5 rounded-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                            <span>Start Interactive Presentation</span>
+                        </button>
+                        <a href="#workflow-section" class="brutal-btn bg-white hover:bg-brand-cream px-5 py-3 font-black uppercase text-sm sm:text-base inline-flex items-center gap-2 rounded-sm">
+                            <span>View Practical Workflow</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="space-y-16">
+
+            <!-- 1. PRESENTATION SUMMARY -->
+            <section id="summary-section" class="scroll-mt-24 brutal-card p-6 md:p-8 opacity-0 bg-white shadow-brutal-lg rounded-sm" data-animate aria-labelledby="summary-heading">
+                <div class="border-b-4 border-slate-900 pb-4 mb-6 flex flex-wrap justify-between items-center gap-2">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-brand-yellow border-3 border-slate-900 w-9 h-9 flex items-center justify-center shadow-brutal-sm rounded-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 7h10"/><path d="M7 12h10"/><path d="M7 17h6"/></svg>
+                        </span>
+                        <h2 id="summary-heading" class="text-xl md:text-2xl font-black uppercase tracking-tight text-slate-900">Presentation Summary</h2>
+                    </div>
+                    <span class="font-black text-xs uppercase bg-brand-cream border-2 border-slate-900 px-3 py-1 shadow-brutal-sm rounded-sm">3 Core Pillars</span>
+                </div>
+
+                <!-- Three Core Pillars -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-brand-cream border-4 border-slate-900 shadow-brutal p-6 flex flex-col justify-between rounded-sm hover:bg-white hover:-translate-y-1 transition-all duration-200">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <div class="flex items-center gap-3">
+                                    <span class="h-12 w-12 bg-brand-yellow border-3 border-slate-900 shadow-brutal-sm flex items-center justify-center font-black text-xl shrink-0 rounded-sm">01</span>
+                                    <h3 class="font-black text-lg lg:text-xl uppercase leading-tight text-slate-900 text-balance">Learner Agency&nbsp;First</h3>
+                                </div>
+                            </div>
+                            <p class="font-body font-bold text-base leading-relaxed text-slate-800 text-pretty">
+                                AI is a resource, not a replacement. Learners remain responsible for purpose, meaning, choices, and final&nbsp;communication.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t-2 border-slate-900/20 flex items-center gap-2 text-xs font-black uppercase">
+                            <span class="w-2.5 h-2.5 bg-brand-yellow border border-slate-900 inline-block"></span>
+                            <span>Human Ownership</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-cream border-4 border-slate-900 shadow-brutal p-6 flex flex-col justify-between rounded-sm hover:bg-white hover:-translate-y-1 transition-all duration-200">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <div class="flex items-center gap-3">
+                                    <span class="h-12 w-12 bg-brand-blue border-3 border-slate-900 shadow-brutal-sm flex items-center justify-center font-black text-xl shrink-0 rounded-sm">02</span>
+                                    <h3 class="font-black text-lg lg:text-xl uppercase leading-tight text-slate-900 text-balance">Capabilities and&nbsp;Thinking</h3>
+                                </div>
+                            </div>
+                            <p class="font-body font-bold text-base leading-relaxed text-slate-800 text-pretty">
+                                GSE Learning Objectives for GenAI Interactions describe what learners can do when they use AI in&nbsp;English.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t-2 border-slate-900/20 flex items-center gap-2 text-xs font-black uppercase">
+                            <span class="w-2.5 h-2.5 bg-brand-blue border border-slate-900 inline-block"></span>
+                            <span>GSE Framework</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-cream border-4 border-slate-900 shadow-brutal p-6 flex flex-col justify-between rounded-sm hover:bg-white hover:-translate-y-1 transition-all duration-200">
+                        <div>
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <div class="flex items-center gap-3">
+                                    <span class="h-12 w-12 bg-brand-green border-3 border-slate-900 shadow-brutal-sm flex items-center justify-center font-black text-xl shrink-0 rounded-sm">03</span>
+                                    <h3 class="font-black text-lg lg:text-xl uppercase leading-tight text-slate-900 text-balance">Visible&nbsp;Evidence</h3>
+                                </div>
+                            </div>
+                            <p class="font-body font-bold text-base leading-relaxed text-slate-800 text-pretty">
+                                Learning is more than a polished final text. Teachers need to see learners' reasoning, evaluation, and communication&nbsp;decisions.
+                            </p>
+                        </div>
+                        <div class="mt-5 pt-3 border-t-2 border-slate-900/20 flex items-center gap-2 text-xs font-black uppercase">
+                            <span class="w-2.5 h-2.5 bg-brand-green border border-slate-900 inline-block"></span>
+                            <span>Process Over Polish</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. THE PRESENTATION (6 Interactive Modal Cards) -->
+            <section id="presentation-section" class="scroll-mt-24 opacity-0" data-animate aria-labelledby="presentation-heading">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+                    <div class="bg-brand-purple text-slate-900 px-6 py-2.5 border-4 border-slate-900 shadow-brutal rounded-sm inline-flex items-center gap-3">
+                        <h2 id="presentation-heading" class="text-xl md:text-2xl font-black uppercase tracking-wider">The Presentation</h2>
+                        <span class="bg-white border-2 border-slate-900 px-2 py-0.5 text-xs font-black">6 Slides</span>
+                    </div>
+
+                    <p class="text-sm md:text-base font-black bg-white px-4 py-2 border-4 border-slate-900 shadow-brutal rounded-sm">
+                        Select any card to open the interactive&nbsp;viewer:
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                    <!-- Card 01 -->
+                    <button class="popup-trigger text-left bg-brand-yellow text-slate-900 border-4 border-slate-900 p-6 brutal-btn flex flex-col justify-between group rounded-sm shadow-brutal min-h-[250px]" data-target="content-01" data-index="0">
+                        <div class="flex items-center justify-between w-full mb-5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-2xl font-black bg-white text-slate-900 border-3 border-slate-900 w-12 h-12 flex items-center justify-center rounded-sm shadow-brutal-sm">01</span>
+                                <span class="w-10 h-10 bg-white/80 border-2 border-slate-900 rounded-sm flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                </span>
+                            </div>
+                            <div class="w-10 h-10 bg-white text-slate-900 border-2 border-slate-900 rounded-sm flex items-center justify-center shadow-brutal-sm group-hover:bg-slate-900 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:stroke-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                            </div>
+                        </div>
+                        <div class="mt-auto">
+                            <h3 class="font-black text-xl sm:text-2xl uppercase tracking-tight leading-snug mb-2 text-balance">AI in Learners'&nbsp;Reality</h3>
+                            <p class="font-body font-bold text-sm text-slate-900/85 mb-4 text-pretty">How adult ESP learners already use AI across workplace and academic&nbsp;tasks.</p>
+                            <div class="inline-flex items-center gap-1.5 text-xs font-black uppercase bg-white text-slate-900 px-3 py-1.5 border-2 border-slate-900 shadow-brutal-sm">
+                                <span>Explore Slide</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Card 02 -->
+                    <button class="popup-trigger text-left bg-brand-blue text-slate-900 border-4 border-slate-900 p-6 brutal-btn flex flex-col justify-between group rounded-sm shadow-brutal min-h-[250px]" data-target="content-02" data-index="1">
+                        <div class="flex items-center justify-between w-full mb-5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-2xl font-black bg-white text-slate-900 border-3 border-slate-900 w-12 h-12 flex items-center justify-center rounded-sm shadow-brutal-sm">02</span>
+                                <span class="w-10 h-10 bg-white/80 border-2 border-slate-900 rounded-sm flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                                </span>
+                            </div>
+                            <div class="w-10 h-10 bg-white text-slate-900 border-2 border-slate-900 rounded-sm flex items-center justify-center shadow-brutal-sm group-hover:bg-slate-900 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:stroke-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                            </div>
+                        </div>
+                        <div class="mt-auto">
+                            <h3 class="font-black text-xl sm:text-2xl uppercase tracking-tight leading-snug mb-2 text-balance">
+                                <span class="block">Think First.</span>
+                                <span class="block">Use AI with&nbsp;Purpose.</span>
+                            </h3>
+                            <p class="font-body font-bold text-sm text-slate-900/85 mb-4 text-pretty">Five deliberate steps that keep the learner in charge from start to&nbsp;finish.</p>
+                            <div class="inline-flex items-center gap-1.5 text-xs font-black uppercase bg-white text-slate-900 px-3 py-1.5 border-2 border-slate-900 shadow-brutal-sm">
+                                <span>Explore Slide</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Card 03 -->
+                    <button class="popup-trigger text-left bg-brand-purple text-slate-900 border-4 border-slate-900 p-6 brutal-btn flex flex-col justify-between group rounded-sm shadow-brutal min-h-[250px]" data-target="content-03" data-index="2">
+                        <div class="flex items-center justify-between w-full mb-5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-2xl font-black bg-white text-slate-900 border-3 border-slate-900 w-12 h-12 flex items-center justify-center rounded-sm shadow-brutal-sm">03</span>
+                                <span class="w-10 h-10 bg-white/80 border-2 border-slate-900 rounded-sm flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                                </span>
+                            </div>
+                            <div class="w-10 h-10 bg-white text-slate-900 border-2 border-slate-900 rounded-sm flex items-center justify-center shadow-brutal-sm group-hover:bg-slate-900 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:stroke-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                            </div>
+                        </div>
+                        <div class="mt-auto">
+                            <h3 class="font-black text-xl sm:text-2xl uppercase tracking-tight leading-snug mb-2 text-balance">GSE GenAI&nbsp;Capabilities</h3>
+                            <p class="font-body font-bold text-sm text-slate-900/85 mb-4 text-pretty">Concrete A2 to B2+ can-do descriptors and how to find them in the GSE&nbsp;Toolkit.</p>
+                            <div class="inline-flex items-center gap-1.5 text-xs font-black uppercase bg-white text-slate-900 px-3 py-1.5 border-2 border-slate-900 shadow-brutal-sm">
+                                <span>Explore Slide</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Card 04 -->
+                    <button class="popup-trigger text-left bg-brand-orange text-slate-900 border-4 border-slate-900 p-6 brutal-btn flex flex-col justify-between group rounded-sm shadow-brutal min-h-[250px]" data-target="content-04" data-index="3">
+                        <div class="flex items-center justify-between w-full mb-5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-2xl font-black bg-white text-slate-900 border-3 border-slate-900 w-12 h-12 flex items-center justify-center rounded-sm shadow-brutal-sm">04</span>
+                                <span class="w-10 h-10 bg-white/80 border-2 border-slate-900 rounded-sm flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                </span>
+                            </div>
+                            <div class="w-10 h-10 bg-white text-slate-900 border-2 border-slate-900 rounded-sm flex items-center justify-center shadow-brutal-sm group-hover:bg-slate-900 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:stroke-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                            </div>
+                        </div>
+                        <div class="mt-auto">
+                            <h3 class="font-black text-xl sm:text-2xl uppercase tracking-tight leading-snug mb-2 text-balance">Make Thinking Part of the&nbsp;Task</h3>
+                            <p class="font-body font-bold text-sm text-slate-900/85 mb-4 text-pretty">A four-step classroom routine and language frames that surface learner&nbsp;reasoning.</p>
+                            <div class="inline-flex items-center gap-1.5 text-xs font-black uppercase bg-white text-slate-900 px-3 py-1.5 border-2 border-slate-900 shadow-brutal-sm">
+                                <span>Explore Slide</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Card 05 -->
+                    <button class="popup-trigger text-left bg-brand-teal text-slate-900 border-4 border-slate-900 p-6 brutal-btn flex flex-col justify-between group rounded-sm shadow-brutal min-h-[250px]" data-target="content-05" data-index="4">
+                        <div class="flex items-center justify-between w-full mb-5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-2xl font-black bg-white text-slate-900 border-3 border-slate-900 w-12 h-12 flex items-center justify-center rounded-sm shadow-brutal-sm">05</span>
+                                <span class="w-10 h-10 bg-white/80 border-2 border-slate-900 rounded-sm flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                                </span>
+                            </div>
+                            <div class="w-10 h-10 bg-white text-slate-900 border-2 border-slate-900 rounded-sm flex items-center justify-center shadow-brutal-sm group-hover:bg-slate-900 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:stroke-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                            </div>
+                        </div>
+                        <div class="mt-auto">
+                            <h3 class="font-black text-xl sm:text-2xl uppercase tracking-tight leading-snug mb-2 text-balance">Assess Decisions, Not Just&nbsp;Output</h3>
+                            <p class="font-body font-bold text-sm text-slate-900/85 mb-4 text-pretty">What to observe and the tangible evidence that reveals real language&nbsp;learning.</p>
+                            <div class="inline-flex items-center gap-1.5 text-xs font-black uppercase bg-white text-slate-900 px-3 py-1.5 border-2 border-slate-900 shadow-brutal-sm">
+                                <span>Explore Slide</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Card 06 -->
+                    <button class="popup-trigger text-left bg-brand-pink text-slate-900 border-4 border-slate-900 p-6 brutal-btn flex flex-col justify-between group rounded-sm shadow-brutal min-h-[250px]" data-target="content-06" data-index="5">
+                        <div class="flex items-center justify-between w-full mb-5">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-2xl font-black bg-white text-slate-900 border-3 border-slate-900 w-12 h-12 flex items-center justify-center rounded-sm shadow-brutal-sm">06</span>
+                                <span class="w-10 h-10 bg-white/80 border-2 border-slate-900 rounded-sm flex items-center justify-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+                                </span>
+                            </div>
+                            <div class="w-10 h-10 bg-white text-slate-900 border-2 border-slate-900 rounded-sm flex items-center justify-center shadow-brutal-sm group-hover:bg-slate-900 transition-colors">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 stroke-[2.5] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:stroke-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                            </div>
+                        </div>
+                        <div class="mt-auto">
+                            <h3 class="font-black text-xl sm:text-2xl uppercase tracking-tight leading-snug mb-2 text-balance">Authors of Their&nbsp;Thinking</h3>
+                            <p class="font-body font-bold text-sm text-slate-900/85 mb-4 text-pretty">Three design questions to keep ESP learners as authors of their own&nbsp;meaning.</p>
+                            <div class="inline-flex items-center gap-1.5 text-xs font-black uppercase bg-white text-slate-900 px-3 py-1.5 border-2 border-slate-900 shadow-brutal-sm">
+                                <span>Explore Slide</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                            </div>
+                        </div>
+                    </button>
+
+                </div>
+            </section>
+
+            <!-- 3. THE PRACTICAL WORKFLOW (4-Stage Workflow) -->
+            <section id="workflow-section" class="scroll-mt-24 brutal-card p-6 md:p-8 opacity-0 bg-brand-cream bg-stripes shadow-brutal-lg rounded-sm" data-animate aria-labelledby="workflow-heading">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+                    <div class="bg-brand-teal px-6 py-2.5 border-4 border-slate-900 shadow-brutal rounded-sm">
+                        <h2 id="workflow-heading" class="text-xl md:text-2xl font-black uppercase tracking-tight text-slate-900">The Practical Workflow</h2>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5 font-black uppercase text-xs md:text-sm bg-white px-4 py-2 border-3 border-slate-900 shadow-brutal-sm rounded-sm text-slate-900">
+                        <span class="whitespace-nowrap">Purpose</span>
+                        <span>&rarr;</span>
+                        <span class="whitespace-nowrap">Active thinking</span>
+                        <span>&rarr;</span>
+                        <span class="whitespace-nowrap">Selective support</span>
+                        <span>&rarr;</span>
+                        <span class="whitespace-nowrap">Evidence</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 relative">
+
+                    <div class="bg-white border-4 border-slate-900 shadow-brutal p-5 flex flex-col justify-between rounded-sm hover:-translate-y-1 transition-transform relative">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="bg-brand-yellow border-2 border-slate-900 px-3 py-1 font-black text-xs uppercase shadow-brutal-sm rounded-sm">Stage 01</span>
+                                <span class="w-9 h-9 bg-brand-cream border-2 border-slate-900 flex items-center justify-center rounded-sm">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                                </span>
+                            </div>
+                            <h3 class="font-black text-xl uppercase mb-2 text-slate-900">Purpose</h3>
+                            <p class="font-body text-sm md:text-base font-bold text-slate-800 text-pretty">Define the&nbsp;goal.</p>
+                        </div>
+                        <span class="hidden lg:flex absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-7 h-7 bg-brand-yellow border-2 border-slate-900 items-center justify-center font-black text-sm shadow-brutal-sm rounded-full" aria-hidden="true">&rarr;</span>
+                    </div>
+
+                    <div class="bg-white border-4 border-slate-900 shadow-brutal p-5 flex flex-col justify-between rounded-sm hover:-translate-y-1 transition-transform relative">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="bg-brand-blue border-2 border-slate-900 px-3 py-1 font-black text-xs uppercase shadow-brutal-sm rounded-sm">Stage 02</span>
+                                <span class="w-9 h-9 bg-brand-cream border-2 border-slate-900 flex items-center justify-center rounded-sm">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/><path d="M9 21h6"/></svg>
+                                </span>
+                            </div>
+                            <h3 class="font-black text-xl uppercase mb-2 text-slate-900 text-balance">Active&nbsp;thinking</h3>
+                            <p class="font-body text-sm md:text-base font-bold text-slate-800 text-pretty">Form an initial&nbsp;view.</p>
+                        </div>
+                        <span class="hidden lg:flex absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-7 h-7 bg-brand-blue border-2 border-slate-900 items-center justify-center font-black text-sm shadow-brutal-sm rounded-full" aria-hidden="true">&rarr;</span>
+                    </div>
+
+                    <div class="bg-white border-4 border-slate-900 shadow-brutal p-5 flex flex-col justify-between rounded-sm hover:-translate-y-1 transition-transform relative">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="bg-brand-purple border-2 border-slate-900 px-3 py-1 font-black text-xs uppercase shadow-brutal-sm rounded-sm">Stage 03</span>
+                                <span class="w-9 h-9 bg-brand-cream border-2 border-slate-900 flex items-center justify-center rounded-sm">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h8"/><path d="M8 14h4"/></svg>
+                                </span>
+                            </div>
+                            <h3 class="font-black text-xl uppercase mb-2 text-slate-900 text-balance">Selective&nbsp;support</h3>
+                            <p class="font-body text-sm md:text-base font-bold text-slate-800 text-pretty">Consult and&nbsp;challenge.</p>
+                        </div>
+                        <span class="hidden lg:flex absolute -right-4 top-1/2 -translate-y-1/2 z-10 w-7 h-7 bg-brand-purple border-2 border-slate-900 items-center justify-center font-black text-sm shadow-brutal-sm rounded-full" aria-hidden="true">&rarr;</span>
+                    </div>
+
+                    <div class="bg-brand-teal border-4 border-slate-900 shadow-brutal p-5 flex flex-col justify-between rounded-sm hover:-translate-y-1 transition-transform relative">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="bg-white border-2 border-slate-900 px-3 py-1 font-black text-xs uppercase shadow-brutal-sm rounded-sm">Stage 04</span>
+                                <span class="w-9 h-9 bg-white border-2 border-slate-900 flex items-center justify-center rounded-sm">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                </span>
+                            </div>
+                            <h3 class="font-black text-xl uppercase mb-2 text-slate-900">Evidence</h3>
+                            <p class="font-body text-sm md:text-base font-bold text-slate-900 text-pretty">Show learning and&nbsp;decisions.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- 4. CORE MESSAGE PRINCIPLES & CLOSING QUESTION -->
+            <section id="principles-section" class="scroll-mt-24 brutal-card p-6 md:p-8 opacity-0 bg-white shadow-brutal-lg rounded-sm" data-animate aria-labelledby="principles-heading">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6 border-b-4 border-slate-900 pb-4">
+                    <div class="flex items-center gap-3">
+                        <span class="bg-brand-orange border-3 border-slate-900 w-9 h-9 flex items-center justify-center shadow-brutal-sm rounded-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                        </span>
+                        <h2 id="principles-heading" class="text-xl md:text-2xl font-black uppercase tracking-tight text-slate-900">Core Message Principles</h2>
+                    </div>
+                    <span class="font-black text-xs uppercase bg-brand-cream border-2 border-slate-900 px-3 py-1 shadow-brutal-sm rounded-sm">Key Takeaways</span>
+                </div>
+
+                <!-- 6 Core Principles Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-8">
+
+                    <div class="p-4 bg-brand-cream border-3 border-slate-900 shadow-brutal-sm rounded-sm flex items-center gap-3 hover:bg-white hover:-translate-y-0.5 transition-all">
+                        <span class="font-black text-xs bg-brand-yellow border-2 border-slate-900 px-2.5 py-1 shadow-brutal-sm text-slate-900 shrink-0">01</span>
+                        <span class="font-black text-sm uppercase leading-tight text-slate-900 text-balance">Keep learner agency&nbsp;first.</span>
+                    </div>
+
+                    <div class="p-4 bg-brand-cream border-3 border-slate-900 shadow-brutal-sm rounded-sm flex items-center gap-3 hover:bg-white hover:-translate-y-0.5 transition-all">
+                        <span class="font-black text-xs bg-brand-blue border-2 border-slate-900 px-2.5 py-1 shadow-brutal-sm text-slate-900 shrink-0">02</span>
+                        <span class="font-black text-sm uppercase leading-tight text-slate-900 text-balance">Think before consulting&nbsp;AI.</span>
+                    </div>
+
+                    <div class="p-4 bg-brand-cream border-3 border-slate-900 shadow-brutal-sm rounded-sm flex items-center gap-3 hover:bg-white hover:-translate-y-0.5 transition-all">
+                        <span class="font-black text-xs bg-brand-purple border-2 border-slate-900 px-2.5 py-1 shadow-brutal-sm text-slate-900 shrink-0">03</span>
+                        <span class="font-black text-sm uppercase leading-tight text-slate-900 text-balance">Build specific GenAI&nbsp;capabilities.</span>
+                    </div>
+
+                    <div class="p-4 bg-brand-cream border-3 border-slate-900 shadow-brutal-sm rounded-sm flex items-center gap-3 hover:bg-white hover:-translate-y-0.5 transition-all">
+                        <span class="font-black text-xs bg-brand-orange border-2 border-slate-900 px-2.5 py-1 shadow-brutal-sm text-slate-900 shrink-0">04</span>
+                        <span class="font-black text-sm uppercase leading-tight text-slate-900 text-balance">Make learner thinking&nbsp;visible.</span>
+                    </div>
+
+                    <div class="p-4 bg-brand-cream border-3 border-slate-900 shadow-brutal-sm rounded-sm flex items-center gap-3 hover:bg-white hover:-translate-y-0.5 transition-all">
+                        <span class="font-black text-xs bg-brand-green border-2 border-slate-900 px-2.5 py-1 shadow-brutal-sm text-slate-900 shrink-0">05</span>
+                        <span class="font-black text-sm uppercase leading-tight text-slate-900 text-balance">Assess decisions, not just&nbsp;output.</span>
+                    </div>
+
+                    <div class="p-4 bg-brand-indigo border-3 border-slate-900 shadow-brutal-sm rounded-sm flex items-center gap-3 hover:-translate-y-0.5 transition-all">
+                        <span class="font-black text-xs bg-white border-2 border-slate-900 px-2.5 py-1 shadow-brutal-sm text-slate-900 shrink-0">06</span>
+                        <span class="font-black text-sm uppercase leading-tight text-slate-900 text-balance">Keep learners authors of&nbsp;meaning.</span>
+                    </div>
+
+                </div>
+
+                <!-- Closing Question Banner -->
+                <div class="bg-brand-teal border-4 border-slate-900 shadow-brutal p-6 sm:p-8 text-left relative rounded-sm overflow-hidden">
+                    <div class="hidden sm:block absolute -right-2 -bottom-6 text-9xl font-black text-slate-900/10 select-none pointer-events-none" aria-hidden="true">&rdquo;</div>
+                    <span class="text-xs font-black uppercase bg-brand-yellow inline-block px-3 py-1 mb-3 border-2 border-slate-900 shadow-brutal-sm rounded-sm">Closing Question</span>
+                    <p class="text-xl sm:text-2xl md:text-3xl font-black uppercase tracking-tight leading-snug text-slate-900 text-balance mb-4 relative z-10">
+                        "What can learners do with AI in English, and how can we make their learning&nbsp;visible?"
+                    </p>
+                    <p class="font-body font-bold text-sm md:text-base text-slate-900 bg-white border-2 border-slate-900 shadow-brutal-sm px-3.5 py-1.5 inline-block rounded-sm relative z-10">
+                        Making learning visible through purposeful GenAI interactions in&nbsp;ESP.
+                    </p>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="text-center my-12 py-4 opacity-0" data-animate>
+            <h3 class="text-xl md:text-2xl font-black uppercase text-slate-900 flex flex-wrap items-center justify-center gap-2">
+                <span>Designed by</span>
+                <a href="https://fajarudinakbar.com" target="_blank" rel="noopener noreferrer" class="bg-brand-yellow px-4 py-1.5 brutal-btn hover:bg-brand-teal inline-flex items-center gap-2 text-slate-900 font-black border-2 border-slate-900">
+                    fajarudinakbar.com
+                </a>
+            </h3>
+        </footer>
+
+    </div>
+
+    <!-- MODAL OVERLAY -->
+    <div id="presentation-modal" class="modal-backdrop fixed inset-0 bg-slate-900/75 z-[100] flex items-center justify-center p-3 sm:p-6 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-viewer-title">
+
+        <div class="modal-content-wrapper bg-white border-4 border-slate-900 shadow-brutal-xl w-full max-w-4xl max-h-[90vh] flex flex-col relative rounded-sm overflow-hidden">
+
+            <!-- Modal Header with Slide Counter -->
+            <div class="bg-brand-yellow border-b-4 border-slate-900 px-4 sm:px-5 py-3 flex justify-between items-center gap-3 shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <span id="modal-slide-counter" class="bg-white border-2 border-slate-900 px-2.5 py-0.5 text-xs font-black uppercase shadow-brutal-sm">01 / 06</span>
+                    <span id="modal-viewer-title" class="font-black uppercase tracking-wider text-sm sm:text-base whitespace-nowrap">Slide Explorer</span>
+                </div>
+                <button id="close-modal-btn" class="bg-brand-red border-2 border-slate-900 w-9 h-9 flex items-center justify-center font-black text-base brutal-btn hover:bg-white shrink-0 rounded-sm" aria-label="Close modal">
+                    &times;
+                </button>
+            </div>
+
+            <!-- Modal Slide Progress Strip -->
+            <div class="w-full h-2 bg-white border-b-3 border-slate-900 shrink-0" aria-hidden="true">
+                <div id="modal-progress-bar" class="h-full bg-brand-teal border-r-2 border-slate-900 transition-all duration-300" style="width: 16.66%;"></div>
+            </div>
+
+            <!-- Modal Body -->
+            <div id="modal-body" class="p-5 sm:p-8 overflow-y-auto modal-scroll flex-grow bg-brand-cream relative">
+                <!-- Content injected dynamically from templates -->
+            </div>
+
+            <!-- Modal Footer Navigation (Prev / Next Deck Controls) -->
+            <div class="bg-white border-t-4 border-slate-900 px-4 sm:px-6 py-3 flex items-center justify-between gap-3 shrink-0">
+                <button id="prev-slide-btn" type="button" class="brutal-btn bg-brand-cream hover:bg-brand-yellow px-3.5 py-2 font-black uppercase text-xs sm:text-sm inline-flex items-center gap-2 rounded-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+                    <span>Previous</span>
+                </button>
+
+                <span class="hidden sm:inline-block font-body font-bold text-xs uppercase text-slate-800">
+                    Use &larr; / &rarr; keys to navigate
+                </span>
+
+                <button id="next-slide-btn" type="button" class="brutal-btn bg-brand-teal hover:bg-brand-yellow px-3.5 py-2 font-black uppercase text-xs sm:text-sm inline-flex items-center gap-2 rounded-sm">
+                    <span>Next</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CONTENT TEMPLATES -->
+
+    <!-- Template 01: AI in Learners' Reality -->
+    <template id="content-01">
+        <div class="mb-5 pb-3 border-b-4 border-slate-900">
+            <span class="font-black text-xs uppercase bg-brand-yellow px-2.5 py-0.5 border border-slate-900 inline-block mb-2">Section 01</span>
+            <h3 class="font-black text-2xl uppercase tracking-tight text-balance">AI in Learners'&nbsp;Reality</h3>
+        </div>
+
+        <div class="bg-white p-4 border-4 border-slate-900 shadow-brutal-sm mb-5 space-y-1.5">
+            <p class="font-black text-base uppercase text-slate-900 text-balance">
+                AI is already part of how some professional learners use&nbsp;English.
+            </p>
+            <p class="font-body font-bold text-sm sm:text-base text-slate-800 text-pretty">
+                In my teaching, adult learners come from different academic and workplace contexts. Some interact directly with AI&nbsp;to:
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+            <div class="bg-white border-4 border-slate-900 shadow-brutal-sm p-4">
+                <span class="font-black uppercase text-sm bg-brand-yellow px-2.5 py-0.5 border border-slate-900 inline-block mb-2 whitespace-nowrap">01. Explore ideas</span>
+                <p class="font-body font-bold text-sm text-pretty">Consider possibilities and develop initial&nbsp;thoughts.</p>
+            </div>
+            <div class="bg-white border-4 border-slate-900 shadow-brutal-sm p-4">
+                <span class="font-black uppercase text-sm bg-brand-blue px-2.5 py-0.5 border border-slate-900 inline-block mb-2 whitespace-nowrap">02. Draft or revise</span>
+                <p class="font-body font-bold text-sm text-pretty">Work with wording, clarity, and&nbsp;tone.</p>
+            </div>
+            <div class="bg-white border-4 border-slate-900 shadow-brutal-sm p-4">
+                <span class="font-black uppercase text-sm bg-brand-purple px-2.5 py-0.5 border border-slate-900 inline-block mb-2 whitespace-nowrap">03. Summarise</span>
+                <p class="font-body font-bold text-sm text-pretty">Condense information and identify key&nbsp;points.</p>
+            </div>
+            <div class="bg-white border-4 border-slate-900 shadow-brutal-sm p-4">
+                <span class="font-black uppercase text-sm bg-brand-green px-2.5 py-0.5 border border-slate-900 inline-block mb-2 whitespace-nowrap">04. Respond</span>
+                <p class="font-body font-bold text-sm text-pretty">Prepare language for a particular purpose or&nbsp;audience.</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white border-4 border-slate-900 shadow-brutal-sm p-4">
+                <span class="font-black uppercase text-xs bg-brand-teal px-2 py-0.5 border border-slate-900 inline-block mb-1.5 whitespace-nowrap">Learner Responsibility</span>
+                <p class="font-black uppercase text-base text-balance">
+                    The learner remains responsible for purpose, meaning, choices, and final&nbsp;communication.
+                </p>
+            </div>
+
+            <div class="bg-brand-yellow border-4 border-slate-900 shadow-brutal-sm p-4">
+                <span class="font-black uppercase text-xs bg-white px-2 py-0.5 border border-slate-900 inline-block mb-1.5 whitespace-nowrap">Teaching Question</span>
+                <p class="font-black text-base text-balance">
+                    How can we use AI without outsourcing our learners' thinking and&nbsp;communication?
+                </p>
+            </div>
+        </div>
+    </template>
+
+    <!-- Template 02: Think First. Use AI with Purpose. -->
+    <template id="content-02">
+        <div class="mb-5 pb-3 border-b-4 border-slate-900">
+            <span class="font-black text-xs uppercase bg-brand-blue px-2.5 py-0.5 border border-slate-900 inline-block mb-2">Section 02</span>
+            <h3 class="font-black text-2xl uppercase tracking-tight text-balance">Think First. Use AI with&nbsp;Purpose.</h3>
+        </div>
+
+        <div class="bg-white p-4 border-4 border-slate-900 shadow-brutal-sm mb-5 space-y-1.5">
+            <p class="font-black text-base uppercase text-slate-900 text-balance">
+                The learning process should begin with the learner, not the&nbsp;tool.
+            </p>
+            <p class="font-body font-bold text-sm sm:text-base text-slate-800 text-pretty">
+                Consider a learner preparing an English message, response, or piece of academic&nbsp;writing:
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+            <div class="bg-white border-4 border-slate-900 shadow-brutal-sm p-4">
+                <span class="font-black text-sm uppercase bg-brand-yellow px-2.5 py-0.5 border border-slate-900 inline-block mb-2">01. Define the purpose</span>
+                <p class="font-body font-bold text-sm text-pretty">What do I want to&nbsp;communicate?</p>
+            </div>
+            <div class="bg-white border-4 border-slate-900 shadow-brutal-sm p-4">
+                <span class="font-black text-sm uppercase bg-brand-blue px-2.5 py-0.5 border border-slate-900 inline-block mb-2">02. Think independently</span>
+                <p class="font-body font-bold text-sm text-pretty">What do I already know, and what is my initial&nbsp;response?</p>
+            </div>
+            <div class="bg-white border-4 border-slate-900 shadow-brutal-sm p-4">
+                <span class="font-black text-sm uppercase bg-brand-purple px-2.5 py-0.5 border border-slate-900 inline-block mb-2">03. Consult selectively</span>
+                <p class="font-body font-bold text-sm text-pretty">What specific language or information do I need to&nbsp;check?</p>
+            </div>
+            <div class="bg-white border-4 border-slate-900 shadow-brutal-sm p-4">
+                <span class="font-black text-sm uppercase bg-brand-orange px-2.5 py-0.5 border border-slate-900 inline-block mb-2">04. Evaluate the response</span>
+                <p class="font-body font-bold text-sm text-pretty">Does the suggestion fit my purpose, context, and&nbsp;facts?</p>
+            </div>
+            <div class="bg-white border-4 border-slate-900 shadow-brutal-sm p-4 sm:col-span-2">
+                <span class="font-black text-sm uppercase bg-brand-green px-2.5 py-0.5 border border-slate-900 inline-block mb-2">05. Make a decision</span>
+                <p class="font-body font-bold text-sm text-pretty">What should I accept, change, or&nbsp;reject?</p>
+            </div>
+        </div>
+
+        <div class="bg-brand-yellow border-4 border-slate-900 shadow-brutal-sm p-4">
+            <p class="font-black text-base uppercase text-balance">
+                AI may offer options. The learner makes the&nbsp;decisions.
+            </p>
+        </div>
+    </template>
+
+    <!-- Template 03: GSE GenAI Capabilities -->
+    <template id="content-03">
+        <div class="mb-5 pb-3 border-b-4 border-slate-900">
+            <span class="font-black text-xs uppercase bg-brand-purple px-2.5 py-0.5 border border-slate-900 inline-block mb-2">Section 03</span>
+            <h3 class="font-black text-2xl uppercase tracking-tight text-balance">GSE GenAI&nbsp;Capabilities</h3>
+        </div>
+
+        <div class="bg-white p-4 border-4 border-slate-900 shadow-brutal-sm mb-5 space-y-1.5">
+            <p class="font-black text-base uppercase text-slate-900 text-balance">
+                What can learners actually do when interacting with AI in&nbsp;English?
+            </p>
+            <p class="font-body font-bold text-sm sm:text-base text-slate-800 text-pretty">
+                The GSE Learning Objectives for GenAI Interactions give us a way to identify and describe these&nbsp;capabilities:
+            </p>
+        </div>
+
+        <!-- Structured GSE Table -->
+        <div class="bg-white border-4 border-slate-900 shadow-brutal-sm mb-5 overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-brand-yellow border-b-4 border-slate-900 text-xs sm:text-sm font-black uppercase">
+                        <th class="p-3.5 border-r-3 border-slate-900 whitespace-nowrap">Level</th>
+                        <th class="p-3.5 border-r-3 border-slate-900 whitespace-nowrap">Capability</th>
+                        <th class="p-3.5">Learning Objective</th>
+                    </tr>
+                </thead>
+                <tbody class="font-body text-sm divide-y-3 divide-slate-900">
+                    <tr>
+                        <td class="p-3.5 border-r-3 border-slate-900 font-black font-sans whitespace-nowrap bg-brand-cream">A2, GSE 34</td>
+                        <td class="p-3.5 border-r-3 border-slate-900 font-extrabold whitespace-nowrap">Prompting</td>
+                        <td class="p-3.5 font-bold text-pretty">Can use simple language to prompt an AI tool for information, given a&nbsp;model.</td>
+                    </tr>
+                    <tr>
+                        <td class="p-3.5 border-r-3 border-slate-900 font-black font-sans whitespace-nowrap bg-brand-cream">B2, GSE 62</td>
+                        <td class="p-3.5 border-r-3 border-slate-900 font-extrabold whitespace-nowrap">Identifying inaccuracies</td>
+                        <td class="p-3.5 font-bold text-pretty">Can read AI-generated texts on familiar topics to identify factual&nbsp;inaccuracies.</td>
+                    </tr>
+                    <tr>
+                        <td class="p-3.5 border-r-3 border-slate-900 font-black font-sans whitespace-nowrap bg-brand-cream">B2+, GSE 67</td>
+                        <td class="p-3.5 border-r-3 border-slate-900 font-extrabold whitespace-nowrap">Evaluating relevance</td>
+                        <td class="p-3.5 font-bold text-pretty">Can evaluate the relevance of an AI-generated answer in response to the&nbsp;prompt.</td>
+                    </tr>
+                    <tr>
+                        <td class="p-3.5 border-r-3 border-slate-900 font-black font-sans whitespace-nowrap bg-brand-cream">B2+, GSE 69</td>
+                        <td class="p-3.5 border-r-3 border-slate-900 font-extrabold whitespace-nowrap">Explaining decisions</td>
+                        <td class="p-3.5 font-bold text-pretty">Can write in detail why they have accepted or rejected AI text&nbsp;correction.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
+            <div class="bg-brand-orange border-4 border-slate-900 p-4 shadow-brutal-sm">
+                <span class="font-black text-xs uppercase bg-white px-2.5 py-0.5 border border-slate-900 inline-block mb-1.5 whitespace-nowrap">Important Note</span>
+                <p class="font-black text-sm uppercase leading-snug text-balance">
+                    These objectives represent different capabilities, not a fixed sequence that every learner must&nbsp;follow.
+                </p>
+            </div>
+
+            <div class="bg-brand-teal border-4 border-slate-900 p-4 shadow-brutal-sm">
+                <span class="font-black text-xs uppercase bg-white px-2.5 py-0.5 border border-slate-900 inline-block mb-1.5 whitespace-nowrap">Teaching Opportunity</span>
+                <p class="font-body font-bold text-sm leading-snug text-pretty">
+                    Connect an objective with a relevant ESP task, provide appropriate language support, and observe what the learner can actually&nbsp;do.
+                </p>
+            </div>
+        </div>
+
+        <!-- GSE Teacher Toolkit Guide -->
+        <div class="bg-white border-4 border-slate-900 p-5 shadow-brutal flex flex-col gap-4">
+            <div>
+                <span class="font-black text-xs uppercase bg-brand-yellow px-2.5 py-1 border border-slate-900 inline-block mb-2 whitespace-nowrap">Explore More Descriptors</span>
+                <p class="font-body font-bold text-sm sm:text-base text-slate-900 text-pretty">
+                    Locate additional GenAI descriptors in the free interactive GSE Teacher&nbsp;Toolkit:
+                </p>
+            </div>
+
+            <div class="bg-brand-cream border-3 border-slate-900 p-3.5 shadow-brutal-sm flex flex-wrap items-center gap-2.5 text-xs sm:text-sm font-black uppercase text-slate-900">
+                <div class="inline-flex items-center gap-1.5">
+                    <span class="bg-brand-yellow border border-slate-900 px-2 py-0.5 shadow-brutal-sm text-[11px] font-black shrink-0">STEP 01</span>
+                    <span class="whitespace-nowrap">Adult Learners</span>
+                </div>
+
+                <span class="text-slate-500 font-black text-base px-0.5 select-none" aria-hidden="true">&rarr;</span>
+
+                <div class="inline-flex items-center gap-1.5">
+                    <span class="bg-brand-blue border border-slate-900 px-2 py-0.5 shadow-brutal-sm text-[11px] font-black shrink-0">STEP 02</span>
+                    <span class="whitespace-nowrap">Choose Skill</span>
+                </div>
+
+                <span class="text-slate-500 font-black text-base px-0.5 select-none" aria-hidden="true">&rarr;</span>
+
+                <div class="inline-flex items-center gap-1.5">
+                    <span class="bg-brand-purple border border-slate-900 px-2 py-0.5 shadow-brutal-sm text-[11px] font-black shrink-0">STEP 03</span>
+                    <span class="whitespace-nowrap">Communicative Categories | Online Interaction | Generative AI Interactions</span>
+                </div>
+            </div>
+
+            <div class="pt-1">
+                <a href="https://www.english.com/gse/teacher-toolkit/user/lo" target="_blank" rel="noopener noreferrer" class="w-full text-center font-black uppercase text-sm sm:text-base bg-brand-yellow hover:bg-brand-teal text-slate-900 border-4 border-slate-900 px-6 py-3.5 shadow-brutal hover:shadow-brutal-lg transition-all duration-150 transform hover:-translate-x-1 hover:-translate-y-1 active:translate-x-0.5 active:translate-y-0.5 inline-flex items-center justify-center gap-3">
+                    <span>Explore GSE Teacher Toolkit</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 3h7v7M10 14L21 3M21 14v7h-7M3 10V3h7"/></svg>
+                </a>
+            </div>
+        </div>
+    </template>
+
+    <!-- Template 04: Make Thinking Part of the Task -->
+    <template id="content-04">
+        <div class="mb-5 pb-3 border-b-4 border-slate-900">
+            <span class="font-black text-xs uppercase bg-brand-orange px-2.5 py-0.5 border border-slate-900 inline-block mb-2">Section 04</span>
+            <h3 class="font-black text-2xl uppercase tracking-tight text-balance">Make Thinking Part of the&nbsp;Task</h3>
+        </div>
+
+        <div class="bg-brand-yellow p-4 border-4 border-slate-900 shadow-brutal-sm mb-5 space-y-1">
+            <p class="font-black text-base uppercase text-slate-900 text-balance">
+                Do not make AI interaction the whole task. Make the learner's thinking part of&nbsp;it.
+            </p>
+            <p class="font-body font-bold text-sm text-slate-900">
+                A simple classroom&nbsp;approach:
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+            <div class="bg-white border-4 border-slate-900 p-4 shadow-brutal-sm">
+                <span class="font-black text-sm uppercase bg-brand-yellow px-2 py-0.5 border border-slate-900 inline-block mb-1.5">01. Think</span>
+                <p class="font-body font-bold text-sm text-pretty">Learners form their own ideas or attempt the task&nbsp;independently.</p>
+            </div>
+            <div class="bg-white border-4 border-slate-900 p-4 shadow-brutal-sm">
+                <span class="font-black text-sm uppercase bg-brand-blue px-2 py-0.5 border border-slate-900 inline-block mb-1.5">02. Consult</span>
+                <p class="font-body font-bold text-sm text-pretty">They use AI for a specific&nbsp;purpose.</p>
+            </div>
+            <div class="bg-white border-4 border-slate-900 p-4 shadow-brutal-sm">
+                <span class="font-black text-sm uppercase bg-brand-orange px-2 py-0.5 border border-slate-900 inline-block mb-1.5">03. Challenge</span>
+                <p class="font-body font-bold text-sm text-pretty">They question, check, and evaluate the&nbsp;response.</p>
+            </div>
+            <div class="bg-white border-4 border-slate-900 p-4 shadow-brutal-sm">
+                <span class="font-black text-sm uppercase bg-brand-green px-2 py-0.5 border border-slate-900 inline-block mb-1.5">04. Own the response</span>
+                <p class="font-body font-bold text-sm text-pretty">They decide what to accept, adapt, or&nbsp;reject.</p>
+            </div>
+        </div>
+
+        <div class="bg-brand-blue border-4 border-slate-900 shadow-brutal-sm p-4 mb-4">
+            <h4 class="font-black text-xs uppercase mb-3 bg-white inline-block px-2.5 py-0.5 border border-slate-900">
+                Useful Language for Making Thinking Visible
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="bg-white border-2 border-slate-900 p-3">
+                    <p class="font-body font-extrabold text-sm text-pretty">"My initial view&nbsp;is..."</p>
+                </div>
+                <div class="bg-white border-2 border-slate-900 p-3">
+                    <p class="font-body font-extrabold text-sm text-pretty">"The AI suggests...,&nbsp;but..."</p>
+                </div>
+                <div class="bg-white border-2 border-slate-900 p-3">
+                    <p class="font-body font-extrabold text-sm text-pretty">"I would accept this suggestion&nbsp;because..."</p>
+                </div>
+                <div class="bg-white border-2 border-slate-900 p-3">
+                    <p class="font-body font-extrabold text-sm text-pretty">"I would reject or change this&nbsp;because..."</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-brand-teal border-4 border-slate-900 p-4 shadow-brutal-sm text-left">
+            <p class="font-black text-base uppercase text-balance">
+                The aim is to keep learners intellectually and communicatively&nbsp;active.
+            </p>
+        </div>
+    </template>
+
+    <!-- Template 05: Assess Decisions, Not Just Output -->
+    <template id="content-05">
+        <div class="mb-5 pb-3 border-b-4 border-slate-900">
+            <span class="font-black text-xs uppercase bg-brand-teal px-2.5 py-0.5 border border-slate-900 inline-block mb-2">Section 05</span>
+            <h3 class="font-black text-2xl uppercase tracking-tight text-balance">Assess Decisions, Not Just&nbsp;Output</h3>
+        </div>
+
+        <div class="bg-white p-4 border-4 border-slate-900 shadow-brutal-sm mb-5 space-y-1.5">
+            <p class="font-black text-base uppercase text-slate-900 text-balance">
+                A polished final answer does not necessarily show what a learner has&nbsp;learned.
+            </p>
+            <p class="font-body font-bold text-sm sm:text-base text-slate-800 text-pretty">
+                Instead of assessing only the final product, look for evidence of the learning&nbsp;process:
+            </p>
+        </div>
+
+        <!-- Structured Evidence Table -->
+        <div class="bg-white border-4 border-slate-900 shadow-brutal-sm mb-5 overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-brand-yellow border-b-4 border-slate-900 text-xs sm:text-sm font-black uppercase">
+                        <th class="p-3.5 border-r-3 border-slate-900 w-1/3">What to observe</th>
+                        <th class="p-3.5">Possible evidence</th>
+                    </tr>
+                </thead>
+                <tbody class="font-body text-sm divide-y-3 divide-slate-900">
+                    <tr>
+                        <td class="p-3.5 border-r-3 border-slate-900 font-black font-sans uppercase bg-brand-cream">Initial thinking</td>
+                        <td class="p-3.5 font-bold text-pretty">First ideas, draft, or independent&nbsp;attempt</td>
+                    </tr>
+                    <tr>
+                        <td class="p-3.5 border-r-3 border-slate-900 font-black font-sans uppercase bg-brand-cream">Interaction</td>
+                        <td class="p-3.5 font-bold text-pretty">Prompts and questions&nbsp;used</td>
+                    </tr>
+                    <tr>
+                        <td class="p-3.5 border-r-3 border-slate-900 font-black font-sans uppercase bg-brand-cream">Evaluation</td>
+                        <td class="p-3.5 font-bold text-pretty">Checking accuracy, relevance, and&nbsp;suitability</td>
+                    </tr>
+                    <tr>
+                        <td class="p-3.5 border-r-3 border-slate-900 font-black font-sans uppercase bg-brand-cream">Decisions</td>
+                        <td class="p-3.5 font-bold text-pretty">Explanations of what was accepted, changed, or&nbsp;rejected</td>
+                    </tr>
+                    <tr>
+                        <td class="p-3.5 border-r-3 border-slate-900 font-black font-sans uppercase bg-brand-cream">Communication</td>
+                        <td class="p-3.5 font-bold text-pretty">The learner's own final message or&nbsp;response</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="bg-brand-teal border-4 border-slate-900 shadow-brutal-sm p-5">
+            <span class="font-black text-xs uppercase bg-brand-yellow px-2.5 py-0.5 border border-slate-900 inline-block mb-2">
+                Shift in Focus
+            </span>
+            <p class="font-black text-base uppercase text-balance">
+                The focus shifts from how polished the final output looks to how learners reason, evaluate, and make communicative&nbsp;choices.
+            </p>
+        </div>
+    </template>
+
+    <!-- Template 06: Authors of Their Thinking -->
+    <template id="content-06">
+        <div class="mb-5 pb-3 border-b-4 border-slate-900">
+            <span class="font-black text-xs uppercase bg-brand-pink px-2.5 py-0.5 border border-slate-900 inline-block mb-2">Section 06</span>
+            <h3 class="font-black text-2xl uppercase tracking-tight text-balance">Authors of Their&nbsp;Thinking</h3>
+        </div>
+
+        <div class="bg-white p-4 border-4 border-slate-900 shadow-brutal-sm mb-5 space-y-1.5">
+            <p class="font-black text-base uppercase text-slate-900 text-balance">
+                Learners should remain the authors of their&nbsp;meaning.
+            </p>
+            <p class="font-body font-bold text-sm sm:text-base text-slate-800 text-pretty">
+                When designing ESP activities involving GenAI, consider three&nbsp;questions:
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+            <div class="bg-white border-4 border-slate-900 shadow-brutal-sm p-4 flex flex-col">
+                <span class="font-black text-sm uppercase bg-brand-yellow px-2 py-0.5 border border-slate-900 w-max mb-2">Question 01</span>
+                <p class="font-body font-bold text-sm text-pretty">What is the communicative purpose of the&nbsp;task?</p>
+            </div>
+            <div class="bg-white border-4 border-slate-900 shadow-brutal-sm p-4 flex flex-col">
+                <span class="font-black text-sm uppercase bg-brand-blue px-2 py-0.5 border border-slate-900 w-max mb-2">Question 02</span>
+                <p class="font-body font-bold text-sm text-pretty">What kind of AI interaction is appropriate for the learner and&nbsp;context?</p>
+            </div>
+            <div class="bg-white border-4 border-slate-900 shadow-brutal-sm p-4 flex flex-col">
+                <span class="font-black text-sm uppercase bg-brand-purple px-2 py-0.5 border border-slate-900 w-max mb-2">Question 03</span>
+                <p class="font-body font-bold text-sm text-pretty">What evidence will show the learner's own thinking and language&nbsp;decisions?</p>
+            </div>
+        </div>
+
+        <div class="bg-white border-4 border-slate-900 shadow-brutal-sm p-4 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span class="font-black text-xs uppercase bg-brand-orange px-2.5 py-1 border border-slate-900 w-max shrink-0">
+                The Practical Workflow
+            </span>
+            <div class="flex flex-wrap items-center gap-1.5 font-black uppercase text-xs md:text-sm">
+                <span class="bg-brand-yellow border border-slate-900 px-2 py-0.5 whitespace-nowrap">Purpose</span>
+                <span>&rarr;</span>
+                <span class="bg-brand-blue border border-slate-900 px-2 py-0.5 whitespace-nowrap">Active thinking</span>
+                <span>&rarr;</span>
+                <span class="bg-brand-purple border border-slate-900 px-2 py-0.5 whitespace-nowrap">Selective support</span>
+                <span>&rarr;</span>
+                <span class="bg-brand-teal border border-slate-900 px-2 py-0.5 whitespace-nowrap">Evidence</span>
+            </div>
+        </div>
+
+        <div class="bg-brand-yellow border-4 border-slate-900 shadow-brutal-sm p-4 text-left">
+            <span class="font-black text-xs uppercase bg-white px-2 py-0.5 border border-slate-900 inline-block mb-1.5">Closing Question</span>
+            <p class="font-black text-lg uppercase leading-snug text-balance mb-2">
+                What can learners do with AI in English, and how can we make their learning&nbsp;visible?
+            </p>
+            <p class="font-body font-bold text-sm text-slate-900">
+                Making learning visible through purposeful GenAI interactions in&nbsp;ESP.
+            </p>
+        </div>
+    </template>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const modal = document.getElementById('presentation-modal');
+            const modalBody = document.getElementById('modal-body');
+            const closeBtn = document.getElementById('close-modal-btn');
+            const prevBtn = document.getElementById('prev-slide-btn');
+            const nextBtn = document.getElementById('next-slide-btn');
+            const slideCounter = document.getElementById('modal-slide-counter');
+            const modalProgressBar = document.getElementById('modal-progress-bar');
+            const triggers = Array.from(document.querySelectorAll('.popup-trigger'));
+            const startDeckHeroBtn = document.getElementById('start-deck-hero-btn');
+
+            const slideIds = ['content-01', 'content-02', 'content-03', 'content-04', 'content-05', 'content-06'];
+            let currentSlideIndex = 0;
+            let lastFocusedTrigger = null;
+
+            const toggleBodyScroll = (isOpen) => {
+                document.body.style.overflow = isOpen ? 'hidden' : '';
+            };
+
+            const renderSlide = (index) => {
+                const safeIndex = (index + slideIds.length) % slideIds.length;
+                currentSlideIndex = safeIndex;
+                const template = document.getElementById(slideIds[safeIndex]);
+                if (!template) return;
+
+                modalBody.innerHTML = '';
+                modalBody.appendChild(template.content.cloneNode(true));
+                modalBody.scrollTop = 0;
+
+                const num = String(safeIndex + 1).padStart(2, '0');
+                const total = String(slideIds.length).padStart(2, '0');
+                slideCounter.textContent = `${num} / ${total}`;
+                modalProgressBar.style.width = `${((safeIndex + 1) / slideIds.length) * 100}%`;
+            };
+
+            const openModal = (index, triggerElement) => {
+                lastFocusedTrigger = triggerElement || null;
+                renderSlide(index);
+                modal.classList.add('is-open');
+                toggleBodyScroll(true);
+                setTimeout(() => closeBtn.focus(), 50);
+            };
+
+            const closeModal = () => {
+                modal.classList.remove('is-open');
+                setTimeout(() => { modalBody.innerHTML = ''; }, 200);
+                toggleBodyScroll(false);
+                if (lastFocusedTrigger) {
+                    lastFocusedTrigger.focus();
+                }
+            };
+
+            triggers.forEach((btn, idx) => {
+                btn.addEventListener('click', (e) => {
+                    const attrIndex = parseInt(btn.getAttribute('data-index'), 10);
+                    openModal(Number.isNaN(attrIndex) ? idx : attrIndex, e.currentTarget);
+                });
+            });
+
+            if (startDeckHeroBtn) {
+                startDeckHeroBtn.addEventListener('click', (e) => openModal(0, e.currentTarget));
+            }
+
+            prevBtn.addEventListener('click', () => renderSlide(currentSlideIndex - 1));
+            nextBtn.addEventListener('click', () => renderSlide(currentSlideIndex + 1));
+
+            closeBtn.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (!modal.classList.contains('is-open')) return;
+                if (e.key === 'Escape') closeModal();
+                if (e.key === 'ArrowRight') renderSlide(currentSlideIndex + 1);
+                if (e.key === 'ArrowLeft') renderSlide(currentSlideIndex - 1);
+            });
+
+            // Scroll Animations
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate__animated', 'animate__fadeInUp');
+                        entry.target.classList.remove('opacity-0');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.05, rootMargin: "0px 0px -30px 0px" });
+
+            document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
