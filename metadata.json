@@ -2,5 +2,7 @@
   "name": "Fajarudin Akbar Portfolio",
   "description": "Official portfolio of Fajarudin Akbar: English Teacher, TEFL/TESOL Educator, and EdTech Practitioner leveraging technology and OER for global learning innovation.",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
